@@ -9,17 +9,21 @@ and the sha256 of the output file.
 
 from __future__ import annotations
 
-import json
-import re
 from collections import Counter
+import json
 from pathlib import Path
+import re
 
 import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 from . import licenses, quality
+from .batch_engine import build_parquet_columns_from_dicts, process_assay_batch
 from .canonical import file_sha256
-from .io import write_jsonl
 from .schema import Record, utc_now
+
+_SCAN_WS_RE = re.compile(r"\s+")
 
 
 def check_records(
@@ -45,11 +49,15 @@ def check_records(
 def _license_notes(records, purpose: str) -> dict:
     """source_id -> gate note (share-alike, non-commercial research use) for kept records."""
     notes = {}
+    seen_sources = set()
     for r in records:
-        if r.source_id not in notes:
-            why = licenses.gate(r.license, purpose)[1]
+        sid = r["source_id"] if type(r) is dict else r.source_id
+        if sid not in seen_sources:
+            seen_sources.add(sid)
+            lic = r["license"] if type(r) is dict else r.license
+            why = licenses.gate(lic, purpose)[1]
             if why != "ok":
-                notes[r.source_id] = why
+                notes[sid] = why
     return notes
 
 
@@ -62,7 +70,26 @@ def _card(
     fmt: str,
     scope: str = "source",
 ) -> dict:
-    n_eval = sum(1 for r in records if licenses.EVAL_ONLY_TAG in r.tags)
+    eval_tag = licenses.EVAL_ONLY_TAG
+    by_source: Counter = Counter()
+    by_lic: Counter = Counter()
+    by_kind: Counter = Counter()
+    n_eval = 0
+    for r in records:
+        if type(r) is dict:
+            by_source[r["source_id"]] += 1
+            by_lic[r["license"]] += 1
+            by_kind[r["kind"]] += 1
+            tgs = r.get("tags")
+            if tgs and eval_tag in tgs:
+                n_eval += 1
+        else:
+            by_source[r.source_id] += 1
+            by_lic[r.license] += 1
+            by_kind[r.kind] += 1
+            if r.tags and eval_tag in r.tags:
+                n_eval += 1
+
     card = {
         "file": path.name,
         "format": fmt,
@@ -73,17 +100,17 @@ def _card(
         "n_records": len(records),
         "contains_eval_items": bool(n_eval > 0),
         "n_eval_items": n_eval,
-        "by_source": dict(Counter(r.source_id for r in records)),
-        "licenses": dict(Counter(r.license for r in records)),
+        "by_source": dict(by_source),
+        "licenses": dict(by_lic),
         "license_notes": _license_notes(records, purpose),
-        "by_kind": dict(Counter(r.kind for r in records)),
+        "by_kind": dict(by_kind),
         "duplicates_by_source_pair": dict(report.duplicates_by_source_pair),
         "quality": report.summary(),
         "blocked": dict(blocked),
         "note": "Each record keeps its source license. Share-alike sources require the "
                 "same license on derived data. Attribution text is in sources/<id>.yaml.",
     }
-    Path(str(path) + ".card.json").write_text(json.dumps(card, indent=2) + "\n")
+    Path(str(path) + ".card.json").write_text(json.dumps(card, indent=2) + "\n", encoding="utf-8")
     return card
 
 
@@ -96,15 +123,20 @@ def export_jsonl(
     allow_eval_in_rag: bool = False,
     allow_unsealed: bool = False,
 ) -> dict:
-    kept, report, blocked = check_records(
+    res = process_assay_batch(
         records,
-        purpose,
+        purpose=purpose,
         scope=scope,
         allow_eval_in_rag=allow_eval_in_rag,
         allow_unsealed=allow_unsealed,
+        output_format="jsonl",
     )
-    write_jsonl(kept, path)
-    return _card(Path(path), kept, purpose, report, blocked, "jsonl", scope=scope)
+    out_p = Path(path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_p, "w", encoding="utf-8") as f:
+        if res.jsonl_bytes:
+            f.write(res.jsonl_bytes.decode("utf-8"))
+    return _card(out_p, res.kept_dicts, purpose, res.report, res.blocked, "jsonl", scope=scope)
 
 
 def _flat_row(r: Record) -> dict:
@@ -138,16 +170,22 @@ def export_parquet(
     allow_eval_in_rag: bool = False,
     allow_unsealed: bool = False,
 ) -> dict:
-    kept, report, blocked = check_records(
+    res = process_assay_batch(
         records,
-        purpose,
+        purpose=purpose,
         scope=scope,
         allow_eval_in_rag=allow_eval_in_rag,
         allow_unsealed=allow_unsealed,
+        output_format="dicts",
     )
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame([_flat_row(r) for r in kept]).to_parquet(path, index=False)
-    return _card(Path(path), kept, purpose, report, blocked, "parquet", scope=scope)
+    out_p = Path(path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    if res.kept_dicts:
+        cols = build_parquet_columns_from_dicts(res.kept_dicts)
+        pq.write_table(pa.Table.from_pydict(cols), out_p)
+    else:
+        pd.DataFrame([]).to_parquet(out_p, index=False)
+    return _card(out_p, res.kept_dicts, purpose, res.report, res.blocked, "parquet", scope=scope)
 
 
 def chunk_text(r: Record, homepage: str = "") -> str:
@@ -193,33 +231,25 @@ def export_rag_chunks(
     allow_eval_in_rag: bool = False,
     allow_unsealed: bool = False,
 ) -> dict:
-    kept, report, blocked = check_records(
+    res = process_assay_batch(
         records,
-        purpose,
+        purpose=purpose,
         scope=scope,
         allow_eval_in_rag=allow_eval_in_rag,
         allow_unsealed=allow_unsealed,
+        output_format="rag",
+        homepages=homepages,
     )
-    homepages = homepages or {}
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        for r in kept:
-            row = {
-                "id": r.record_id,
-                "text": chunk_text(r, homepages.get(r.source_id, "")),
-                "source_id": r.source_id,
-                "license": r.license,
-                "kind": r.kind,
-                "parent_id": r.parent_id,
-            }
-            if r.canary:
-                row["canary"] = r.canary
-            f.write(json.dumps(row) + "\n")
-    return _card(Path(path), kept, purpose, report, blocked, "rag-jsonl", scope=scope)
+    out_p = Path(path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_p, "w", encoding="utf-8") as f:
+        if res.rag_jsonl_bytes:
+            f.write(res.rag_jsonl_bytes.decode("utf-8"))
+    return _card(out_p, res.kept_dicts, purpose, res.report, res.blocked, "rag-jsonl", scope=scope)
 
 
 def _norm_scan(text: str) -> str:
-    return re.sub(r"\s+", " ", (text or "").strip()).lower()
+    return _SCAN_WS_RE.sub(" ", (text or "").strip()).lower()
 
 
 def _load_export_entries(export_path: Path) -> list[tuple[str, str, set[str]]]:
@@ -227,8 +257,7 @@ def _load_export_entries(export_path: Path) -> list[tuple[str, str, set[str]]]:
     entries = []
     if export_path.suffix.lower() == ".parquet":
         df = pd.read_parquet(export_path)
-        for idx, row in df.iterrows():
-            d = row.to_dict()
+        for idx, d in enumerate(df.to_dict(orient="records")):
             eid = str(d.get("record_id") or d.get("id") or f"row_{idx}")
             canaries = set()
             if d.get("canary") and pd.notna(d.get("canary")):

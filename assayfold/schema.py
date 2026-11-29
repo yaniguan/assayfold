@@ -15,7 +15,7 @@ from typing import Annotated, Literal, Optional, Union
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from . import SCHEMA_VERSION
-from .canonical import canonical_json, sha256_hex
+from .canonical import canonical_json, record_content_hash, sha256_hex
 
 
 def utc_now() -> str:
@@ -287,13 +287,7 @@ class Record(_Model):
 
     def content_hash(self) -> str:
         """sha256 over the canonical content. Excludes record_hash, recorded_utc, and unset canary."""
-        d = self.model_dump(mode="json", exclude={"record_hash"})
-        d["provenance"].pop("recorded_utc", None)
-        if d.get("canary") is None:
-            d.pop("canary", None)
-        if isinstance(d.get("payload"), dict) and d["payload"].get("canary") is None:
-            d["payload"].pop("canary", None)
-        return sha256_hex(canonical_json(d))
+        return record_content_hash(self)
 
     def sealed(self) -> "Record":
         """Return a copy with record_hash filled in."""
