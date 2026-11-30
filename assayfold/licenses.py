@@ -4,6 +4,10 @@ This is an engineering guard, not legal advice. Each source's license is checked
 person and recorded with an evidence URL in sources/<id>.yaml.
 """
 
+from __future__ import annotations
+
+from functools import lru_cache
+
 # SPDX id -> (redistribute, commercial, share_alike, attribution)
 TABLE = {
     "CC0-1.0":      (True, True, False, False),
@@ -25,6 +29,8 @@ TABLE = {
 # blocked there. "rag_research" allows it and returns a research-use-only note.
 PURPOSES = ("train_commercial", "train_research", "rag", "rag_research", "redistribute_sample")
 COMMERCIAL_PURPOSES = ("train_commercial", "rag")
+_PURPOSES_SET = frozenset(PURPOSES)
+_COMMERCIAL_SET = frozenset(COMMERCIAL_PURPOSES)
 NC_RESEARCH_NOTE = "non-commercial: research use only"
 
 
@@ -37,16 +43,17 @@ def info(spdx: str) -> dict:
             "attribution": att, "non_commercial": not c}
 
 
+@lru_cache(maxsize=512)
 def gate(spdx: str, purpose: str) -> tuple[bool, str]:
     """Is data under `spdx` allowed for `purpose`? Returns (ok, reason)."""
-    if purpose not in PURPOSES:
+    if purpose not in _PURPOSES_SET:
         raise ValueError(f"unknown purpose {purpose!r}; use one of {PURPOSES}")
     if not spdx:
         return False, "missing license"
     i = info(spdx)
     if not i["known"]:
         return False, f"unknown license {spdx!r}"
-    if purpose in COMMERCIAL_PURPOSES and not i["commercial"]:
+    if purpose in _COMMERCIAL_SET and not i["commercial"]:
         return False, f"{spdx} does not allow commercial use (purpose {purpose})"
     if purpose == "redistribute_sample" and i["non_commercial"]:
         # NC data is never committed to this repo; it is fetched by script only.
@@ -76,6 +83,47 @@ def source_table() -> dict:
     return _SOURCES
 
 
+def _check_source_and_flags(
+    src_map: dict,
+    source_id: str,
+    rec_license: str,
+    has_nc_tag: bool,
+    has_eval_tag: bool,
+    purpose: str,
+    allow_eval_in_rag: bool,
+) -> tuple[bool, str]:
+    src = src_map.get(source_id)
+    if src is None:
+        return False, f"unknown source_id {source_id!r} (no sources/<id>.yaml)"
+    if rec_license != src.license:
+        return False, f"record license {rec_license!r} differs from source license {src.license!r}"
+    if purpose in _COMMERCIAL_SET and (not src.commercial_use_ok or has_nc_tag):
+        return False, f"non-commercial source or record; blocked for {purpose}"
+    if purpose == "redistribute_sample" and not src.redistribution_ok:
+        return False, "source does not allow redistribution"
+    if has_eval_tag:
+        if purpose.startswith("train") or purpose == "redistribute_sample":
+            return False, "benchmark item (eval_only): keep out of training corpora and committed samples"
+        if purpose in ("rag", "rag_research") and not allow_eval_in_rag:
+            return False, "benchmark item (eval_only): blocked for RAG exports unless --allow-eval-in-rag is set"
+    return gate(rec_license, purpose)
+
+
+@lru_cache(maxsize=4096)
+def allowed_fields(
+    source_id: str,
+    rec_license: str,
+    has_nc_tag: bool,
+    has_eval_tag: bool,
+    purpose: str,
+    allow_eval_in_rag: bool = False,
+) -> tuple[bool, str]:
+    """Memoized license + eval/NC tag check against the default catalog source table."""
+    return _check_source_and_flags(
+        source_table(), source_id, rec_license, has_nc_tag, has_eval_tag, purpose, allow_eval_in_rag
+    )
+
+
 def allowed(
     record,
     purpose: str,
@@ -88,18 +136,18 @@ def allowed(
     license must equal the source's license. Eval-only records never enter training or
     committed samples, and are blocked for RAG exports unless `allow_eval_in_rag=True`.
     """
-    src = (source_table() if sources is None else sources).get(record.source_id)
-    if src is None:
-        return False, f"unknown source_id {record.source_id!r} (no sources/<id>.yaml)"
-    if record.license != src.license:
-        return False, f"record license {record.license!r} differs from source license {src.license!r}"
-    if purpose in COMMERCIAL_PURPOSES and (not src.commercial_use_ok or NON_COMMERCIAL_TAG in record.tags):
-        return False, f"non-commercial source or record; blocked for {purpose}"
-    if purpose == "redistribute_sample" and not src.redistribution_ok:
-        return False, "source does not allow redistribution"
-    if EVAL_ONLY_TAG in record.tags:
-        if purpose.startswith("train") or purpose == "redistribute_sample":
-            return False, "benchmark item (eval_only): keep out of training corpora and committed samples"
-        if purpose in ("rag", "rag_research") and not allow_eval_in_rag:
-            return False, "benchmark item (eval_only): blocked for RAG exports unless --allow-eval-in-rag is set"
-    return gate(record.license, purpose)
+    tags = record.tags
+    has_nc = NON_COMMERCIAL_TAG in tags if tags else False
+    has_eval = EVAL_ONLY_TAG in tags if tags else False
+    if sources is None and _SOURCES is not None:
+        return allowed_fields(
+            record.source_id, record.license, has_nc, has_eval, purpose, allow_eval_in_rag
+        )
+    if sources is None:
+        source_table()
+        return allowed_fields(
+            record.source_id, record.license, has_nc, has_eval, purpose, allow_eval_in_rag
+        )
+    return _check_source_and_flags(
+        sources, record.source_id, record.license, has_nc, has_eval, purpose, allow_eval_in_rag
+    )

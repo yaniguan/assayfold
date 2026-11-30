@@ -9,16 +9,15 @@ from .schema import Record
 def write_jsonl(records, path) -> int:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    n = 0
-    with open(path, "w") as f:
-        for r in records:
-            f.write(r.model_dump_json(exclude_none=True) + "\n")
-            n += 1
-    return n
+    recs = records if type(records) is list else list(records)
+    with open(path, "w", encoding="utf-8") as f:
+        if recs:
+            f.write("\n".join(r.model_dump_json(exclude_none=True) for r in recs) + "\n")
+    return len(recs)
 
 
 def read_jsonl(path, as_dict: bool = False):
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 d = json.loads(line)
