@@ -120,6 +120,17 @@ def cmd_catalog(a):
     print("wrote catalog.csv and README table")
 
 
+def cmd_density(a):
+    from .density import density_files, write_jsonl
+
+    reports, rows, summary = density_files(a.files)
+    if a.out:
+        write_jsonl(reports, a.out)
+    if a.steps_out:
+        write_jsonl(rows, a.steps_out)
+    print(json.dumps(summary, indent=2))
+
+
 def cmd_schema(a):
     for p in export_json_schema(ROOT / "schema"):
         print(p)
@@ -161,6 +172,11 @@ def main(argv=None):
     p = sub.add_parser("catalog")
     p.add_argument("--check", action="store_true")
     p.set_defaults(fn=cmd_catalog)
+    p = sub.add_parser("density", help="per-protocol action/quantity density, duty cycle, padding")
+    p.add_argument("files", nargs="+")
+    p.add_argument("--out", help="write per-protocol density reports (JSONL)")
+    p.add_argument("--steps-out", help="write {protocol_id, steps, license} rows for trajectory synthesis")
+    p.set_defaults(fn=cmd_density)
     sub.add_parser("schema").set_defaults(fn=cmd_schema)
     a = ap.parse_args(argv)
     a.fn(a)
