@@ -136,6 +136,26 @@ last line at EOF is allowed, other dropped rows are counted.
   export line, and `assayfold scan-contamination <export> --eval <eval.jsonl>` checks exports
   for normalized benchmark questions or canaries.
 
+## Protocol density
+
+`assayfold density` groups `protocol` / `protocol_step` records by `parent_id` and writes one report per protocol. Each report covers:
+
+- per-1k-token density of actions, exact quantities, state-transition conditions, waits and filler, with `low_action_density` / `low_quantity_density` / `filler_heavy` flags;
+- serial robot duty cycle, i.e. hands-on vs. passive time;
+- the time-padding class needed when the protocol is interleaved with others (tight window, ramp or flexible hold);
+- quantity-preserving cleaning, implicit-action enrichment and missing-parameter flags.
+
+Steps that carry annotated entities, such as WLP `Action` / `Amount` / `Time` spans, are also scored from the gold spans. This audits the text analyzer: on the WLP sample it finds 0.85x the gold action count and 0.90x the gold quantity count.
+
+`--steps-out` writes `{protocol_id, steps, license, source_id}` rows. They feed the multi-protocol trajectory builder and `cu_seqlens` packing in `labbench-posttrain`, and the license travels with each row.
+
+```bash
+assayfold density samples/wlp/records.jsonl samples/protocols_io_open/records.jsonl \
+  --out density.jsonl --steps-out protocol_steps.jsonl
+```
+
+`assayfold/protocol_density.py` is the same standard-library analyzer as `labbench-posttrain/posttrain/protocol_density.py`.
+
 ## License policy
 
 - Code: MIT ([LICENSE](LICENSE)).
