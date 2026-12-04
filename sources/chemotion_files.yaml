@@ -1,0 +1,21 @@
+id: chemotion_files
+name: Chemotion Files ELN archival sample & revision logs
+homepage: https://doi.org/10.5281/zenodo.10577628
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence: https://zenodo.org/api/records/10577628
+license_quote: 'Zenodo record 10577628 metadata: license id "cc-by-4.0"'
+license_checked: "2026-12-04"
+commercial_use_ok: true
+redistribution_ok: true
+attribution: >-
+  Bertz, M. et al. The Chemotion Files - Case 001 (v02). Zenodo (2024).
+  doi:10.5281/zenodo.10577628
+modalities: [eln, protocol, sample_lineage, molecule]
+kinds: [experiment, protocol_step]
+access: download
+size_full: "The_Chemotion_Files_Case_001_v02.zip 149,525 bytes (24 files; export.json ELN Sample, Container, Molecule, ResearchPlan & ElementKlass revision logs)"
+status: integrated
+notes: >-
+  Archival Electronic Lab Notebook (ELN) export containing timestamped Sample, Container
+  hierarchy, Molecule, Chemical CAS, ResearchPlan, and Labimotion ElementKlass schema revisions.

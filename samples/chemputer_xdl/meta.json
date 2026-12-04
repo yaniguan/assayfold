@@ -1,0 +1,30 @@
+{
+  "n_records": 12,
+  "quality": {
+    "n_in": 12,
+    "n_out": 12,
+    "failed_checks": {},
+    "n_failures": 0
+  },
+  "created_utc": "2026-12-04T08:46:12Z",
+  "dataset": {
+    "id": "chemputer-modular-xdl-15080399",
+    "source_id": "chemputer_xdl",
+    "name": "Chemputer modular robot XDL synthesis & topology logs",
+    "version": "Zenodo record 15080399",
+    "url": "https://doi.org/10.5281/zenodo.15080399",
+    "license": "CC-BY-4.0",
+    "n_records_total": null,
+    "size_bytes_total": null,
+    "fetched_utc": "2026-12-04T08:46:12Z",
+    "files": {
+      "Graph_1_No_NMR_No_Chromatography.json": "2185614e635a4ec1fa48a64bdcb3e9943cbbf4ff1b4b00d28e7e660379728aa6",
+      "Graph_2_No_NMR_No_Chromatography.json": "568bd70d9073111366700426581f339ea4831c1b65123126b08e71c62ab09fe1",
+      "XDL_1_4a_Synthesis.xdl": "4f1c437019509e90ff7f9bcd2eafd996b3d41fafb1816cee17b8748349412c4c",
+      "XDL_2_5ax_Synthesis.xdl": "0962725418da5eb023df94e3676a560dc97d9755845da65b1a137c60cabd9374"
+    }
+  },
+  "partial_read": false,
+  "converter_skipped_rows": 0,
+  "command": "assayfold sample chemputer_xdl --limit 12"
+}

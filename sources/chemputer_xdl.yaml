@@ -1,0 +1,21 @@
+id: chemputer_xdl
+name: Chemputer modular robot XDL synthesis & topology logs
+homepage: https://doi.org/10.5281/zenodo.15080399
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence: https://zenodo.org/api/records/15080399
+license_quote: 'Zenodo record 15080399 metadata: license id "cc-by-4.0"'
+license_checked: "2026-12-04"
+commercial_use_ok: true
+redistribution_ok: true
+attribution: >-
+  Cronin Group. A Programmable Modular Robot for the Synthesis of Molecular Machines.
+  Zenodo (2025). doi:10.5281/zenodo.15080399
+modalities: [xdl, protocol, hardware_topology, synthesis]
+kinds: [protocol, protocol_step]
+access: download
+size_full: "3 Chemputer hardware graph JSONs (22.9 KB, 22.2 KB, 42.8 KB) and 4 XDL synthesis scripts (6.9-13.8 KB each) on Zenodo"
+status: integrated
+notes: >-
+  Programmable modular synthesis robot XDL blueprints and fluidic valve/pump/reactor/separator
+  topology graphs; parser normalizes the upstream <Reagnet> XML tag typo in XDL_2_5ax/5bx.
