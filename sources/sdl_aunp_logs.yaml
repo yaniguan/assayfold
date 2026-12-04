@@ -1,0 +1,21 @@
+id: sdl_aunp_logs
+name: KIST autonomous gold nanoparticle synthesis & UV-Vis logs
+homepage: https://doi.org/10.5281/zenodo.17786205
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence: https://zenodo.org/api/records/17786205
+license_quote: 'Zenodo record 17786205 metadata: license id "cc-by-4.0"'
+license_checked: "2026-12-04"
+commercial_use_ok: true
+redistribution_ok: true
+attribution: >-
+  KIST Computational Science Research Center. Synthesis data of gold nanoparticle using
+  autonomous lab. Zenodo (2025). doi:10.5281/zenodo.17786205
+modalities: [sdl_campaign, robot_log, spectrum, uv_vis]
+kinds: [experiment, spectrum]
+access: download
+size_full: "TrainSet_withAL.zip 1,692,528 bytes (69 JSON runs) and eval_set.zip 548,694 bytes (50 JSON runs) on Zenodo"
+status: integrated
+notes: >-
+  Autonomous batch synthesis logs recording Doosan robot arm (dsr01), IKA heater-stirrer,
+  syringe dispenser volumes, job timing metadata, active-learning settings, and USB2000+ UV-Vis spectra.

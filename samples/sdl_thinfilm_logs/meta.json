@@ -1,0 +1,27 @@
+{
+  "n_records": 12,
+  "quality": {
+    "n_in": 12,
+    "n_out": 12,
+    "failed_checks": {},
+    "n_failures": 0
+  },
+  "created_utc": "2026-12-04T08:46:13Z",
+  "dataset": {
+    "id": "sdl-thinfilm-16901298",
+    "source_id": "sdl_thinfilm_logs",
+    "name": "Self-Driving Lab thin-film alloy campaign & controller logs",
+    "version": "Zenodo record 16901298 (Experiment_Data.zip)",
+    "url": "https://doi.org/10.5281/zenodo.16901298",
+    "license": "CC-BY-4.0",
+    "n_records_total": null,
+    "size_bytes_total": null,
+    "fetched_utc": "2026-12-04T08:46:13Z",
+    "files": {
+      "Experiment_Data.zip": "772f86d5dae80388f03f63b1ec041285fd767b2d21347e74cb5c95b98b23c3c8"
+    }
+  },
+  "partial_read": false,
+  "converter_skipped_rows": 0,
+  "command": "assayfold sample sdl_thinfilm_logs --limit 12"
+}

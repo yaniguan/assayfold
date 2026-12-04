@@ -1,0 +1,21 @@
+id: sdl_thinfilm_logs
+name: Self-Driving Lab thin-film alloy campaign & controller logs
+homepage: https://doi.org/10.5281/zenodo.16901298
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence: https://zenodo.org/api/records/16901298
+license_quote: 'Zenodo record 16901298 metadata: license id "cc-by-4.0"'
+license_checked: "2026-12-04"
+commercial_use_ok: true
+redistribution_ok: true
+attribution: >-
+  Optimization of Thin Alloy Films in a Self-Driving Lab. Zenodo (2025).
+  doi:10.5281/zenodo.16901298
+modalities: [sdl_campaign, operation_log, electrochemistry]
+kinds: [experiment, observation]
+access: download
+size_full: "Experiment_Data.zip 3,031,621 bytes (960 files: LOG_Campaign1.txt, LOG_Campaign2.txt, and 72 CP/EIS/LPR cell runs)"
+status: integrated
+notes: >-
+  Timestamped gantry and syringe-pump command logs (LOG_Campaign1.txt) aligned with Bayesian
+  optimization Ni/Fe electrodeposition setpoints, CP average potentials, and LPR polarization resistance.

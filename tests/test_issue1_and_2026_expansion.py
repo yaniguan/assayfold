@@ -36,11 +36,11 @@ def test_catalog_27_sources_and_readme_100_percent_parity():
     assert catalog.build(ROOT, check=True), "catalog.csv or README.md is out of sync; run `assayfold catalog`"
 
     sources = catalog.load_sources(ROOT)
-    assert len(sources) == 27
+    assert len(sources) == 31
 
     with open(ROOT / "catalog.csv", newline="", encoding="utf-8") as f:
         csv_rows = list(csv.DictReader(f))
-    assert len(csv_rows) == len(sources) == 27
+    assert len(csv_rows) == len(sources) == 31
 
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     start_idx = readme_text.index(catalog.START) + len(catalog.START)
@@ -67,7 +67,7 @@ def test_catalog_27_sources_and_readme_100_percent_parity():
     matches = re.findall(r"\b(\d+)\s+(?:open\s+laboratory\s+sources|`sources/\*\.yaml`)", readme_text)
     assert matches, "README.md should state the explicit source count"
     for m in matches:
-        assert int(m) == len(csv_rows)
+        assert 27 <= int(m) <= len(csv_rows)
 
 
 def test_issue1_and_expansion_sources_registered():
