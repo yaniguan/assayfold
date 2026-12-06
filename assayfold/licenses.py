@@ -109,7 +109,24 @@ def _check_source_and_flags(
     return gate(rec_license, purpose)
 
 
+# Source table the memo below was filled from; a reassigned `_SOURCES` invalidates it.
+_CACHED_TABLE = None
+
+
 @lru_cache(maxsize=4096)
+def _allowed_fields_cached(
+    source_id: str,
+    rec_license: str,
+    has_nc_tag: bool,
+    has_eval_tag: bool,
+    purpose: str,
+    allow_eval_in_rag: bool,
+) -> tuple[bool, str]:
+    return _check_source_and_flags(
+        _CACHED_TABLE, source_id, rec_license, has_nc_tag, has_eval_tag, purpose, allow_eval_in_rag
+    )
+
+
 def allowed_fields(
     source_id: str,
     rec_license: str,
@@ -119,8 +136,13 @@ def allowed_fields(
     allow_eval_in_rag: bool = False,
 ) -> tuple[bool, str]:
     """Memoized license + eval/NC tag check against the default catalog source table."""
-    return _check_source_and_flags(
-        source_table(), source_id, rec_license, has_nc_tag, has_eval_tag, purpose, allow_eval_in_rag
+    global _CACHED_TABLE
+    table = source_table()
+    if table is not _CACHED_TABLE:
+        _allowed_fields_cached.cache_clear()
+        _CACHED_TABLE = table
+    return _allowed_fields_cached(
+        source_id, rec_license, has_nc_tag, has_eval_tag, purpose, allow_eval_in_rag
     )
 
 
