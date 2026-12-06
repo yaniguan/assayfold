@@ -49,6 +49,17 @@ from .schema import (
     _Model,
 )
 
+
+def _resolve_llm_model(model: "str | None") -> str:
+    """Return the explicit model name, else ``$LLM_MODEL``; no vendor model is assumed."""
+    resolved = model or os.environ.get("LLM_MODEL")
+    if not resolved:
+        raise ValueError(
+            "No LLM model configured: pass model=... or set the LLM_MODEL environment variable."
+        )
+    return resolved
+
+
 PROTOCOL_DAG_SCHEMA_VERSION = "autolab-protocol-dag/v1"
 
 EdgeKind = Literal["RAW", "WAR", "WAW", "DISCOURSE", "TEMPORAL", "CONTROL"]
@@ -1607,7 +1618,7 @@ class LLMUnstructuredProtocolExtractor:
                 raise ProtocolDAGError("OPENAI_API_KEY is not set")
             url = (self.base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
             payload = {
-                "model": self.model or "gpt-4o-mini",
+                "model": _resolve_llm_model(self.model),
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
@@ -1635,7 +1646,7 @@ class LLMUnstructuredProtocolExtractor:
             key = self.api_key or os.environ.get("GEMINI_API_KEY", "")
             if not key:
                 raise ProtocolDAGError("GEMINI_API_KEY is not set")
-            mdl = self.model or "gemini-2.5-flash"
+            mdl = _resolve_llm_model(self.model)
             endpoint = (
                 f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent?key={key}"
             )
@@ -1663,7 +1674,7 @@ class LLMUnstructuredProtocolExtractor:
             if not key:
                 raise ProtocolDAGError("ANTHROPIC_API_KEY is not set")
             payload = {
-                "model": self.model or "claude-3-5-sonnet-latest",
+                "model": _resolve_llm_model(self.model),
                 "max_tokens": 4096,
                 "temperature": 0.0,
                 "system": system_prompt,

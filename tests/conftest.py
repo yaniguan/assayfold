@@ -21,3 +21,9 @@ def rxn():
     return new_record("ord", "t", "r1", Reaction(reactants=["CCO", "CC(=O)O"], products=["CCOC(C)=O"],
                                                   conditions={"temperature": Quantity(value=60, unit="degC")}),
                       license="CC-BY-SA-4.0", origin="real")
+
+
+@pytest.fixture(autouse=True)
+def _llm_model_env(monkeypatch):
+    """LLM backends need an explicit model; tests use a neutral placeholder name."""
+    monkeypatch.setenv("LLM_MODEL", "test-model")
