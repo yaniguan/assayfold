@@ -28,7 +28,7 @@ flowchart LR
 
 ## LLM Non-Standard Input Adapter & CEGAR Loop
 
-`LLMUnstructuredProtocolExtractor` supports pluggable structured JSON-schema providers (`"openai"`, `"gemini"`, `"anthropic"`, `"callable"`, and offline `"deterministic"`):
+`LLMUnstructuredProtocolExtractor` supports pluggable structured JSON-schema providers (`"openai"`, `"gemini"`, `"anthropic"`, `"callable"`, and offline `"deterministic"`): HTTP providers have no default model: pass `model=...` (or `--model`) or set the `LLM_MODEL` environment variable.
 
 1. **Retroactive Clause Inversion**: Correctly reorders all four English temporal clause geometries into causal execution order:
    - `Before X, Y` / `Prior to X, Y` $\implies Y \to X$
