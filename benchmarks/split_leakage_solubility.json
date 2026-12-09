@@ -1,0 +1,117 @@
+{
+  "benchmark": "solubility_split_leakage",
+  "summary": {
+    "n_rows_total": 113926,
+    "n_solutes_total": 10941,
+    "seed": 0,
+    "ratios": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "datasail_vs_scaffold_tanimoto_drop": 0.1176,
+    "wall_sec": 71.0,
+    "verdict": {
+      "datasail_reduces_mean_max_tanimoto_vs_scaffold_by": 0.1176,
+      "datasail_meets_leakage_success_0.05": true,
+      "datasail_holds_80_10_10_within_5pp": false,
+      "scaffold_holds_80_10_10_within_5pp": true,
+      "decision": "ship group_solute + scaffold as supported splits; DataSAIL kept as optional/experimental extra because it could not hold the 80/10/10 ratio on this export (per issue kill criterion)."
+    }
+  },
+  "splits": {
+    "random_rows": {
+      "n_rows": {
+        "train": 91141,
+        "val": 11392,
+        "test": 11393
+      },
+      "row_ratios": {
+        "train": 0.8,
+        "val": 0.1,
+        "test": 0.1
+      },
+      "n_solutes": {
+        "train": 8996,
+        "val": 2321,
+        "test": 2240
+      },
+      "test_rows": 11393,
+      "test_solute_in_train_rate": 0.9186,
+      "mean_max_tanimoto_test_to_train": 0.9706,
+      "test_rows_with_train_neighbor_ge_thr_rate": 0.9454,
+      "neighbor_threshold": 0.7,
+      "n_test_rows_scored": 11392
+    },
+    "group_solute": {
+      "n_rows": {
+        "train": 91141,
+        "val": 11417,
+        "test": 11368
+      },
+      "row_ratios": {
+        "train": 0.8,
+        "val": 0.1002,
+        "test": 0.0998
+      },
+      "n_solutes": {
+        "train": 8829,
+        "val": 1096,
+        "test": 1016
+      },
+      "test_rows": 11368,
+      "test_solute_in_train_rate": 0.0,
+      "mean_max_tanimoto_test_to_train": 0.6136,
+      "test_rows_with_train_neighbor_ge_thr_rate": 0.3293,
+      "neighbor_threshold": 0.7,
+      "n_test_rows_scored": 11368
+    },
+    "scaffold": {
+      "n_rows": {
+        "train": 91095,
+        "val": 11431,
+        "test": 11400
+      },
+      "row_ratios": {
+        "train": 0.7996,
+        "val": 0.1003,
+        "test": 0.1001
+      },
+      "n_solutes": {
+        "train": 7115,
+        "val": 383,
+        "test": 3443
+      },
+      "test_rows": 11400,
+      "test_solute_in_train_rate": 0.0,
+      "mean_max_tanimoto_test_to_train": 0.3892,
+      "test_rows_with_train_neighbor_ge_thr_rate": 0.0557,
+      "neighbor_threshold": 0.7,
+      "n_test_rows_scored": 11398
+    },
+    "datasail": {
+      "n_rows": {
+        "train": 113689,
+        "val": 119,
+        "test": 116
+      },
+      "row_ratios": {
+        "train": 0.9979,
+        "val": 0.001,
+        "test": 0.001
+      },
+      "n_solutes": {
+        "train": 10745,
+        "val": 78,
+        "test": 116
+      },
+      "test_rows": 116,
+      "test_solute_in_train_rate": 0.0,
+      "mean_max_tanimoto_test_to_train": 0.2716,
+      "test_rows_with_train_neighbor_ge_thr_rate": 0.0,
+      "neighbor_threshold": 0.7,
+      "n_test_rows_scored": 116,
+      "wall_sec": 55.8
+    }
+  }
+}

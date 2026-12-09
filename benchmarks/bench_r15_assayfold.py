@@ -146,7 +146,10 @@ def _ref_quantities(rec: Record):
 def _ref_content_key(rec: Record) -> str:
     p = rec.payload
     if p.kind == "molecule":
-        return f"mol|{_ref_smiles_key(p.smiles)}"
+        key = f"mol|{_ref_smiles_key(p.smiles)}"
+        if rec.properties:
+            key += "|props:" + ",".join(sorted(rec.properties))
+        return key
     if p.kind == "reaction":
         reac = ".".join(sorted(_ref_smiles_key(s, strip_atom_map=True) for s in p.reactants if s))
         ag = ".".join(sorted(_ref_smiles_key(s, strip_atom_map=True) for s in p.agents if s))

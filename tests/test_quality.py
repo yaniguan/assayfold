@@ -22,14 +22,16 @@ def test_bad_smiles_flagged():
 
 
 def test_duplicates_reported(mol):
-    dup = new_record("aqsoldb", "t", "other-id", Molecule(smiles="CCO"), license="CC0-1.0", origin="real")
+    dup = new_record("aqsoldb", "t", "other-id", Molecule(smiles="CCO"), license="CC0-1.0", origin="real",
+                     properties=dict(mol.properties))
     kept, rep = quality.run_all([mol, dup])
     assert len(kept) == 1 and rep.counts["duplicate"] == 1
 
 
 def test_duplicates_found_by_canonical_smiles(mol):
     pytest.importorskip("rdkit")
-    dup = new_record("aqsoldb", "t", "other-id", Molecule(smiles="OCC"), license="CC0-1.0", origin="real")
+    dup = new_record("aqsoldb", "t", "other-id", Molecule(smiles="OCC"), license="CC0-1.0", origin="real",
+                     properties=dict(mol.properties))
     kept, rep = quality.run_all([mol, dup])
     assert len(kept) == 1 and rep.counts["duplicate"] == 1
 

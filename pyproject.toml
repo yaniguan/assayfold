@@ -16,6 +16,8 @@ dependencies = ["pydantic>=2", "pandas", "pyarrow", "pyyaml", "requests"]
 chem = ["rdkit"]
 hdf5 = ["h5py"]
 ord = ["ord-schema"]
+splits = ["rdkit"]
+splits-datasail = ["rdkit", "datasail"]  # experimental; see benchmarks/split_leakage_solubility.json
 all = ["rdkit", "h5py", "ord-schema", "py7zr"]
 dev = ["pytest"]
 

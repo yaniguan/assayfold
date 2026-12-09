@@ -488,7 +488,12 @@ def content_key(rec: Record) -> str:
     p = rec.payload
     k = p.kind
     if k == "molecule":
-        return f"mol|{_smiles_key(p.smiles)}"
+        # Property names are part of the key so `--dedup global` never merges, say, an AqSolDB
+        # log_solubility record and a FreeSolv hydration free energy record for one SMILES (#18).
+        key = f"mol|{_smiles_key(p.smiles)}"
+        if rec.properties:
+            key += "|props:" + ",".join(sorted(rec.properties))
+        return key
     if k == "reaction":
         reac = ".".join(sorted(_smiles_key(s, strip_atom_map=True) for s in p.reactants if s))
         ag = ".".join(sorted(_smiles_key(s, strip_atom_map=True) for s in p.agents if s))
@@ -547,7 +552,11 @@ def content_key_dict(d: dict) -> str:
     p = d["payload"]
     k = p["kind"]
     if k == "molecule":
-        return f"mol|{_smiles_key(p['smiles'])}"
+        key = f"mol|{_smiles_key(p['smiles'])}"
+        props = d.get("properties")
+        if props:
+            key += "|props:" + ",".join(sorted(props))
+        return key
     if k == "reaction":
         reac = ".".join(sorted(_smiles_key(s, strip_atom_map=True) for s in p["reactants"] if s))
         ag_l = p.get("agents")
