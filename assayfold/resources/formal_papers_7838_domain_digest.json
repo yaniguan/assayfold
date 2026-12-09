@@ -1,0 +1,3146 @@
+{
+  "schema": "assayfold-formal-papers-7838-precondition-digest/v1",
+  "source_repository": "https://github.com/google-deepmind/formal-papers",
+  "source_data_endpoint": "https://google-deepmind.github.io/formal-papers/data/abs/a_{bucket}.json",
+  "pinned_formalization_tag": "v4.36.0",
+  "wrapper_spdx_license": "Apache-2.0",
+  "manifest_sha256": "1e23d9cefa13f7f421a648382f9743135e6f0a735ae2c0460f847d70dd809b4b",
+  "harvested_corpus_jsonl_sha256": "166450c89f1d1a64df909ecf9717780948699a8fe81c09a43791d8293fa513c4",
+  "harvest_elapsed_seconds": 124.34,
+  "coverage": {
+    "target_errata_papers": 7838,
+    "harvested_errata_papers": 7838,
+    "errata_paper_coverage_ratio": 1.0,
+    "disproof_papers": 7404,
+    "target_errata_fnv1a_buckets": 3509,
+    "standard_control_papers": 600,
+    "total_fetched_fnv1a_buckets": 3586,
+    "http_200_bucket_success_ratio": 1.0,
+    "quarantined_megatheorem_errata_papers": 12,
+    "declared_errata_item_sum": 28510,
+    "raw_fetched_json_errata_items": 28696,
+    "skipped_generic_intro_headers": 2554,
+    "expanded_sub_numbered_items": 8509,
+    "structured_errata_precondition_pairs": 34802,
+    "standard_control_valid_theorems": 1763,
+    "total_corpus_records": 36565,
+    "distinct_arxiv_categories": 51
+  },
+  "integrity_audits": {
+    "split_guard_cross_split_paper_slug_overlap": 0,
+    "editorial_meta_token_leak_count": 0,
+    "unquarantined_megatheorem_train_val_test_count": 0,
+    "paper_slugs_per_split": {
+      "quarantine_megatheorem": 12,
+      "test": 836,
+      "train": 6694,
+      "val": 838
+    },
+    "records_per_split_and_verdict": {
+      "quarantine_megatheorem": {
+        "NEEDS_PRECONDITION": 50
+      },
+      "test": {
+        "NEEDS_PRECONDITION": 3359,
+        "VALID_AS_STATED": 176
+      },
+      "train": {
+        "NEEDS_PRECONDITION": 28068,
+        "VALID_AS_STATED": 1418
+      },
+      "val": {
+        "NEEDS_PRECONDITION": 3325,
+        "VALID_AS_STATED": 169
+      }
+    }
+  },
+  "quarantined_megatheorem_papers": [
+    {
+      "slug": "arxiv-1804.07143",
+      "arxiv_id": "1804.07143",
+      "primary_category": "cs.DS",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 1
+    },
+    {
+      "slug": "arxiv-2106.07706",
+      "arxiv_id": "2106.07706",
+      "primary_category": "math.PR",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 2
+    },
+    {
+      "slug": "arxiv-2107.07288",
+      "arxiv_id": "2107.07288",
+      "primary_category": "math-ph",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 2
+    },
+    {
+      "slug": "arxiv-2107.08895",
+      "arxiv_id": "2107.08895",
+      "primary_category": "math.OC",
+      "domain_bucket": "3_optimization_control_robotics",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 2
+    },
+    {
+      "slug": "arxiv-2307.07222",
+      "arxiv_id": "2307.07222",
+      "primary_category": "cs.DS",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 1
+    },
+    {
+      "slug": "arxiv-2407.15971",
+      "arxiv_id": "2407.15971",
+      "primary_category": "math.NA",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 1
+    },
+    {
+      "slug": "arxiv-2411.05235",
+      "arxiv_id": "2411.05235",
+      "primary_category": "math.PR",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 7
+    },
+    {
+      "slug": "arxiv-2503.15723",
+      "arxiv_id": "2503.15723",
+      "primary_category": "math.ST",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 1
+    },
+    {
+      "slug": "arxiv-2510.05704",
+      "arxiv_id": "2510.05704",
+      "primary_category": "math.NA",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 2
+    },
+    {
+      "slug": "arxiv-2606.06769",
+      "arxiv_id": "2606.06769",
+      "primary_category": "math.ST",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 7
+    },
+    {
+      "slug": "arxiv-2608.26593",
+      "arxiv_id": "2608.26593",
+      "primary_category": "cs.DM",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 1
+    },
+    {
+      "slug": "arxiv-2610.07236",
+      "arxiv_id": "2610.07236",
+      "primary_category": "physics.flu-dyn",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "axiom_tier": "megatheorems",
+      "megatheorem_count": 2
+    }
+  ],
+  "autolab_5_domain_summary": {
+    "1_chem_qbio_biophys": {
+      "errata_papers": 105,
+      "standard_control_papers": 5,
+      "split_verdict_counts": {
+        "train:NEEDS_PRECONDITION": 410,
+        "val:NEEDS_PRECONDITION": 44,
+        "train:VALID_AS_STATED": 7,
+        "test:NEEDS_PRECONDITION": 45
+      }
+    },
+    "2_materials_condmat_fluid_comp": {
+      "errata_papers": 691,
+      "standard_control_papers": 38,
+      "split_verdict_counts": {
+        "train:NEEDS_PRECONDITION": 2805,
+        "val:NEEDS_PRECONDITION": 336,
+        "test:NEEDS_PRECONDITION": 324,
+        "train:VALID_AS_STATED": 57,
+        "quarantine_megatheorem:NEEDS_PRECONDITION": 6,
+        "val:VALID_AS_STATED": 1,
+        "test:VALID_AS_STATED": 2
+      }
+    },
+    "3_optimization_control_robotics": {
+      "errata_papers": 2407,
+      "standard_control_papers": 137,
+      "split_verdict_counts": {
+        "train:NEEDS_PRECONDITION": 8755,
+        "val:NEEDS_PRECONDITION": 1033,
+        "test:NEEDS_PRECONDITION": 999,
+        "train:VALID_AS_STATED": 370,
+        "test:VALID_AS_STATED": 38,
+        "val:VALID_AS_STATED": 28,
+        "quarantine_megatheorem:NEEDS_PRECONDITION": 5
+      }
+    },
+    "4_ml_conformal_stats_prob": {
+      "errata_papers": 2263,
+      "standard_control_papers": 174,
+      "split_verdict_counts": {
+        "quarantine_megatheorem:NEEDS_PRECONDITION": 17,
+        "train:NEEDS_PRECONDITION": 8112,
+        "test:NEEDS_PRECONDITION": 1066,
+        "val:NEEDS_PRECONDITION": 940,
+        "train:VALID_AS_STATED": 426,
+        "test:VALID_AS_STATED": 63,
+        "val:VALID_AS_STATED": 59
+      }
+    },
+    "5_formal_logic_verification_alg": {
+      "errata_papers": 2372,
+      "standard_control_papers": 246,
+      "split_verdict_counts": {
+        "train:VALID_AS_STATED": 558,
+        "train:NEEDS_PRECONDITION": 7986,
+        "val:NEEDS_PRECONDITION": 972,
+        "test:NEEDS_PRECONDITION": 925,
+        "val:VALID_AS_STATED": 81,
+        "test:VALID_AS_STATED": 73,
+        "quarantine_megatheorem:NEEDS_PRECONDITION": 22
+      }
+    }
+  },
+  "arxiv_category_digest": {
+    "cond-mat.dis-nn": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 13,
+      "disproof_papers": 13,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 42,
+      "raw_errata_items": 42,
+      "structured_errata_pairs": 60,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 13
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 30,
+        "SIGN_OR_PREFACTOR_GUARD": 26,
+        "POSITIVITY_OR_LOWER_BOUND": 25,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 24,
+        "DIMENSION_UNIT_SCALING_GUARD": 11,
+        "NONEMPTY_OR_CARDINALITY": 7
+      },
+      "errata_paper_slugs_sha256": "401ce5631d98a6418fb92181668c65cba5a51798b03f611d31d5690508eabac0"
+    },
+    "cond-mat.mes-hall": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 14,
+      "disproof_papers": 11,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 1,
+      "declared_errata_count": 52,
+      "raw_errata_items": 52,
+      "structured_errata_pairs": 80,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 15
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 46,
+        "SIGN_OR_PREFACTOR_GUARD": 39,
+        "POSITIVITY_OR_LOWER_BOUND": 24,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 20,
+        "DIMENSION_UNIT_SCALING_GUARD": 15,
+        "INDEX_OR_SUMMATION_BOUND": 9
+      },
+      "errata_paper_slugs_sha256": "55af4cd951f6e3cede9623a62882906a4295d349553e942c9fe8a6c750c1ba81"
+    },
+    "cond-mat.mtrl-sci": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 5,
+      "disproof_papers": 5,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 24,
+      "raw_errata_items": 24,
+      "structured_errata_pairs": 24,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 5
+      },
+      "top_guard_tags": {
+        "POSITIVITY_OR_LOWER_BOUND": 10,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 10,
+        "SIGN_OR_PREFACTOR_GUARD": 9,
+        "NONDEGENERACY_OR_NONZERO": 7,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 3,
+        "ALGEBRAIC_ORDER_COMMUTATIVITY": 3
+      },
+      "errata_paper_slugs_sha256": "7efaaf3019f4cee334c04d4324acc05618e2a86eef0ca065dba989f8e74abd74"
+    },
+    "cond-mat.quant-gas": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 2,
+      "disproof_papers": 2,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 12,
+      "raw_errata_items": 12,
+      "structured_errata_pairs": 17,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 2
+      },
+      "top_guard_tags": {
+        "SIGN_OR_PREFACTOR_GUARD": 7,
+        "POSITIVITY_OR_LOWER_BOUND": 6,
+        "NONDEGENERACY_OR_NONZERO": 5,
+        "ALGEBRAIC_ORDER_COMMUTATIVITY": 4,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 4,
+        "NONEMPTY_OR_CARDINALITY": 4
+      },
+      "errata_paper_slugs_sha256": "af5c96f7fa9c5d93c6e3d0a4253539107f9f788c219bda64d97cab5f9d191dc4"
+    },
+    "cond-mat.soft": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 10,
+      "disproof_papers": 10,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 1,
+      "declared_errata_count": 29,
+      "raw_errata_items": 23,
+      "structured_errata_pairs": 40,
+      "standard_control_theorems": 1,
+      "licenses": {
+        "CC-BY-4.0": 10,
+        "CC0-1.0": 1
+      },
+      "top_guard_tags": {
+        "SIGN_OR_PREFACTOR_GUARD": 23,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 22,
+        "NONDEGENERACY_OR_NONZERO": 16,
+        "DIMENSION_UNIT_SCALING_GUARD": 14,
+        "POSITIVITY_OR_LOWER_BOUND": 7,
+        "PHYSICAL_THERMODYNAMIC_CONCENTRATION_GUARD": 5
+      },
+      "errata_paper_slugs_sha256": "29a75255fb35ae726d6bd8a277980c540df5655f679c14cc07d3b29faec3a989"
+    },
+    "cond-mat.stat-mech": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 86,
+      "disproof_papers": 83,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 10,
+      "declared_errata_count": 272,
+      "raw_errata_items": 247,
+      "structured_errata_pairs": 378,
+      "standard_control_theorems": 8,
+      "licenses": {
+        "CC-BY-4.0": 91,
+        "CC0-1.0": 1,
+        "CC-BY-3.0": 4
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 184,
+        "SIGN_OR_PREFACTOR_GUARD": 181,
+        "NONDEGENERACY_OR_NONZERO": 150,
+        "POSITIVITY_OR_LOWER_BOUND": 101,
+        "DIMENSION_UNIT_SCALING_GUARD": 51,
+        "INDEX_OR_SUMMATION_BOUND": 32
+      },
+      "errata_paper_slugs_sha256": "183fab7e6f784421fcdad51dc20628a291671bc1696b302a6a876faf6da81f83"
+    },
+    "cond-mat.str-el": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 7,
+      "disproof_papers": 7,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 31,
+      "raw_errata_items": 32,
+      "structured_errata_pairs": 54,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 7
+      },
+      "top_guard_tags": {
+        "SIGN_OR_PREFACTOR_GUARD": 23,
+        "NONDEGENERACY_OR_NONZERO": 23,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 16,
+        "POSITIVITY_OR_LOWER_BOUND": 12,
+        "INDEX_OR_SUMMATION_BOUND": 9,
+        "PHYSICAL_THERMODYNAMIC_CONCENTRATION_GUARD": 5
+      },
+      "errata_paper_slugs_sha256": "72f610331059baa2df42593d739b796cd07cd3a15595b58ff531981656cb373d"
+    },
+    "cond-mat.supr-con": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 3,
+      "disproof_papers": 2,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 14,
+      "raw_errata_items": 14,
+      "structured_errata_pairs": 13,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 3
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 8,
+        "SIGN_OR_PREFACTOR_GUARD": 7,
+        "CONVERGENCE_STABILITY_STEP_SIZE": 3,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 2,
+        "PHYSICAL_THERMODYNAMIC_CONCENTRATION_GUARD": 2,
+        "DIMENSION_UNIT_SCALING_GUARD": 1
+      },
+      "errata_paper_slugs_sha256": "9283a42ae65ece281c1f0af2399eebdb264b2edfd30f6231548e04f06d6bc1f5"
+    },
+    "cs.AI": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 52,
+      "disproof_papers": 47,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 7,
+      "declared_errata_count": 157,
+      "raw_errata_items": 164,
+      "structured_errata_pairs": 189,
+      "standard_control_theorems": 21,
+      "licenses": {
+        "CC-BY-4.0": 57,
+        "CC0-1.0": 2
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 90,
+        "NONDEGENERACY_OR_NONZERO": 77,
+        "POSITIVITY_OR_LOWER_BOUND": 60,
+        "SIGN_OR_PREFACTOR_GUARD": 52,
+        "NONEMPTY_OR_CARDINALITY": 49,
+        "INDEX_OR_SUMMATION_BOUND": 22
+      },
+      "errata_paper_slugs_sha256": "064b4e2b52481bd557a7b8ebdbad2d7b9c5a10dd6fcaf15c17467809c2bc2921"
+    },
+    "cs.DM": {
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "errata_papers": 100,
+      "disproof_papers": 91,
+      "quarantined_megatheorem_papers": 1,
+      "standard_control_papers": 13,
+      "declared_errata_count": 284,
+      "raw_errata_items": 274,
+      "structured_errata_pairs": 379,
+      "standard_control_theorems": 37,
+      "licenses": {
+        "CC-BY-4.0": 107,
+        "CC0-1.0": 3,
+        "CC-BY-3.0": 3
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 199,
+        "POSITIVITY_OR_LOWER_BOUND": 127,
+        "NONDEGENERACY_OR_NONZERO": 101,
+        "SIGN_OR_PREFACTOR_GUARD": 99,
+        "NONEMPTY_OR_CARDINALITY": 89,
+        "DIMENSION_UNIT_SCALING_GUARD": 55
+      },
+      "errata_paper_slugs_sha256": "568b57f18b8b6b7334e2c710990f97da7cf1aa9fc16dcd040d16a4840b8b9bf1"
+    },
+    "cs.DS": {
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "errata_papers": 305,
+      "disproof_papers": 270,
+      "quarantined_megatheorem_papers": 2,
+      "standard_control_papers": 62,
+      "declared_errata_count": 541,
+      "raw_errata_items": 539,
+      "structured_errata_pairs": 949,
+      "standard_control_theorems": 217,
+      "licenses": {
+        "CC-BY-4.0": 348,
+        "CC0-1.0": 6,
+        "CC-BY-3.0": 13
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 495,
+        "POSITIVITY_OR_LOWER_BOUND": 338,
+        "SIGN_OR_PREFACTOR_GUARD": 230,
+        "NONDEGENERACY_OR_NONZERO": 174,
+        "NONEMPTY_OR_CARDINALITY": 161,
+        "INDEX_OR_SUMMATION_BOUND": 141
+      },
+      "errata_paper_slugs_sha256": "43dbacaabb892f54b4bae1b348a019646ed59a06fb974b5a225c84ca601d6ed6"
+    },
+    "cs.FL": {
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "errata_papers": 73,
+      "disproof_papers": 64,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 17,
+      "declared_errata_count": 152,
+      "raw_errata_items": 163,
+      "structured_errata_pairs": 245,
+      "standard_control_theorems": 58,
+      "licenses": {
+        "CC-BY-4.0": 81,
+        "CC0-1.0": 5,
+        "CC-BY-3.0": 4
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 142,
+        "SIGN_OR_PREFACTOR_GUARD": 76,
+        "NONEMPTY_OR_CARDINALITY": 76,
+        "NONDEGENERACY_OR_NONZERO": 58,
+        "POSITIVITY_OR_LOWER_BOUND": 58,
+        "INDEX_OR_SUMMATION_BOUND": 24
+      },
+      "errata_paper_slugs_sha256": "ff22ec81bc693beeb5e102ac906efd95b6718d568c4ac6fafa3af41944811bc8"
+    },
+    "cs.LG": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 706,
+      "disproof_papers": 676,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 61,
+      "declared_errata_count": 2587,
+      "raw_errata_items": 2660,
+      "structured_errata_pairs": 3013,
+      "standard_control_theorems": 158,
+      "licenses": {
+        "CC-BY-4.0": 749,
+        "CC0-1.0": 18
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 1355,
+        "POSITIVITY_OR_LOWER_BOUND": 1240,
+        "NONDEGENERACY_OR_NONZERO": 944,
+        "SIGN_OR_PREFACTOR_GUARD": 850,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 599,
+        "DIMENSION_UNIT_SCALING_GUARD": 573
+      },
+      "errata_paper_slugs_sha256": "6c05a00de63e32f50102874e4806845a135dbc9f5104740aece588baf9041d70"
+    },
+    "cs.LO": {
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "errata_papers": 244,
+      "disproof_papers": 202,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 51,
+      "declared_errata_count": 581,
+      "raw_errata_items": 582,
+      "structured_errata_pairs": 753,
+      "standard_control_theorems": 128,
+      "licenses": {
+        "CC-BY-4.0": 285,
+        "CC-BY-3.0": 7,
+        "CC0-1.0": 3
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 438,
+        "NONEMPTY_OR_CARDINALITY": 241,
+        "SIGN_OR_PREFACTOR_GUARD": 173,
+        "NONDEGENERACY_OR_NONZERO": 170,
+        "POSITIVITY_OR_LOWER_BOUND": 90,
+        "QUANTIFIER_SCOPE_GUARD": 85
+      },
+      "errata_paper_slugs_sha256": "ba69f5f67d856225e2c681a86914a09c20b73132ca6d55d2b02f6e76b97995be"
+    },
+    "cs.MA": {
+      "domain_bucket": "3_optimization_control_robotics",
+      "errata_papers": 12,
+      "disproof_papers": 12,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 2,
+      "declared_errata_count": 41,
+      "raw_errata_items": 42,
+      "structured_errata_pairs": 42,
+      "standard_control_theorems": 10,
+      "licenses": {
+        "CC-BY-3.0": 1,
+        "CC-BY-4.0": 13
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 19,
+        "POSITIVITY_OR_LOWER_BOUND": 19,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 18,
+        "NONEMPTY_OR_CARDINALITY": 11,
+        "SIGN_OR_PREFACTOR_GUARD": 9,
+        "CONVERGENCE_STABILITY_STEP_SIZE": 8
+      },
+      "errata_paper_slugs_sha256": "59e19adee2746c49767f56304d20ed67fb61eb470efc62444817419de0e28854"
+    },
+    "cs.PL": {
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "errata_papers": 23,
+      "disproof_papers": 17,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 6,
+      "declared_errata_count": 43,
+      "raw_errata_items": 43,
+      "structured_errata_pairs": 63,
+      "standard_control_theorems": 6,
+      "licenses": {
+        "CC-BY-4.0": 29
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 35,
+        "SIGN_OR_PREFACTOR_GUARD": 13,
+        "NONEMPTY_OR_CARDINALITY": 12,
+        "NONDEGENERACY_OR_NONZERO": 10,
+        "POSITIVITY_OR_LOWER_BOUND": 10,
+        "INDEX_OR_SUMMATION_BOUND": 9
+      },
+      "errata_paper_slugs_sha256": "ba4da4a0dc01ad0759551ef2737b51efb84fc49ee042c14dad68846a5c8dac03"
+    },
+    "cs.RO": {
+      "domain_bucket": "3_optimization_control_robotics",
+      "errata_papers": 31,
+      "disproof_papers": 30,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 1,
+      "declared_errata_count": 111,
+      "raw_errata_items": 111,
+      "structured_errata_pairs": 125,
+      "standard_control_theorems": 2,
+      "licenses": {
+        "CC-BY-4.0": 32
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 55,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 52,
+        "POSITIVITY_OR_LOWER_BOUND": 34,
+        "SIGN_OR_PREFACTOR_GUARD": 28,
+        "DIMENSION_UNIT_SCALING_GUARD": 23,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 22
+      },
+      "errata_paper_slugs_sha256": "0cb1381077f5b480508cc615f3a31a4ea5e451c697397c4c1e39062d862e4959"
+    },
+    "cs.SC": {
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "errata_papers": 21,
+      "disproof_papers": 19,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 4,
+      "declared_errata_count": 54,
+      "raw_errata_items": 52,
+      "structured_errata_pairs": 79,
+      "standard_control_theorems": 12,
+      "licenses": {
+        "CC-BY-4.0": 24,
+        "CC0-1.0": 1
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 36,
+        "SIGN_OR_PREFACTOR_GUARD": 28,
+        "NONDEGENERACY_OR_NONZERO": 26,
+        "DIMENSION_UNIT_SCALING_GUARD": 18,
+        "POSITIVITY_OR_LOWER_BOUND": 15,
+        "INDEX_OR_SUMMATION_BOUND": 14
+      },
+      "errata_paper_slugs_sha256": "b24c1513f81968c7052498dc2f1dff1e42ea55272f562d703a080acd752773a6"
+    },
+    "eess.SY": {
+      "domain_bucket": "3_optimization_control_robotics",
+      "errata_papers": 252,
+      "disproof_papers": 242,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 12,
+      "declared_errata_count": 893,
+      "raw_errata_items": 913,
+      "structured_errata_pairs": 1071,
+      "standard_control_theorems": 43,
+      "licenses": {
+        "CC-BY-4.0": 262,
+        "CC0-1.0": 2
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 546,
+        "POSITIVITY_OR_LOWER_BOUND": 404,
+        "NONDEGENERACY_OR_NONZERO": 363,
+        "SIGN_OR_PREFACTOR_GUARD": 324,
+        "DIMENSION_UNIT_SCALING_GUARD": 170,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 161
+      },
+      "errata_paper_slugs_sha256": "6083fa14d6f315f94d448657756da76f71d1b54a51a4a88d24a3a180f51d3c8a"
+    },
+    "math-ph": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 355,
+      "disproof_papers": 347,
+      "quarantined_megatheorem_papers": 1,
+      "standard_control_papers": 18,
+      "declared_errata_count": 1471,
+      "raw_errata_items": 1446,
+      "structured_errata_pairs": 1822,
+      "standard_control_theorems": 43,
+      "licenses": {
+        "CC-BY-4.0": 328,
+        "CC-BY-3.0": 18,
+        "CC0-1.0": 27
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 902,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 801,
+        "SIGN_OR_PREFACTOR_GUARD": 729,
+        "POSITIVITY_OR_LOWER_BOUND": 512,
+        "DIMENSION_UNIT_SCALING_GUARD": 280,
+        "INDEX_OR_SUMMATION_BOUND": 182
+      },
+      "errata_paper_slugs_sha256": "1f20d66bd56801b677bf83c430876c94ec97f66224e731eaf08326ef56288ed4"
+    },
+    "math.LO": {
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "errata_papers": 241,
+      "disproof_papers": 225,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 21,
+      "declared_errata_count": 837,
+      "raw_errata_items": 867,
+      "structured_errata_pairs": 999,
+      "standard_control_theorems": 70,
+      "licenses": {
+        "CC-BY-4.0": 240,
+        "CC0-1.0": 17,
+        "CC-BY-3.0": 5
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 585,
+        "NONEMPTY_OR_CARDINALITY": 349,
+        "NONDEGENERACY_OR_NONZERO": 232,
+        "SIGN_OR_PREFACTOR_GUARD": 229,
+        "POSITIVITY_OR_LOWER_BOUND": 139,
+        "QUANTIFIER_SCOPE_GUARD": 120
+      },
+      "errata_paper_slugs_sha256": "02b7f75d98ef5da8fb7669ab3c9f39beb2eefbccfff0ee3de52d3ff2265bb553"
+    },
+    "math.NA": {
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "errata_papers": 1365,
+      "disproof_papers": 1291,
+      "quarantined_megatheorem_papers": 2,
+      "standard_control_papers": 72,
+      "declared_errata_count": 5150,
+      "raw_errata_items": 5229,
+      "structured_errata_pairs": 6438,
+      "standard_control_theorems": 184,
+      "licenses": {
+        "CC-BY-4.0": 1335,
+        "CC0-1.0": 82,
+        "CC-BY-3.0": 20
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 3080,
+        "NONDEGENERACY_OR_NONZERO": 2640,
+        "SIGN_OR_PREFACTOR_GUARD": 2439,
+        "POSITIVITY_OR_LOWER_BOUND": 2179,
+        "DIMENSION_UNIT_SCALING_GUARD": 1128,
+        "INDEX_OR_SUMMATION_BOUND": 952
+      },
+      "errata_paper_slugs_sha256": "f8837924d4af092099c8de3fd87c95b54118b2be0a576adf39cf1d10307d79cc"
+    },
+    "math.OC": {
+      "domain_bucket": "3_optimization_control_robotics",
+      "errata_papers": 2112,
+      "disproof_papers": 2031,
+      "quarantined_megatheorem_papers": 1,
+      "standard_control_papers": 122,
+      "declared_errata_count": 8177,
+      "raw_errata_items": 8233,
+      "structured_errata_pairs": 9554,
+      "standard_control_theorems": 381,
+      "licenses": {
+        "CC-BY-4.0": 2112,
+        "CC0-1.0": 104,
+        "CC-BY-3.0": 18
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 5154,
+        "POSITIVITY_OR_LOWER_BOUND": 3654,
+        "SIGN_OR_PREFACTOR_GUARD": 2930,
+        "NONDEGENERACY_OR_NONZERO": 2919,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 1787,
+        "NONEMPTY_OR_CARDINALITY": 1472
+      },
+      "errata_paper_slugs_sha256": "031d5836839888a0cf5b63d8050bab1c3e72b3a6e82c1a888766d49e64d33bcf"
+    },
+    "math.PR": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 698,
+      "disproof_papers": 657,
+      "quarantined_megatheorem_papers": 2,
+      "standard_control_papers": 65,
+      "declared_errata_count": 2586,
+      "raw_errata_items": 2548,
+      "structured_errata_pairs": 3055,
+      "standard_control_theorems": 236,
+      "licenses": {
+        "CC-BY-4.0": 711,
+        "CC0-1.0": 49,
+        "CC-BY-3.0": 3
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 1470,
+        "POSITIVITY_OR_LOWER_BOUND": 1342,
+        "NONDEGENERACY_OR_NONZERO": 985,
+        "SIGN_OR_PREFACTOR_GUARD": 970,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 475,
+        "NONEMPTY_OR_CARDINALITY": 463
+      },
+      "errata_paper_slugs_sha256": "c9523e5adcafa92e73a871322a94003e5dd7191e6f2117209ae7fab9ef743d11"
+    },
+    "math.ST": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 431,
+      "disproof_papers": 405,
+      "quarantined_megatheorem_papers": 2,
+      "standard_control_papers": 18,
+      "declared_errata_count": 1786,
+      "raw_errata_items": 1799,
+      "structured_errata_pairs": 2119,
+      "standard_control_theorems": 65,
+      "licenses": {
+        "CC0-1.0": 25,
+        "CC-BY-4.0": 418,
+        "CC-BY-3.0": 6
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 966,
+        "POSITIVITY_OR_LOWER_BOUND": 942,
+        "NONDEGENERACY_OR_NONZERO": 712,
+        "SIGN_OR_PREFACTOR_GUARD": 622,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 373,
+        "DIMENSION_UNIT_SCALING_GUARD": 314
+      },
+      "errata_paper_slugs_sha256": "02c4fe6e865b6bc646c26990475ddf77b080933628dceea0366af2e92d5367ad"
+    },
+    "nlin.AO": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 12,
+      "disproof_papers": 9,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 4,
+      "declared_errata_count": 37,
+      "raw_errata_items": 37,
+      "structured_errata_pairs": 61,
+      "standard_control_theorems": 1,
+      "licenses": {
+        "CC-BY-4.0": 16
+      },
+      "top_guard_tags": {
+        "SIGN_OR_PREFACTOR_GUARD": 43,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 39,
+        "NONDEGENERACY_OR_NONZERO": 25,
+        "POSITIVITY_OR_LOWER_BOUND": 17,
+        "DIMENSION_UNIT_SCALING_GUARD": 6,
+        "INDEX_OR_SUMMATION_BOUND": 5
+      },
+      "errata_paper_slugs_sha256": "83f3789b3cd23f16d5719ebb8d2e1ce72c14e05fd878a55f302162616049d064"
+    },
+    "nlin.CD": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 26,
+      "disproof_papers": 25,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 95,
+      "raw_errata_items": 92,
+      "structured_errata_pairs": 102,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 24,
+        "CC0-1.0": 2
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 48,
+        "NONDEGENERACY_OR_NONZERO": 44,
+        "SIGN_OR_PREFACTOR_GUARD": 43,
+        "POSITIVITY_OR_LOWER_BOUND": 30,
+        "DIMENSION_UNIT_SCALING_GUARD": 18,
+        "INDEX_OR_SUMMATION_BOUND": 10
+      },
+      "errata_paper_slugs_sha256": "1862c978ac884989820645b44c2dd10aa35825e0ac6f0080b5da59144e946a18"
+    },
+    "nlin.PS": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 13,
+      "disproof_papers": 13,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 1,
+      "declared_errata_count": 53,
+      "raw_errata_items": 51,
+      "structured_errata_pairs": 85,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 14
+      },
+      "top_guard_tags": {
+        "SIGN_OR_PREFACTOR_GUARD": 47,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 41,
+        "NONDEGENERACY_OR_NONZERO": 35,
+        "POSITIVITY_OR_LOWER_BOUND": 27,
+        "ALGEBRAIC_ORDER_COMMUTATIVITY": 5,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 5
+      },
+      "errata_paper_slugs_sha256": "1a5a7c00bd29e8c3bb5f42ca20807ec8b0fce5146233d0d300077a137049fdb3"
+    },
+    "nlin.SI": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 64,
+      "disproof_papers": 61,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 2,
+      "declared_errata_count": 248,
+      "raw_errata_items": 239,
+      "structured_errata_pairs": 319,
+      "standard_control_theorems": 3,
+      "licenses": {
+        "CC-BY-4.0": 61,
+        "CC-BY-3.0": 1,
+        "CC0-1.0": 4
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 150,
+        "SIGN_OR_PREFACTOR_GUARD": 144,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 135,
+        "POSITIVITY_OR_LOWER_BOUND": 51,
+        "DIMENSION_UNIT_SCALING_GUARD": 45,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 25
+      },
+      "errata_paper_slugs_sha256": "2855e49e4457ecf9fe0c1fb249ac47ac77c8eae41dd844352d13820f223adfd5"
+    },
+    "physics.app-ph": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 5,
+      "disproof_papers": 5,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 11,
+      "raw_errata_items": 11,
+      "structured_errata_pairs": 22,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 5
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 14,
+        "SIGN_OR_PREFACTOR_GUARD": 12,
+        "NONDEGENERACY_OR_NONZERO": 7,
+        "DIMENSION_UNIT_SCALING_GUARD": 4,
+        "PHYSICAL_THERMODYNAMIC_CONCENTRATION_GUARD": 3,
+        "POSITIVITY_OR_LOWER_BOUND": 3
+      },
+      "errata_paper_slugs_sha256": "2a7088b7c99b3db4bc475e3a86fdd9551264abb0a4c5d34bf0fab1764469230e"
+    },
+    "physics.atom-ph": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 1,
+      "disproof_papers": 1,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 5,
+      "raw_errata_items": 5,
+      "structured_errata_pairs": 5,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 1
+      },
+      "top_guard_tags": {
+        "POSITIVITY_OR_LOWER_BOUND": 3,
+        "NONDEGENERACY_OR_NONZERO": 2,
+        "INDEX_OR_SUMMATION_BOUND": 2,
+        "SIGN_OR_PREFACTOR_GUARD": 2,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 1
+      },
+      "errata_paper_slugs_sha256": "6fa33d57ff1aa8bbb0f5b345498476c4fe2df2fe00ffed5e7a75352cf61adbf0"
+    },
+    "physics.bio-ph": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 4,
+      "disproof_papers": 4,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 13,
+      "raw_errata_items": 13,
+      "structured_errata_pairs": 18,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 4
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 11,
+        "POSITIVITY_OR_LOWER_BOUND": 10,
+        "SIGN_OR_PREFACTOR_GUARD": 8,
+        "NONDEGENERACY_OR_NONZERO": 4,
+        "DIMENSION_UNIT_SCALING_GUARD": 3,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 2
+      },
+      "errata_paper_slugs_sha256": "d0f3780cb625bf82487a4e4daeb8a4aadad57eb4a5b400a9c2328ec30f99a67e"
+    },
+    "physics.chem-ph": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 4,
+      "disproof_papers": 4,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 14,
+      "raw_errata_items": 14,
+      "structured_errata_pairs": 20,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 4
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 11,
+        "SIGN_OR_PREFACTOR_GUARD": 7,
+        "POSITIVITY_OR_LOWER_BOUND": 6,
+        "NONDEGENERACY_OR_NONZERO": 4,
+        "INDEX_OR_SUMMATION_BOUND": 3,
+        "DIMENSION_UNIT_SCALING_GUARD": 2
+      },
+      "errata_paper_slugs_sha256": "7ce923dd0e7e98d0ad201dffb30ecc8ae2a31fe3ea43b16f2ec1a688e6d99b52"
+    },
+    "physics.class-ph": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 9,
+      "disproof_papers": 8,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 31,
+      "raw_errata_items": 31,
+      "structured_errata_pairs": 50,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 8,
+        "CC0-1.0": 1
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 21,
+        "SIGN_OR_PREFACTOR_GUARD": 18,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 17,
+        "INDEX_OR_SUMMATION_BOUND": 8,
+        "POSITIVITY_OR_LOWER_BOUND": 8,
+        "DIMENSION_UNIT_SCALING_GUARD": 7
+      },
+      "errata_paper_slugs_sha256": "681917de325c3ad5dbdebd1b6e2f886ca88dcfc0775f48159a573e05f561493f"
+    },
+    "physics.comp-ph": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 11,
+      "disproof_papers": 11,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 43,
+      "raw_errata_items": 47,
+      "structured_errata_pairs": 55,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 10,
+        "CC0-1.0": 1
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 26,
+        "SIGN_OR_PREFACTOR_GUARD": 26,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 26,
+        "POSITIVITY_OR_LOWER_BOUND": 20,
+        "DIMENSION_UNIT_SCALING_GUARD": 7,
+        "ALGEBRAIC_ORDER_COMMUTATIVITY": 6
+      },
+      "errata_paper_slugs_sha256": "80f100fc5bb0ce82b18da142d8874776fbfef90d0f3170bbd2af0d56d11771d8"
+    },
+    "physics.data-an": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 4,
+      "disproof_papers": 4,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 11,
+      "raw_errata_items": 11,
+      "structured_errata_pairs": 10,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 4
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 8,
+        "POSITIVITY_OR_LOWER_BOUND": 4,
+        "INDEX_OR_SUMMATION_BOUND": 4,
+        "SIGN_OR_PREFACTOR_GUARD": 3,
+        "DIMENSION_UNIT_SCALING_GUARD": 3,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 2
+      },
+      "errata_paper_slugs_sha256": "db8f6992057646880eabfdaefc3df2aa9b483f859396181085f5a7a24ffee4e5"
+    },
+    "physics.flu-dyn": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 43,
+      "disproof_papers": 40,
+      "quarantined_megatheorem_papers": 1,
+      "standard_control_papers": 1,
+      "declared_errata_count": 152,
+      "raw_errata_items": 153,
+      "structured_errata_pairs": 224,
+      "standard_control_theorems": 4,
+      "licenses": {
+        "CC-BY-4.0": 44
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 101,
+        "SIGN_OR_PREFACTOR_GUARD": 89,
+        "NONDEGENERACY_OR_NONZERO": 87,
+        "POSITIVITY_OR_LOWER_BOUND": 64,
+        "DIMENSION_UNIT_SCALING_GUARD": 34,
+        "PHYSICAL_THERMODYNAMIC_CONCENTRATION_GUARD": 32
+      },
+      "errata_paper_slugs_sha256": "ee6c206b50d6c873e0940132973c28b75431920d29a4baa4f7ade2b8fee98e04"
+    },
+    "physics.med-ph": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 3,
+      "disproof_papers": 3,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 14,
+      "raw_errata_items": 14,
+      "structured_errata_pairs": 17,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 3
+      },
+      "top_guard_tags": {
+        "CONVERGENCE_STABILITY_STEP_SIZE": 8,
+        "NONDEGENERACY_OR_NONZERO": 8,
+        "POSITIVITY_OR_LOWER_BOUND": 7,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 5,
+        "SIGN_OR_PREFACTOR_GUARD": 3,
+        "DIMENSION_UNIT_SCALING_GUARD": 2
+      },
+      "errata_paper_slugs_sha256": "0a568705d6df48fb8c15f838ba4d873dd0c96ca3c65a66ef0100e02912cda8f2"
+    },
+    "physics.optics": {
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "errata_papers": 13,
+      "disproof_papers": 13,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 57,
+      "raw_errata_items": 57,
+      "structured_errata_pairs": 65,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 13
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 34,
+        "SIGN_OR_PREFACTOR_GUARD": 25,
+        "POSITIVITY_OR_LOWER_BOUND": 17,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 14,
+        "DIMENSION_UNIT_SCALING_GUARD": 14,
+        "INDEX_OR_SUMMATION_BOUND": 11
+      },
+      "errata_paper_slugs_sha256": "4f3a6519a1f18233212c0f3c6bce1b72822e79bab45f154cdefda28795e31a0d"
+    },
+    "q-bio.BM": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 2,
+      "disproof_papers": 2,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 1,
+      "declared_errata_count": 3,
+      "raw_errata_items": 3,
+      "structured_errata_pairs": 8,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 3
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 6,
+        "POSITIVITY_OR_LOWER_BOUND": 4,
+        "NONDEGENERACY_OR_NONZERO": 3,
+        "DIMENSION_UNIT_SCALING_GUARD": 2,
+        "SIGN_OR_PREFACTOR_GUARD": 2,
+        "NONEMPTY_OR_CARDINALITY": 2
+      },
+      "errata_paper_slugs_sha256": "821d44cd6ea3f9915d494717e4516f9e42e3addf75c617d516ecc4feb8cdc5f7"
+    },
+    "q-bio.CB": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 4,
+      "disproof_papers": 4,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 13,
+      "raw_errata_items": 13,
+      "structured_errata_pairs": 22,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 4
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 9,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 8,
+        "SIGN_OR_PREFACTOR_GUARD": 6,
+        "DIMENSION_UNIT_SCALING_GUARD": 5,
+        "QUANTIFIER_SCOPE_GUARD": 5,
+        "POSITIVITY_OR_LOWER_BOUND": 4
+      },
+      "errata_paper_slugs_sha256": "089ef21d9725e300e6930fcbc7d41322dbc810be2f69476e1bcd204604dda82d"
+    },
+    "q-bio.MN": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 5,
+      "disproof_papers": 4,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 1,
+      "declared_errata_count": 13,
+      "raw_errata_items": 14,
+      "structured_errata_pairs": 12,
+      "standard_control_theorems": 1,
+      "licenses": {
+        "CC-BY-4.0": 6
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 5,
+        "POSITIVITY_OR_LOWER_BOUND": 4,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 3,
+        "CONVERGENCE_STABILITY_STEP_SIZE": 2,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 2,
+        "INDEX_OR_SUMMATION_BOUND": 2
+      },
+      "errata_paper_slugs_sha256": "ca778abced01d516205ca9a9787684c9175443913b48058debfeac2eea2eb3f0"
+    },
+    "q-bio.NC": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 14,
+      "disproof_papers": 13,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 39,
+      "raw_errata_items": 38,
+      "structured_errata_pairs": 49,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 14
+      },
+      "top_guard_tags": {
+        "SIGN_OR_PREFACTOR_GUARD": 24,
+        "NONDEGENERACY_OR_NONZERO": 23,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 21,
+        "POSITIVITY_OR_LOWER_BOUND": 21,
+        "DIMENSION_UNIT_SCALING_GUARD": 10,
+        "ALGEBRAIC_ORDER_COMMUTATIVITY": 7
+      },
+      "errata_paper_slugs_sha256": "facdec0af88b444306d3fa61b9989f9b337237ea789eb9581abb850d5be678cb"
+    },
+    "q-bio.PE": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 57,
+      "disproof_papers": 54,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 3,
+      "declared_errata_count": 252,
+      "raw_errata_items": 261,
+      "structured_errata_pairs": 303,
+      "standard_control_theorems": 6,
+      "licenses": {
+        "CC-BY-4.0": 57,
+        "CC0-1.0": 3
+      },
+      "top_guard_tags": {
+        "POSITIVITY_OR_LOWER_BOUND": 147,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 134,
+        "SIGN_OR_PREFACTOR_GUARD": 106,
+        "NONDEGENERACY_OR_NONZERO": 86,
+        "CONVERGENCE_STABILITY_STEP_SIZE": 36,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 32
+      },
+      "errata_paper_slugs_sha256": "c11509932c553c709c937319a289bd35d9aa29a991c4126987b1283acfd7263c"
+    },
+    "q-bio.QM": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 8,
+      "disproof_papers": 7,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 28,
+      "raw_errata_items": 28,
+      "structured_errata_pairs": 29,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 8
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 20,
+        "NONDEGENERACY_OR_NONZERO": 12,
+        "POSITIVITY_OR_LOWER_BOUND": 12,
+        "SIGN_OR_PREFACTOR_GUARD": 12,
+        "DIMENSION_UNIT_SCALING_GUARD": 6,
+        "CONVERGENCE_STABILITY_STEP_SIZE": 5
+      },
+      "errata_paper_slugs_sha256": "617cf6ca88239dda2b76da429c9b5a40b9a8a1273a380b04868aeeadb3fde187"
+    },
+    "q-bio.TO": {
+      "domain_bucket": "1_chem_qbio_biophys",
+      "errata_papers": 3,
+      "disproof_papers": 3,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 0,
+      "declared_errata_count": 9,
+      "raw_errata_items": 10,
+      "structured_errata_pairs": 16,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 3
+      },
+      "top_guard_tags": {
+        "SIGN_OR_PREFACTOR_GUARD": 7,
+        "NONDEGENERACY_OR_NONZERO": 7,
+        "CONVERGENCE_STABILITY_STEP_SIZE": 5,
+        "POSITIVITY_OR_LOWER_BOUND": 5,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 4,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 2
+      },
+      "errata_paper_slugs_sha256": "89794ddac2a60f2d5464ae72f02e49731e6f41c9f187d959306f29e496336b3b"
+    },
+    "stat.AP": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 18,
+      "disproof_papers": 18,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 1,
+      "declared_errata_count": 60,
+      "raw_errata_items": 64,
+      "structured_errata_pairs": 87,
+      "standard_control_theorems": 1,
+      "licenses": {
+        "CC-BY-4.0": 18,
+        "CC-BY-3.0": 1
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 46,
+        "SIGN_OR_PREFACTOR_GUARD": 41,
+        "POSITIVITY_OR_LOWER_BOUND": 39,
+        "NONDEGENERACY_OR_NONZERO": 38,
+        "NONEMPTY_OR_CARDINALITY": 12,
+        "DIMENSION_UNIT_SCALING_GUARD": 10
+      },
+      "errata_paper_slugs_sha256": "c26f66c70a41fde20c5228458ee9be62daaffd3feb16e7a656734eedf4dd0e0a"
+    },
+    "stat.CO": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 22,
+      "disproof_papers": 22,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 2,
+      "declared_errata_count": 100,
+      "raw_errata_items": 101,
+      "structured_errata_pairs": 129,
+      "standard_control_theorems": 4,
+      "licenses": {
+        "CC-BY-4.0": 24
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 59,
+        "SIGN_OR_PREFACTOR_GUARD": 54,
+        "POSITIVITY_OR_LOWER_BOUND": 41,
+        "NONDEGENERACY_OR_NONZERO": 40,
+        "DIMENSION_UNIT_SCALING_GUARD": 16,
+        "NONEMPTY_OR_CARDINALITY": 16
+      },
+      "errata_paper_slugs_sha256": "7284daadbf9f205b2329e08911f2d2c675c0f3968e7d15294741eaa15a0e0b9e"
+    },
+    "stat.ME": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 160,
+      "disproof_papers": 152,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 8,
+      "declared_errata_count": 612,
+      "raw_errata_items": 611,
+      "structured_errata_pairs": 741,
+      "standard_control_theorems": 27,
+      "licenses": {
+        "CC-BY-4.0": 160,
+        "CC0-1.0": 8
+      },
+      "top_guard_tags": {
+        "NONDEGENERACY_OR_NONZERO": 312,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 309,
+        "POSITIVITY_OR_LOWER_BOUND": 286,
+        "SIGN_OR_PREFACTOR_GUARD": 205,
+        "DIMENSION_UNIT_SCALING_GUARD": 153,
+        "NONEMPTY_OR_CARDINALITY": 109
+      },
+      "errata_paper_slugs_sha256": "a6e044591e24fee0a8e47b4552f5892cea4c8af9a8b4a8c92cc3947102e06445"
+    },
+    "stat.ML": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 166,
+      "disproof_papers": 159,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 11,
+      "declared_errata_count": 653,
+      "raw_errata_items": 650,
+      "structured_errata_pairs": 776,
+      "standard_control_theorems": 36,
+      "licenses": {
+        "CC-BY-4.0": 175,
+        "CC0-1.0": 2
+      },
+      "top_guard_tags": {
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 334,
+        "POSITIVITY_OR_LOWER_BOUND": 310,
+        "NONDEGENERACY_OR_NONZERO": 242,
+        "SIGN_OR_PREFACTOR_GUARD": 226,
+        "DIMENSION_UNIT_SCALING_GUARD": 145,
+        "REGULARITY_CONTINUITY_LIPSCHITZ": 122
+      },
+      "errata_paper_slugs_sha256": "cdea8c085a0f8b0051135716c9aae0c495bc142c941ed6608704e78c4d6f88b9"
+    },
+    "stat.OT": {
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "errata_papers": 6,
+      "disproof_papers": 6,
+      "quarantined_megatheorem_papers": 0,
+      "standard_control_papers": 1,
+      "declared_errata_count": 17,
+      "raw_errata_items": 17,
+      "structured_errata_pairs": 16,
+      "standard_control_theorems": 0,
+      "licenses": {
+        "CC-BY-4.0": 7
+      },
+      "top_guard_tags": {
+        "SIGN_OR_PREFACTOR_GUARD": 8,
+        "BOUNDARY_OR_DOMAIN_RESTRICTION": 7,
+        "NONDEGENERACY_OR_NONZERO": 6,
+        "POSITIVITY_OR_LOWER_BOUND": 6,
+        "INDEX_OR_SUMMATION_BOUND": 5,
+        "QUANTIFIER_SCOPE_GUARD": 2
+      },
+      "errata_paper_slugs_sha256": "3087f198549891faa15f2524d887382549fb05117fe7457cdb13737a3ce61b7e"
+    }
+  },
+  "curated_cc_by_exemplars": [
+    {
+      "record_id": "fp7838-err-64b45fcbf962eb",
+      "paper_slug": "arxiv-2101.07372",
+      "arxiv_id": "2101.07372",
+      "year": 2021,
+      "title": "Stability bounds of a delay visco-elastic rheological model with substrate friction",
+      "primary_category": "q-bio.TO",
+      "domain_bucket": "1_chem_qbio_biophys",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 39,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: q-bio.TO] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nThe solution of the system of delay differential equations in Eq. \\eqref{e:systemDF} with initial conditions in Eq. \\eqref{e:ic} is stable as long as, \\begin{equation} k_1+k_2- \\gamma \\eta - k_1 \\gamma \\tau 0. \\end{equation}",
+      "unqualified_claim": "The solution of the system of delay differential equations in Eq. \\eqref{e:systemDF} with initial conditions in Eq. \\eqref{e:ic} is stable as long as, \\begin{equation} k_1+k_2- \\gamma \\eta - k_1 \\gamma \\tau 0. \\end{equation}",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, POSITIVITY_OR_LOWER_BOUND] Theorem 2.19 of Stépán (1989) uses the alternating sum of signs $\\sum_{k=1}^r (-1)^k \\mathrm{sgn}(S(\\rho_k)) = -1$ rather than the raw values $S(\\rho_k)$. Refuted in . Proposition 1 itself is proved directly without relying on Eq. (15), both spectrally via Rouché's theorem and the argument principle and at the solution level",
+      "counterexample_observation": "At the Hurwitz-stable parameter point $(k_1, k_2, \\eta, \\gamma, \\tau) = (1, 1, 1, 1, 0)$ (where `stabilityMargin = 1 0` and all characteristic roots lie in $\\mathrm{Re}(m) < 0$), $R(\\omega) = -\\omega^2 + 1$ has the unique non-negative root $\\rho_1 = 1$ ($r = 1$ odd), and $S(1) = 3$, giving $(-1)^1 S(1) = -3 \\neq -1$, whereas $(-1)^1 \\mathrm{sgn}(S(1)) = -1$.",
+      "formalization_repair": "Theorem 2.19 of Stépán (1989) uses the alternating sum of signs $\\sum_{k=1}^r (-1)^k \\mathrm{sgn}(S(\\rho_k)) = -1$ rather than the raw values $S(\\rho_k)$. Refuted in . Proposition 1 itself is proved directly without relying on Eq. (15), both spectrally via Rouché's theorem and the argument principle and at the solution level via a Lyapunov–Krasovskii functional .",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "POSITIVITY_OR_LOWER_BOUND",
+        "SIGN_OR_PREFACTOR_GUARD",
+        "CONVERGENCE_STABILITY_STEP_SIZE"
+      ],
+      "key_guard_terms": [
+        "omitted",
+        "sign",
+        "function",
+        "mathrm",
+        "criterion",
+        "uses",
+        "alternating",
+        "signs",
+        "sum_",
+        "rho_k"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2101_07372.printedStepanSum_ne_neg_one_of_stable"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-8eb1d01cecba85",
+      "paper_slug": "arxiv-2512.05190",
+      "arxiv_id": "2512.05190",
+      "year": 2025,
+      "title": "Exactly Solvable Population Model with Square-Root Growth Noise and Cell-Size Regulation",
+      "primary_category": "q-bio.PE",
+      "domain_bucket": "1_chem_qbio_biophys",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 71,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: q-bio.PE] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nSec. 5 (`eq:asym_decomp`, `eq:asym_n(s)_exact`, Eqs. 48–54)",
+      "unqualified_claim": "Sec. 5 (`eq:asym_decomp`, `eq:asym_n(s)_exact`, Eqs. 48–54)",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, POSITIVITY_OR_LOWER_BOUND] and : literal of Eqs. (53)–(54). - : proves $\\int_0^\\infty n_0^{\\mathrm{lit}}(s)\\,ds = 0$ for every probability measure $\\pi$ supported almost surely on $(0, 1)$ and every regular CDF $F_d^{\\mathrm{bck}}(s) = \\int_0^s f_d^{\\mathrm{bck}}(u)\\,du$ with integrable $f_d^{\\mathrm{bck}}$ and $f_d^{\\mathrm{bck}}(u)/u$ on $(0, \\infty",
+      "counterexample_observation": "The factor of $2$ appears outside the parenthesized numerator rather than multiplying the first term $\\langle r\\,F_d^{\\mathrm{bck}}(s/r) \\rangle_\\pi$. Because $\\pi$ is a probability density supported on $(0, 1)$, changing variables $u = s / r$ for any regular division-size CDF $F_d^{\\mathrm{bck}}(s) = \\int_0^s f_d^{\\mathrm{bck}}(u)\\,du$ gives $$\\int_0^\\infty \\frac{r\\,F_d^{\\mathrm{bck}}(s/r)}{s^2}\\,ds = \\int_0^\\infty ",
+      "formalization_repair": "and : literal of Eqs. (53)–(54). - : proves $\\int_0^\\infty n_0^{\\mathrm{lit}}(s)\\,ds = 0$ for every probability measure $\\pi$ supported almost surely on $(0, 1)$ and every regular CDF $F_d^{\\mathrm{bck}}(s) = \\int_0^s f_d^{\\mathrm{bck}}(u)\\,du$ with integrable $f_d^{\\mathrm{bck}}$ and $f_d^{\\mathrm{bck}}(u)/u$ on $(0, \\infty)$. - : proves that $\\pi = \\delta_{1/2}$ (symmetric around $1/2$ and supported on $(0, 1)$) an",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "POSITIVITY_OR_LOWER_BOUND",
+        "SIGN_OR_PREFACTOR_GUARD",
+        "REGULARITY_CONTINUITY_LIPSCHITZ"
+      ],
+      "key_guard_terms": [
+        "factor-of-2",
+        "placement",
+        "backward-lineage",
+        "asymmetric",
+        "size",
+        "distribution",
+        "asymmetricdivision",
+        "standard",
+        "axioms",
+        "asymdetsizedensity"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2512_05190.asymDetSizeDensity",
+        "Papers.arxiv_2512_05190.asymSizeDensity",
+        "Papers.arxiv_2512_05190.integral_asymDetSizeDensity_eq_zero",
+        "Papers.arxiv_2512_05190.dirac_half_gamma_two_one_valid",
+        "Papers.arxiv_2512_05190.asymDetSizeDensity_dirac_half_neg",
+        "Papers.arxiv_2512_05190.integral_asymDetSizeDensity_dirac_half_eq_zero",
+        "Papers.arxiv_2512_05190.asymDetSizeDensity_dirac_half_ne_detGeneralSizeDensity",
+        "Papers.arxiv_2512_05190.detGeneralSizeDensity"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-145afedf5bf7ce",
+      "paper_slug": "arxiv-2512.05190",
+      "arxiv_id": "2512.05190",
+      "year": 2025,
+      "title": "Exactly Solvable Population Model with Square-Root Growth Noise and Cell-Size Regulation",
+      "primary_category": "q-bio.PE",
+      "domain_bucket": "1_chem_qbio_biophys",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "discrepancy",
+      "fnv1a_bucket_4096": 71,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: q-bio.PE] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nReference: Farshid Jafarpour, *\"Exactly Solvable Population Model with Square-Root Growth Noise and Cell-Size Regulation\"*, ` ` (DOI: `10.1103/tld7-xr8p`, *Phys. Rev. Research* 8, 033082 (2026)), .",
+      "unqualified_claim": "Reference: Farshid Jafarpour, *\"Exactly Solvable Population Model with Square-Root Growth Noise and Cell-Size Regulation\"*, ` ` (DOI: `10.1103/tld7-xr8p`, *Phys. Rev. Research* 8, 033082 (2026)), .",
+      "surfaced_preconditions": "[SIGN_OR_PREFACTOR_GUARD, BOUNDARY_OR_DOMAIN_RESTRICTION] Restrict domain parameters and add explicit boundary/sign precondition guards matching remark.",
+      "counterexample_observation": "Reference: Farshid Jafarpour, *\"Exactly Solvable Population Model with Square-Root Growth Noise and Cell-Size Regulation\"*, ` ` (DOI: `10.1103/tld7-xr8p`, *Phys. Rev. Research* 8, 033082 (2026)), .",
+      "formalization_repair": "Restrict domain parameters and add explicit boundary/sign precondition guards matching remark.",
+      "precondition_guard_tags": [
+        "SIGN_OR_PREFACTOR_GUARD",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION"
+      ],
+      "key_guard_terms": [
+        "formalisation",
+        "remark",
+        "restrict",
+        "domain",
+        "parameters",
+        "explicit",
+        "boundary",
+        "sign",
+        "precondition",
+        "guards"
+      ],
+      "lean_refs": [],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-4a7e67fad0c658",
+      "paper_slug": "arxiv-2603.08882",
+      "arxiv_id": "2603.08882",
+      "year": 2026,
+      "title": "Automated Classification of Homeostasis Structure in Input-Output Networks",
+      "primary_category": "q-bio.MN",
+      "domain_bucket": "1_chem_qbio_biophys",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 97,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: q-bio.MN] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nFor an input = output network $\\mathcal{G}$ ($\\iota = o$), Theorem `\\label{THM:APPENDAGE_NET}` states that (1) the appendage subnetwork $\\mathcal{A}_{\\mathcal{G}}$ equals the subnetwork generated by all regulatory nodes, and (2) the irreducible factors of $\\det(H)$ correspond to the appendage path components $\\mathcal{A}_k$ of $\\mathcal{A}_{\\mathcal{G}}$ and are given by $\\det(J(\\mathcal{A}_k))$.",
+      "unqualified_claim": "For an input = output network $\\mathcal{G}$ ($\\iota = o$), Theorem `\\label{THM:APPENDAGE_NET}` states that (1) the appendage subnetwork $\\mathcal{A}_{\\mathcal{G}}$ equals the subnetwork generated by all regulatory nodes, and (2) the irreducible factors of $\\det(H)$ correspond to the appendage path components $\\mathcal{A}_k$ of $\\mathcal{A}_{\\mathcal{G}}$ and are given by $\\det(J(\\mathcal{A}_k))$.",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, BOUNDARY_OR_DOMAIN_RESTRICTION] (together with irreducibility of each strongly connected formal Jacobian block from `Dynamics.irreducible_det_formalJacobian_induce_of_stronglyConnected`) proves that `appendageVertexSet G ι ι \\ {ι} = {v | v ≠ ι}`, `(sisoHomeostasisMatrix J ι ι).det` factors as the product of `det(J(C))` over strongly connected componen",
+      "counterexample_observation": "1. By Lemma `\\label{THM:APPENDAGE}` , every node of an $\\iota = o$ network — including the input-output node $\\iota$ itself — is an appendage node, so the vertex set of $\\mathcal{A}_{\\mathcal{G}}$ is the full vertex set $V$, whereas the regulatory subnetwork is induced on the regulatory nodes $V \\setminus \\{\\iota\\}$. 2. Consequently, in a core $\\iota = o$ network, every regulatory node lies on a directed closed walk ",
+      "formalization_repair": "(together with irreducibility of each strongly connected formal Jacobian block from `Dynamics.irreducible_det_formalJacobian_induce_of_stronglyConnected`) proves that `appendageVertexSet G ι ι \\ {ι} = {v | v ≠ ι}`, `(sisoHomeostasisMatrix J ι ι).det` factors as the product of `det(J(C))` over strongly connected components `C : Digraph.SCC (regulatorySubnetwork G ι)`, and at any linearly stable equilibrium with nonzer",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION"
+      ],
+      "key_guard_terms": [
+        "subsection",
+        "label",
+        "appendage_net",
+        "manuscript",
+        "lines",
+        "thm_appendage_net_repair",
+        "inputeqoutput",
+        "together",
+        "irreducibility",
+        "strongly"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2603_08882.zincCoreDigraph_appendage_vs_regulatory_scc",
+        "Papers.arxiv_2603_08882.zincCoreDigraph",
+        "Papers.arxiv_2603_08882.zincLinearField_admissible_stable_and_homeostatic",
+        "Papers.arxiv_2603_08882.thm_appendage_net_repaired",
+        "Dynamics.irreducible_det_formalJacobian_induce_of_stronglyConnected"
+      ],
+      "split": "val"
+    },
+    {
+      "record_id": "fp7838-err-5952d6010ff320",
+      "paper_slug": "arxiv-2609.13310",
+      "arxiv_id": "2609.13310",
+      "year": 2026,
+      "title": "Polymerase-mediated quasispecies dynamics: bifurcations, complementation, and robustness of τ-tipping",
+      "primary_category": "q-bio.PE",
+      "domain_bucket": "1_chem_qbio_biophys",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 21,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: q-bio.PE] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nIn Section 3.1.1 , the printed formula for the mutant genome coordinate of $\\mathbf{x}_4^*$ and $\\mathbf{x}_5^*$ reads $$x_{1(4,5)} = \\frac{\\mu\\bigl[\\alpha(\\delta + \\varepsilon) - \\beta(\\delta - \\varepsilon / r_1) \\pm \\sqrt{(\\delta(\\alpha - \\beta) + \\varepsilon(\\alpha - \\beta / r_1))^2 - 4\\delta\\varepsilon^2(2\\gamma - 1)(\\alpha - \\beta)}\\bigr]}{(4\\gamma - 2)(\\mu - 1)(\\alpha - \\beta)},$$ with $-\\beta(\\delta - \\varepsilon / r_1)$ in place of $-\\beta(\\delta + \\varepsilon / r_1)$ . In Table 1 , for Zone 6 ($\\gamma = 0.95$, $\\mu = 0.8$, with $r_0 = 1$, $r_1 = 0.7$, $k_0 = 0.6$, $k_1 = 0.5$, $\\varepsilon = \\varepsilon_",
+      "unqualified_claim": "In Section 3.1.1 , the printed formula for the mutant genome coordinate of $\\mathbf{x}_4^*$ and $\\mathbf{x}_5^*$ reads $$x_{1(4,5)} = \\frac{\\mu\\bigl[\\alpha(\\delta + \\varepsilon) - \\beta(\\delta - \\varepsilon / r_1) \\pm \\sqrt{(\\delta(\\alpha - \\beta) + \\varepsilon(\\alpha - \\beta / r_1))^2 - 4\\delta\\varepsilon^2(2\\gamma - 1)(\\alpha - \\beta)}\\bigr]}{(4\\gamma - 2)(\\mu - 1)(\\alpha - \\beta)},$$ with $-\\beta(\\delta - \\varepsilon / r_1)$ in place of $-\\beta(\\delta + \\varepsilon / r_1)$ . In Table 1 , for Zone 6 ($\\gamma = 0.95$, $\\mu = 0.8$, with $r_0 = 1$, $r_1 = 0.7$, $k_0 = 0.6$, $k_1 = 0.5$, $\\varepsilon = \\varepsilon_",
+      "surfaced_preconditions": "[POSITIVITY_OR_LOWER_BOUND, SIGN_OR_PREFACTOR_GUARD] Under all standing parameter assumptions ($\\omega \\in \\Omega$, $\\mu \\le 2 - 1/\\gamma$, and nonnegative discriminant), , , and the concrete Zone 5 witness show that the printed formula is not an equilibrium. Replacing $-\\beta(\\delta - \\varepsilon / r_1)$ with $-\\beta(\\delta + \\varepsilon / r_1)$ yields and , verified to vanish",
+      "counterexample_observation": "At ∈ paramDomainOmega`, proves $\\mathrm{fullEq23Disc}(\\mathrm{zone6Point}) = 57/160000 0$, so $\\mathbf{x}_2^*$ and $\\mathbf{x}_3^*$ are real steady states (`fullVectorField_fullEq2_eq_zero`, `fullVectorField_fullEq3_eq_zero`) in $\\mathbb{R}^4 \\setminus \\mathcal{D}$ ($x_{12}^* < 0$, $p_{12}^* 1$ and $x_{13}^* < 0$, $p_{13}^* 1$), whereas the coexistence discriminant for $\\mathbf{x}_{4,5}^*$ is strictly negative ($-198",
+      "formalization_repair": "Under all standing parameter assumptions ($\\omega \\in \\Omega$, $\\mu \\le 2 - 1/\\gamma$, and nonnegative discriminant), , , and the concrete Zone 5 witness show that the printed formula is not an equilibrium. Replacing $-\\beta(\\delta - \\varepsilon / r_1)$ with $-\\beta(\\delta + \\varepsilon / r_1)$ yields and , verified to vanish under `fullVectorField` (`fullVectorField_fullEq4_eq_zero`, `fullVectorField_fullEq5_eq_zero",
+      "precondition_guard_tags": [
+        "POSITIVITY_OR_LOWER_BOUND",
+        "SIGN_OR_PREFACTOR_GUARD"
+      ],
+      "key_guard_terms": [
+        "coexistence",
+        "equilibrium",
+        "sign",
+        "discrepancy",
+        "turner_et_al_jmb",
+        "standing",
+        "parameter",
+        "assumptions",
+        "omega",
+        "gamma"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2609_13310.fullVectorField_fullEq4Printed_ne_zero",
+        "Papers.arxiv_2609_13310.fullVectorField_fullEq5Printed_ne_zero",
+        "Papers.arxiv_2609_13310.zone5Point_printed_not_equilibrium",
+        "Papers.arxiv_2609_13310.zone5Point_admissible",
+        "Papers.arxiv_2609_13310.fullEq4",
+        "Papers.arxiv_2609_13310.fullEq5",
+        "fullVectorField_fullEq4_eq_zero",
+        "fullVectorField_fullEq5_eq_zero"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-2e25229cca95d1",
+      "paper_slug": "arxiv-2110.03842",
+      "arxiv_id": "2110.03842",
+      "year": 2021,
+      "title": "A Short Note on the Exact Counting of Tree-Child Networks",
+      "primary_category": "q-bio.PE",
+      "domain_bucket": "1_chem_qbio_biophys",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 611,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: q-bio.PE] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nThere is a bijection between $\\mathcal{H}_{n,k}$ and $\\mathcal{C}_{n,0}\\times\\binom{\\{1,\\ldots,n\\}}{k}$, where $\\binom{A}{k}$ denotes the set consisting of subsets of $A$ of cardinality $k$.",
+      "unqualified_claim": "There is a bijection between $\\mathcal{H}_{n,k}$ and $\\mathcal{C}_{n,0}\\times\\binom{\\{1,\\ldots,n\\}}{k}$, where $\\binom{A}{k}$ denotes the set consisting of subsets of $A$ of cardinality $k$.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2110_03842.hWordEquivCWordZeroProdPowersetCard",
+        "Papers.arxiv_2110_03842.IsCWord.isCWord_zero_eraseThird",
+        "Papers.arxiv_2110_03842.thirdPredecessors",
+        "Papers.arxiv_2110_03842.IsCWord.isHWord_insertThird"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-66e967c999c395",
+      "paper_slug": "arxiv-2110.03842",
+      "arxiv_id": "2110.03842",
+      "year": 2021,
+      "title": "A Short Note on the Exact Counting of Tree-Child Networks",
+      "primary_category": "q-bio.PE",
+      "domain_bucket": "1_chem_qbio_biophys",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 611,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: q-bio.PE] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nDenote by $R_n$ the number of reticulation nodes of an OTC which is chosen uniformly at random from all OTCs with $n$ leaves. Then, \\[ \\frac{R_n-{\\mathbb E}(R_n)}{\\sqrt{{\\rm Var}(R_n)}}\\stackrel{d}{\\longrightarrow} N(0,1). \\]",
+      "unqualified_claim": "Denote by $R_n$ the number of reticulation nodes of an OTC which is chosen uniformly at random from all OTCs with $n$ leaves. Then, \\[ \\frac{R_n-{\\mathbb E}(R_n)}{\\sqrt{{\\rm Var}(R_n)}}\\stackrel{d}{\\longrightarrow} N(0,1). \\]",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2110_03842.randomReticulationCount",
+        "Papers.arxiv_2110_03842.variance_randomReticulationCount_pos",
+        "Papers.arxiv_2110_03842.tendstoInDistribution_standardized_randomReticulationCount",
+        "Papers.arxiv_2110_03842.tendstoInDistribution_standardized_randomReticulationCount_pos"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-cde540dafd80e5",
+      "paper_slug": "arxiv-1810.09262",
+      "arxiv_id": "1810.09262",
+      "year": 2018,
+      "title": "The Price equation program: simple invariances unify population dynamics, thermodynamics, probability, information and inference",
+      "primary_category": "q-bio.PE",
+      "domain_bucket": "1_chem_qbio_biophys",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 3685,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: q-bio.PE] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nCore definitions (`delta`, `delta2`, `euclidNorm`, `popMean` via `dotProduct`, `relChange`, `relFitness`, `malthusParam`, `popCov`, `popVar`, `discreteFisher`, `discreteJeffreysDiv`, `discreteShannonEntropy` bridged to `pmfShannonEntropyReal`, `unitaryCoord`, `inertialForce`, `normLikelihood`) and basic identities.",
+      "unqualified_claim": "Core definitions (`delta`, `delta2`, `euclidNorm`, `popMean` via `dotProduct`, `relChange`, `relFitness`, `malthusParam`, `popCov`, `popVar`, `discreteFisher`, `discreteJeffreysDiv`, `discreteShannonEntropy` bridged to `pmfShannonEntropyReal`, `unitaryCoord`, `inertialForce`, `normLikelihood`) and basic identities.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms with zero formalization discrepancies.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "verified_standard_decl"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-fc706ffae6a325",
+      "paper_slug": "arxiv-2407.07131",
+      "arxiv_id": "2407.07131",
+      "year": 2024,
+      "title": "A matrix solution to any polygon equation",
+      "primary_category": "math-ph",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 9,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math-ph] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nLet $\\{l_1,\\dots,l_{{\\frac{n-1}{2}}}\\}=\\{1,2,\\dots,n\\}\\setminus\\{k_1,\\ldots ,k_{{\\frac{n+1}{2}}}\\}$ and $L^{\\perp}$ be the orthogonal complement of $L$ in $F^n$, then the Pl{\\\" u}cker coordinates of $L$ and $L^{\\perp}$ are related as follows: \\begin{eqnarray} p_{k_1,\\ldots ,k_{{\\frac{n+1}{2}}}}(L^{\\perp})=(-1)^{\\#(\\{l_1,\\dots,l_{{\\frac{n-1}{2}}}\\}\\cap\\{1,2,\\dots,{\\frac{n+1}{2}}\\})}p_{l_1,\\dots,l_{{\\frac{n-1}{2}}}}(L) \\end{eqnarray} up to a common factor.",
+      "unqualified_claim": "Let $\\{l_1,\\dots,l_{{\\frac{n-1}{2}}}\\}=\\{1,2,\\dots,n\\}\\setminus\\{k_1,\\ldots ,k_{{\\frac{n+1}{2}}}\\}$ and $L^{\\perp}$ be the orthogonal complement of $L$ in $F^n$, then the Pl{\\\" u}cker coordinates of $L$ and $L^{\\perp}$ are related as follows: \\begin{eqnarray} p_{k_1,\\ldots ,k_{{\\frac{n+1}{2}}}}(L^{\\perp})=(-1)^{\\#(\\{l_1,\\dots,l_{{\\frac{n-1}{2}}}\\}\\cap\\{1,2,\\dots,{\\frac{n+1}{2}}\\})}p_{l_1,\\dots,l_{{\\frac{n-1}{2}}}}(L) \\end{eqnarray} up to a common factor.",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, SIGN_OR_PREFACTOR_GUARD] Restrict domain parameters and add explicit boundary/sign precondition guards matching 2. Mathematical issue &.",
+      "counterexample_observation": "For odd $n$, $L \\in \\mathrm{Gr}(\\frac{n-1}{2}, n)$, $L^\\perp \\in \\mathrm{Gr}(\\frac{n+1}{2}, n)$, and complementary index sets $\\{l_1, \\dots, l_{(n-1)/2}\\} = \\{1, \\dots, n\\} \\setminus \\{k_1, \\dots, k_{(n+1)/2}\\}$, Lemma 3.3 claims that up to a common nonzero factor, $$p_{k_1, \\dots, k_{(n+1)/2}}(L^\\perp) = (-1)^{\\#(\\{l_1, \\dots, l_{(n-1)/2}\\} \\cap \\{1, \\dots, \\frac{n+1}{2}\\})} p_{l_1, \\dots, l_{(n-1)/2}}(L).$$ In the ",
+      "formalization_repair": "Restrict domain parameters and add explicit boundary/sign precondition guards matching 2. Mathematical issue &.",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "SIGN_OR_PREFACTOR_GUARD",
+        "INDEX_OR_SUMMATION_BOUND",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION"
+      ],
+      "key_guard_terms": [
+        "mathematical",
+        "issue",
+        "restrict",
+        "domain",
+        "parameters",
+        "explicit",
+        "boundary",
+        "sign",
+        "precondition",
+        "guards"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2407_07131.not_exists_plucker_dual_intersection_sign_odd",
+        "Papers.arxiv_2407_07131.not_exists_ne_zero_plucker_dual_intersection_sign_odd",
+        "Matrix.not_exists_plucker_vandermondeDual25_eq_inter_sign_mul_plucker_compl",
+        "Papers.arxiv_2407_07131.exists_plucker_dual_unshuffle_sign_odd",
+        "Papers.arxiv_2407_07131.exists_plucker_dual_unshuffle_sign_odd_of_mul_transpose_eq_zero",
+        "Papers.arxiv_2407_07131.exists_plucker_dual_neg_one_pow_sum_sub_odd"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-72809a38dd1f19",
+      "paper_slug": "arxiv-2406.18101",
+      "arxiv_id": "2406.18101",
+      "year": 2024,
+      "title": "Cauchy matrix approach to novel extended semi-discrete KP-type systems",
+      "primary_category": "nlin.SI",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 17,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: nlin.SI] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nTwo novel extended semi-discrete KP-type systems, namely partial differential-difference systems with one continuous and two discrete variables, are investigated. Introducing an arbitrary function into the Cauchy matrix function or the plane wave factor allows the implementation of extended integrable systems within the Cauchy matrix approach. We introduce the bilinear $D\\Delta^2$KP system, the extended $D\\Delta^2$pKP, $D\\Delta^2$pmKP, and $D\\Delta^2$SKP systems, all of which are based on the Cauchy matrix approach. This results in a diversity of solutions for these extended systems as contrasted to the usual mul",
+      "unqualified_claim": "Two novel extended semi-discrete KP-type systems, namely partial differential-difference systems with one continuous and two discrete variables, are investigated. Introducing an arbitrary function into the Cauchy matrix function or the plane wave factor allows the implementation of extended integrable systems within the Cauchy matrix approach. We introduce the bilinear $D\\Delta^2$KP system, the extended $D\\Delta^2$pKP, $D\\Delta^2$pmKP, and $D\\Delta^2$SKP systems, all of which are based on the Cauchy matrix approach. This results in a diversity of solutions for these extended systems as contrasted to the usual mul",
+      "surfaced_preconditions": "[SIGN_OR_PREFACTOR_GUARD, BOUNDARY_OR_DOMAIN_RESTRICTION] Restrict domain parameters and add explicit boundary/sign precondition guards matching Omitted hypothesis in Cauchy matrix approach to novel extended semi-discrete KP-type systems.",
+      "counterexample_observation": "Two novel extended semi-discrete KP-type systems, namely partial differential-difference systems with one continuous and two discrete variables, are investigated. Introducing an arbitrary function into the Cauchy matrix function or the plane wave factor allows the implementation of extended integrable systems within the Cauchy matrix approach. We introduce the bilinear $D\\Delta^2$KP system, the extended $D\\Delta^2$pK",
+      "formalization_repair": "Restrict domain parameters and add explicit boundary/sign precondition guards matching Omitted hypothesis in Cauchy matrix approach to novel extended semi-discrete KP-type systems.",
+      "precondition_guard_tags": [
+        "SIGN_OR_PREFACTOR_GUARD",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION",
+        "REGULARITY_CONTINUITY_LIPSCHITZ"
+      ],
+      "key_guard_terms": [
+        "omitted",
+        "hypothesis",
+        "cauchy",
+        "matrix",
+        "approach",
+        "novel",
+        "extended",
+        "semi-discrete",
+        "kp-type",
+        "systems"
+      ],
+      "lean_refs": [],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-0aef96ce743950",
+      "paper_slug": "arxiv-2407.07131",
+      "arxiv_id": "2407.07131",
+      "year": 2024,
+      "title": "A matrix solution to any polygon equation",
+      "primary_category": "math-ph",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 9,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math-ph] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\n(for all $n \\ge 7$, any `[Field F]`, and any injective $\\zeta : \\mathrm{Fin}\\,n \\to F$), (over $\\mathrm{Frac}(F_0[X_0, \\dots, X_{n-1}])$ for all $n \\ge 7$), ($n = 7$ over $\\mathbb{Q}$), and ($n = 7$ over $\\mathrm{Frac}(\\mathbb{Q}[X_0, \\dots, X_6])$) .",
+      "unqualified_claim": "(for all $n \\ge 7$, any `[Field F]`, and any injective $\\zeta : \\mathrm{Fin}\\,n \\to F$), (over $\\mathrm{Frac}(F_0[X_0, \\dots, X_{n-1}])$ for all $n \\ge 7$), ($n = 7$ over $\\mathbb{Q}$), and ($n = 7$ over $\\mathrm{Frac}(\\mathbb{Q}[X_0, \\dots, X_6])$) .",
+      "surfaced_preconditions": "[SIGN_OR_PREFACTOR_GUARD, BOUNDARY_OR_DOMAIN_RESTRICTION] Restrict domain parameters and add explicit boundary/sign precondition guards matching 3. and.",
+      "counterexample_observation": "(for all $n \\ge 7$, any `[Field F]`, and any injective $\\zeta : \\mathrm{Fin}\\,n \\to F$), (over $\\mathrm{Frac}(F_0[X_0, \\dots, X_{n-1}])$ for all $n \\ge 7$), ($n = 7$ over $\\mathbb{Q}$), and ($n = 7$ over $\\mathrm{Frac}(\\mathbb{Q}[X_0, \\dots, X_6])$) .",
+      "formalization_repair": "Restrict domain parameters and add explicit boundary/sign precondition guards matching 3. and.",
+      "precondition_guard_tags": [
+        "SIGN_OR_PREFACTOR_GUARD",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION"
+      ],
+      "key_guard_terms": [
+        "restrict",
+        "domain",
+        "parameters",
+        "explicit",
+        "boundary",
+        "sign",
+        "precondition",
+        "guards",
+        "matching",
+        "not_linearindependent_in"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2407_07131.not_linearIndependent_initialTriangulation_simplexVector",
+        "Papers.arxiv_2407_07131.not_linearIndependent_initialTriangulation_simplexVector_genericZeta",
+        "Papers.arxiv_2407_07131.not_linearIndependent_initialTriangulation_simplexVector_seven_rat",
+        "Papers.arxiv_2407_07131.not_linearIndependent_initialTriangulation_simplexVector_genericZeta_seven",
+        "Papers.arxiv_2407_07131.linearIndependent_initialTriangulation_simplexVector_of_le_six",
+        "Papers.arxiv_2407_07131.linearIndependent_initialTriangulation_simplexVector_iff",
+        "Papers.arxiv_2407_07131.linearIndependent_baseField_initialTriangulation_simplexVector_genericZeta",
+        "Papers.arxiv_2407_07131.finrank_baseField_span_initialTriangulation_simplexVector_genericZeta"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-230eca00c54b10",
+      "paper_slug": "arxiv-2407.07131",
+      "arxiv_id": "2407.07131",
+      "year": 2024,
+      "title": "A matrix solution to any polygon equation",
+      "primary_category": "math-ph",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 9,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math-ph] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nand . The extended matrices satisfy the $n$-gon equation \\eqref{eq:n-gon-odd} or \\eqref{eq:n-gon-even}.",
+      "unqualified_claim": "and . The extended matrices satisfy the $n$-gon equation \\eqref{eq:n-gon-odd} or \\eqref{eq:n-gon-even}.",
+      "surfaced_preconditions": "[SIGN_OR_PREFACTOR_GUARD, BOUNDARY_OR_DOMAIN_RESTRICTION] Restrict domain parameters and add explicit boundary/sign precondition guards matching 3. and.",
+      "counterexample_observation": "and .",
+      "formalization_repair": "Restrict domain parameters and add explicit boundary/sign precondition guards matching 3. and.",
+      "precondition_guard_tags": [
+        "SIGN_OR_PREFACTOR_GUARD",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION"
+      ],
+      "key_guard_terms": [
+        "restrict",
+        "domain",
+        "parameters",
+        "explicit",
+        "boundary",
+        "sign",
+        "precondition",
+        "guards",
+        "matching",
+        "dk21matrix_ne_oddpachner"
+      ],
+      "lean_refs": [
+        "Fin.rev",
+        "Papers.arxiv_2407_07131.dk21Matrix_ne_oddPachnerMatrixSquare_five_rat",
+        "Papers.arxiv_2407_07131.dk21Matrix_ne_oddPachnerMatrixSquare_matrix_five_rat",
+        "Papers.arxiv_2407_07131.dk21Matrix_rev_eq_pachnerMatrix",
+        "Papers.arxiv_2407_07131.dk21Matrix_rev_eq_pachnerMatrix_of_mul_transpose_eq_zero",
+        "Papers.arxiv_2407_07131.dk21Matrix_submatrix_rev_eq_oddPachnerMatrixSquare"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-27fbd964030acc",
+      "paper_slug": "arxiv-2407.07131",
+      "arxiv_id": "2407.07131",
+      "year": 2024,
+      "title": "A matrix solution to any polygon equation",
+      "primary_category": "math-ph",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 9,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math-ph] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nand , building on `Matrix.not_exists_plucker_vandermondeDual25_eq_inter_sign_mul_plucker_compl` .",
+      "unqualified_claim": "and , building on `Matrix.not_exists_plucker_vandermondeDual25_eq_inter_sign_mul_plucker_compl` .",
+      "surfaced_preconditions": "[SIGN_OR_PREFACTOR_GUARD, BOUNDARY_OR_DOMAIN_RESTRICTION] Restrict domain parameters and add explicit boundary/sign precondition guards matching 3. and.",
+      "counterexample_observation": "and , building on `Matrix.not_exists_plucker_vandermondeDual25_eq_inter_sign_mul_plucker_compl` .",
+      "formalization_repair": "Restrict domain parameters and add explicit boundary/sign precondition guards matching 3. and.",
+      "precondition_guard_tags": [
+        "SIGN_OR_PREFACTOR_GUARD",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION"
+      ],
+      "key_guard_terms": [
+        "restrict",
+        "domain",
+        "parameters",
+        "explicit",
+        "boundary",
+        "sign",
+        "precondition",
+        "guards",
+        "matching",
+        "not_exists_plucker_dual_"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2407_07131.not_exists_plucker_dual_intersection_sign_odd",
+        "Papers.arxiv_2407_07131.not_exists_ne_zero_plucker_dual_intersection_sign_odd",
+        "Matrix.not_exists_plucker_vandermondeDual25_eq_inter_sign_mul_plucker_compl",
+        "Papers.arxiv_2407_07131.exists_plucker_dual_unshuffle_sign_odd",
+        "Papers.arxiv_2407_07131.exists_plucker_dual_unshuffle_sign_odd_of_mul_transpose_eq_zero",
+        "Papers.arxiv_2407_07131.exists_plucker_dual_neg_one_pow_sum_sub_odd"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-1498a5fb9c0084",
+      "paper_slug": "arxiv-2301.02957",
+      "arxiv_id": "2301.02957",
+      "year": 2023,
+      "title": "Semi-Analytical Solutions of Shallow Water Waves with Idealised Bottom Topographies",
+      "primary_category": "physics.flu-dyn",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 1051,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: physics.flu-dyn] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nLet $\\{u_n(x,y,t)\\}$, $\\{v_n(x,y,t)\\}$, $\\{h_n(x,y,t)\\}$ be the sequence of decomposed functions of $u$, $v$, and $h$, where their relationship is defined by \\eqref{eq:ADM_iter_Linv} (for $n \\in \\mathbb{N}$). If $D=0$ and the initial conditions $u_0(x,y)$, $v_0(x,y)$, $h_0(x,y)$ satisfy the properties defined in \\rm{(\\ref{PartialDerivIC_x_Cond_sin}-c)}, then the solutions $u$, $v$, and $h$ have the following properties \\begin{subequations} \\begin{align} \\frac{\\upartial u(x,y,t)}{\\upartial x} = &\\frac{\\upartial u(x,y,t)}{\\upartial y} = 0, \\\\ \\frac{\\upartial v(x,y,t)}{\\upartial x} =& \\frac{\\upartial v(x,y,t)}{\\upar",
+      "unqualified_claim": "Let $\\{u_n(x,y,t)\\}$, $\\{v_n(x,y,t)\\}$, $\\{h_n(x,y,t)\\}$ be the sequence of decomposed functions of $u$, $v$, and $h$, where their relationship is defined by \\eqref{eq:ADM_iter_Linv} (for $n \\in \\mathbb{N}$). If $D=0$ and the initial conditions $u_0(x,y)$, $v_0(x,y)$, $h_0(x,y)$ satisfy the properties defined in \\rm{(\\ref{PartialDerivIC_x_Cond_sin}-c)}, then the solutions $u$, $v$, and $h$ have the following properties \\begin{subequations} \\begin{align} \\frac{\\upartial u(x,y,t)}{\\upartial x} = &\\frac{\\upartial u(x,y,t)}{\\upartial y} = 0, \\\\ \\frac{\\upartial v(x,y,t)}{\\upartial x} =& \\frac{\\upartial v(x,y,t)}{\\upar",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2301_02957.adm_order_n_sin",
+        "Papers.arxiv_2301_02957.adm_order_n_sin_nonvacuous"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-3f1962e0686036",
+      "paper_slug": "arxiv-2602.22977",
+      "arxiv_id": "2602.22977",
+      "year": 2026,
+      "title": "Coupling between Phase Separation and Geometry on a Closed Elastic Curve: Free Energy Minimization and Dynamics",
+      "primary_category": "cond-mat.soft",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 809,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: cond-mat.soft] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nLet $\\Gamma$ be an inextensible closed curve of length $L:=\\int_\\Gamma ds$. Fix $c\\in L^2(\\Gamma)$ with total mass $C_0:=\\int_\\Gamma c\\,ds$. Consider $ E[\\kappa;c]:=\\frac12\\int_\\Gamma (\\kappa-\\kappa_0 c)^2\\,ds $ minimized over $\\kappa\\in L^2(\\Gamma)$ subject to the turning number constraint $ \\int_\\Gamma \\kappa\\,ds = K_0. $ Then the unique minimizer is $$ \\kappa^*(s)=\\kappa_0 c(s)+\\lambda, \\qquad \\lambda=\\frac{K_0-\\kappa_0 C_0}{L}, $$ and the minimal energy equals $$ E[\\kappa^*;c] =\\frac12\\int_\\Gamma (\\kappa^*-\\kappa_0 c)^2\\,ds =\\frac12\\,L\\lambda^2 =\\frac{(K_0-\\kappa_0 C_0)^2}{2L}, $$ which depends only on the to",
+      "unqualified_claim": "Let $\\Gamma$ be an inextensible closed curve of length $L:=\\int_\\Gamma ds$. Fix $c\\in L^2(\\Gamma)$ with total mass $C_0:=\\int_\\Gamma c\\,ds$. Consider $ E[\\kappa;c]:=\\frac12\\int_\\Gamma (\\kappa-\\kappa_0 c)^2\\,ds $ minimized over $\\kappa\\in L^2(\\Gamma)$ subject to the turning number constraint $ \\int_\\Gamma \\kappa\\,ds = K_0. $ Then the unique minimizer is $$ \\kappa^*(s)=\\kappa_0 c(s)+\\lambda, \\qquad \\lambda=\\frac{K_0-\\kappa_0 C_0}{L}, $$ and the minimal energy equals $$ E[\\kappa^*;c] =\\frac12\\int_\\Gamma (\\kappa^*-\\kappa_0 c)^2\\,ds =\\frac12\\,L\\lambda^2 =\\frac{(K_0-\\kappa_0 C_0)^2}{2L}, $$ which depends only on the to",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms with zero formalization discrepancies.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "verified_standard_decl"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-47a24af0f51a25",
+      "paper_slug": "arxiv-2608.02861",
+      "arxiv_id": "2608.02861",
+      "year": 2026,
+      "title": "Topological Recursion and Quantum Path Signatures",
+      "primary_category": "math-ph",
+      "domain_bucket": "2_materials_condmat_fluid_comp",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 89,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: math-ph] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nThe unique solution of \\eqref{eq:nc-spectral} is \\begin{equation} W = \\sum_{n=0}^{\\infty}(-1)^n\\sum_{\\pi\\in\\NC(2n)} \\prod_{(a,b)\\in\\pi}\\delta_{i_a i_b}\\;\\xh_{i_1}\\cdots\\xh_{i_{2n}}, \\end{equation} where $\\NC(2n)$ is the set of non-crossing pair partitions of $\\{1,\\ldots,2n\\}$. Equivalently, the ordered moment $M_{i_1\\cdots i_{2n}}$ \\eqref{eq:planar-moments} counts the non-crossing pairings compatible with the colouring. Odd moments are zero for the GUE.",
+      "unqualified_claim": "The unique solution of \\eqref{eq:nc-spectral} is \\begin{equation} W = \\sum_{n=0}^{\\infty}(-1)^n\\sum_{\\pi\\in\\NC(2n)} \\prod_{(a,b)\\in\\pi}\\delta_{i_a i_b}\\;\\xh_{i_1}\\cdots\\xh_{i_{2n}}, \\end{equation} where $\\NC(2n)$ is the set of non-crossing pair partitions of $\\{1,\\ldots,2n\\}$. Equivalently, the ordered moment $M_{i_1\\cdots i_{2n}}$ \\eqref{eq:planar-moments} counts the non-crossing pairings compatible with the colouring. Odd moments are zero for the GUE.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2608_02861.planarMGF_eq_nc2Series",
+        "Papers.arxiv_2608_02861.nc2Coeff_of_odd",
+        "Papers.arxiv_2608_02861.nc2Series_solves_ncSpectral",
+        "Papers.arxiv_2608_02861.nc2Coeff"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-6ab52ff3fa3acd",
+      "paper_slug": "arxiv-2303.09881",
+      "arxiv_id": "2303.09881",
+      "year": 2023,
+      "title": "On a Frank-Wolfe Approach for Abs-smooth Functions",
+      "primary_category": "math.OC",
+      "domain_bucket": "3_optimization_control_robotics",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 6,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.OC] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nIn Remark 2.6(3), the adaptive short-step size is printed as $$\\alpha_t = \\min\\left\\{1,\\, \\frac{\\Delta f(x_t; v_t - x_t)}{2\\gamma \\|v_t - x_t\\|_2^2}\\right\\}.$$",
+      "unqualified_claim": "In Remark 2.6(3), the adaptive short-step size is printed as $$\\alpha_t = \\min\\left\\{1,\\, \\frac{\\Delta f(x_t; v_t - x_t)}{2\\gamma \\|v_t - x_t\\|_2^2}\\right\\}.$$",
+      "surfaced_preconditions": "[POSITIVITY_OR_LOWER_BOUND, SIGN_OR_PREFACTOR_GUARD] `errata2_unnegated_shortStep_counterexample` constructs a convex abs-smooth instance ($f(x) = x_0$ on $C = [-1, 1]$ from $x_0 = 1$) where for every $\\gamma 0$ the un-negated formula produces $\\alpha_0 = -1/(4\\gamma) < 0$, steps outside $C$, and strictly increases $f$. - `IsShortStepASFWSequence` and `shortStep_asfw_convergenc",
+      "counterexample_observation": "By Corollary 2.3, $\\Delta f(x_t; v_t - x_t) \\le 0$ at any subproblem solution $v_t$. Without a minus sign in the numerator, whenever $\\Delta f(x_t; v_t - x_t) < 0$ and $\\gamma 0$, the ratio is strictly negative, so $\\alpha_t < 0$, which violates $\\alpha_t \\in [0, 1]$, can move $x_{t+1} = x_t + \\alpha_t(v_t - x_t)$ outside the feasible set $C$, and increases $f$. The intended formula is $$\\alpha_t = \\min\\left\\{1,\\, \\f",
+      "formalization_repair": "`errata2_unnegated_shortStep_counterexample` constructs a convex abs-smooth instance ($f(x) = x_0$ on $C = [-1, 1]$ from $x_0 = 1$) where for every $\\gamma 0$ the un-negated formula produces $\\alpha_0 = -1/(4\\gamma) < 0$, steps outside $C$, and strictly increases $f$. - `IsShortStepASFWSequence` and `shortStep_asfw_convergence_explicit` / `shortStep_asfw_convergence` formalize the negated short-step rule and prove fe",
+      "precondition_guard_tags": [
+        "POSITIVITY_OR_LOWER_BOUND",
+        "SIGN_OR_PREFACTOR_GUARD",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION",
+        "REGULARITY_CONTINUITY_LIPSCHITZ"
+      ],
+      "key_guard_terms": [
+        "missing",
+        "minus",
+        "sign",
+        "short-step",
+        "size",
+        "formula",
+        "remark",
+        "tep_counterexample",
+        "constructs",
+        "convex"
+      ],
+      "lean_refs": [
+        "errata2_unnegated_shortStep_counterexample",
+        "shortStep_asfw_convergence_explicit",
+        "shortStep_asfw_convergence"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-c7abf1f006f3c4",
+      "paper_slug": "arxiv-2205.05648",
+      "arxiv_id": "2205.05648",
+      "year": 2022,
+      "title": "A Computationally Governed Log-domain Interior-point Method for Model Predictive Control",
+      "primary_category": "math.OC",
+      "domain_bucket": "3_optimization_control_robotics",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 10,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.OC] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\ndefines the adaptive homotopy update by $\\eta_{j+1} = \\arg\\min_{\\eta' \\in (0, \\eta_j]} \\eta'$ subject to $\\lVert d(\\gamma_j, \\eta') \\rVert_\\infty \\le 1$ without clamping $\\eta_{j+1}$ below by the target tolerance $\\eta_f 0$. - shows that on $H = 1, A = 1, c = 0, b = 0$ with $(\\gamma_0, \\eta_0) = (0, 2)$ (where $d(0, \\eta') = 0$ for all $\\eta' 0$), the unguarded infimum collapses $\\eta_1 = 0$ on step 1 and remains $0$ thereafter, violating $\\eta 0$ required by Eq. (30) and Theorem 2. - Clamping the update below by $\\eta_f$ via $\\eta' = \\min(\\eta, \\max(\\eta_f, \\eta^*(\\gamma)))$ preserves $0 < \\eta_k \\le \\eta_0$ and",
+      "unqualified_claim": "defines the adaptive homotopy update by $\\eta_{j+1} = \\arg\\min_{\\eta' \\in (0, \\eta_j]} \\eta'$ subject to $\\lVert d(\\gamma_j, \\eta') \\rVert_\\infty \\le 1$ without clamping $\\eta_{j+1}$ below by the target tolerance $\\eta_f 0$. - shows that on $H = 1, A = 1, c = 0, b = 0$ with $(\\gamma_0, \\eta_0) = (0, 2)$ (where $d(0, \\eta') = 0$ for all $\\eta' 0$), the unguarded infimum collapses $\\eta_1 = 0$ on step 1 and remains $0$ thereafter, violating $\\eta 0$ required by Eq. (30) and Theorem 2. - Clamping the update below by $\\eta_f$ via $\\eta' = \\min(\\eta, \\max(\\eta_f, \\eta^*(\\gamma)))$ preserves $0 < \\eta_k \\le \\eta_0$ and",
+      "surfaced_preconditions": "[POSITIVITY_OR_LOWER_BOUND, NONEMPTY_OR_CARDINALITY] Restrict domain parameters and add explicit boundary/sign precondition guards matching 1. **Lower tolerance guard in Algorithm 1 **.",
+      "counterexample_observation": "defines the adaptive homotopy update by $\\eta_{j+1} = \\arg\\min_{\\eta' \\in (0, \\eta_j]} \\eta'$ subject to $\\lVert d(\\gamma_j, \\eta') \\rVert_\\infty \\le 1$ without clamping $\\eta_{j+1}$ below by the target tolerance $\\eta_f 0$. - shows that on $H = 1, A = 1, c = 0, b = 0$ with $(\\gamma_0, \\eta_0) = (0, 2)$ (where $d(0, \\eta') = 0$ for all $\\eta' 0$), the unguarded infimum collapses $\\eta_1 = 0$ on step 1 and remains $0$",
+      "formalization_repair": "Restrict domain parameters and add explicit boundary/sign precondition guards matching 1. **Lower tolerance guard in Algorithm 1 **.",
+      "precondition_guard_tags": [
+        "POSITIVITY_OR_LOWER_BOUND",
+        "NONEMPTY_OR_CARDINALITY",
+        "SIGN_OR_PREFACTOR_GUARD",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION"
+      ],
+      "key_guard_terms": [
+        "lower",
+        "tolerance",
+        "guard",
+        "algorithm",
+        "restrict",
+        "domain",
+        "parameters",
+        "explicit",
+        "boundary",
+        "sign"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2205_05648.longstepStep_eq_zero_counterexample",
+        "LogDomainQP.lean",
+        "Optimization.InteriorPoint.longstepStep_eq_zero_counterexample",
+        "thm_convergenceOfLDIPM",
+        "thm_convergenceOfLDIPM_stopIter",
+        "cor_eta_f_select",
+        "cor_eta_f_select_margin",
+        "closedLoop_stability_of_longstep_margin"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-f6070f70a33e84",
+      "paper_slug": "arxiv-2205.01093",
+      "arxiv_id": "2205.01093",
+      "year": 2022,
+      "title": "The Subdifferential Descent Method in a Nonsmooth Variational Problem",
+      "primary_category": "math.OC",
+      "domain_bucket": "3_optimization_control_robotics",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 16,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.OC] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nAll discrepancies listed below refer to the compiled source .",
+      "unqualified_claim": "All discrepancies listed below refer to the compiled source .",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, POSITIVITY_OR_LOWER_BOUND] Both items are proved with explicit and adjusted formulations under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Thus problem (1) without (2) has no minimizer. - *Repaired *: Restoring the boundary conditions `HasBoundaryConditions T x₀ xT` (Eq.",
+      "counterexample_observation": "1. **`Theorem 1.2` — Omission of boundary constraints (2) in the Rockafellar existence statement.** After listing Rockafellar's measurability, lower semicontinuity, convexity, and conjugate growth hypotheses , states: *\"Then if only for one absolutely continuous function $x(t)$ integral (1) is finite, then problem (1) has a solution in a class of absolutely continuous functions.\"* Unlike `Theorem 1.1` , neither the f",
+      "formalization_repair": "Both items are proved with explicit and adjusted formulations under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Thus problem (1) without (2) has no minimizer. - *Repaired *: Restoring the boundary conditions `HasBoundaryConditions T x₀ xT` (Eq.",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "POSITIVITY_OR_LOWER_BOUND",
+        "NONEMPTY_OR_CARDINALITY",
+        "SIGN_OR_PREFACTOR_GUARD"
+      ],
+      "key_guard_terms": [
+        "formalisation",
+        "remark",
+        "both",
+        "items",
+        "explicit",
+        "adjusted",
+        "formulations",
+        "standard",
+        "axioms",
+        "propext"
+      ],
+      "lean_refs": [
+        "Classical.choice",
+        "Quot.sound",
+        "Papers.arxiv_2205_01093.theorem_one_two_unconstrained_counterexample",
+        "Papers.arxiv_2205_01093.theorem_one_two_rockafellar_existence",
+        "rockafellar_backward_coercivity_bound",
+        "Papers.arxiv_2205_01093.remark_five_erratum_counterexample",
+        "Papers.arxiv_2205_01093.remark_five_cauchy_schwarz_bound",
+        "Papers.arxiv_2205_01093.remark_five_lambda_bound"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-151add26f9af17",
+      "paper_slug": "arxiv-2205.05648",
+      "arxiv_id": "2205.05648",
+      "year": 2022,
+      "title": "A Computationally Governed Log-domain Interior-point Method for Model Predictive Control",
+      "primary_category": "math.OC",
+      "domain_bucket": "3_optimization_control_robotics",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 10,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.OC] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nSuppose Algorithm~\\ref{algo:longstep} is applied to $\\mc{P}_N(x_k,v)$ and let $\\eta_{f,k}$ represent the truncation tolerance $\\eta_f$ specified in Algorithm~\\ref{algo:longstep} at timestep $k$. Further, let $\\eta_{f,k}$ satisfy \\begin{equation} m \\eta_{f,k} < \\| x_k - \\bar{x}_v \\|_Q^2, \\quad \\forall k \\geq 0, \\end{equation} where $m \\in \\naturals$ is the number of constraints in \\eqref{eq:Condensed_LMPC_OCP} (i.e. $b \\in \\reals^m$). Then, any output of Algorithm~\\ref{algo:longstep} satisfies Theorem~\\ref{thm:stabUnderSubopt}.",
+      "unqualified_claim": "Suppose Algorithm~\\ref{algo:longstep} is applied to $\\mc{P}_N(x_k,v)$ and let $\\eta_{f,k}$ represent the truncation tolerance $\\eta_f$ specified in Algorithm~\\ref{algo:longstep} at timestep $k$. Further, let $\\eta_{f,k}$ satisfy \\begin{equation} m \\eta_{f,k} < \\| x_k - \\bar{x}_v \\|_Q^2, \\quad \\forall k \\geq 0, \\end{equation} where $m \\in \\naturals$ is the number of constraints in \\eqref{eq:Condensed_LMPC_OCP} (i.e. $b \\in \\reals^m$). Then, any output of Algorithm~\\ref{algo:longstep} satisfies Theorem~\\ref{thm:stabUnderSubopt}.",
+      "surfaced_preconditions": "[NONEMPTY_OR_CARDINALITY, BOUNDARY_OR_DOMAIN_RESTRICTION] **Unguarded adaptive homotopy step **: Collapse of $\\eta$ to $0$ refuted under standard Lean axioms by ; sharp $\\eta_f$-guarded repair (`longstepGuardedStep`, `longstepGuardedIter`, `longstepGuardedStopIter`) and global finite-time termination proved under standard Lean axioms in `Optimization.InteriorPoint.longstepGuard",
+      "counterexample_observation": "**Unguarded adaptive homotopy step **: Collapse of $\\eta$ to $0$ refuted under standard Lean axioms by ; sharp $\\eta_f$-guarded repair (`longstepGuardedStep`, `longstepGuardedIter`, `longstepGuardedStopIter`) and global finite-time termination proved under standard Lean axioms in `Optimization.InteriorPoint.longstepGuardedIter_terminates`, , , `cor_eta_f_select`, `cor_eta_f_select_margin`, `closedLoop_stability_of_lo",
+      "formalization_repair": "**Unguarded adaptive homotopy step **: Collapse of $\\eta$ to $0$ refuted under standard Lean axioms by ; sharp $\\eta_f$-guarded repair (`longstepGuardedStep`, `longstepGuardedIter`, `longstepGuardedStopIter`) and global finite-time termination proved under standard Lean axioms in `Optimization.InteriorPoint.longstepGuardedIter_terminates`, , , `cor_eta_f_select`, `cor_eta_f_select_margin`, `closedLoop_stability_of_lo",
+      "precondition_guard_tags": [
+        "NONEMPTY_OR_CARDINALITY",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION",
+        "CONVERGENCE_STABILITY_STEP_SIZE"
+      ],
+      "key_guard_terms": [
+        "refuted",
+        "statements",
+        "sharp",
+        "repairs",
+        "unguarded",
+        "adaptive",
+        "homotopy",
+        "step",
+        "algorithm",
+        "collapse"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2205_05648.longstepStep_eq_zero_counterexample",
+        "Optimization.InteriorPoint.longstepGuardedIter_terminates",
+        "Papers.arxiv_2205_05648.thm_convergenceOfLDIPM",
+        "Papers.arxiv_2205_05648.thm_convergenceOfLDIPM_stopIter",
+        "cor_eta_f_select",
+        "cor_eta_f_select_margin",
+        "closedLoop_stability_of_longstep_margin",
+        "cgMPCStep_feasible_and_suboptimal"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-36aef221327afe",
+      "paper_slug": "arxiv-2603.22802",
+      "arxiv_id": "2603.22802",
+      "year": 2026,
+      "title": "Equivalence of Finite- and Fixed-time Stability to Asymptotic Stability",
+      "primary_category": "math.OC",
+      "domain_bucket": "3_optimization_control_robotics",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 9,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.OC] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nThe compiled statement of Theorem 2 in assumes that $V : \\mathbb{R}^n \\to \\mathbb{R}$ is Lipschitz continuous and Clarke regular with compact sublevel sets, $\\phi : \\mathbb{R} \\to \\mathbb{R}$ is continuous and monotonically increasing with $\\phi(0) = 0$ and $r \\phi(r) 0$ for $r \\ne 0$, and $\\max \\tilde{L}_f V(x) \\le -\\phi(V(x))$ for all $x \\notin M = \\{x \\mid 0 \\in \\tilde{L}_f V(x)\\}$, concluding finite-time convergence to the largest invariant subset $E \\subseteq M \\cap S$ for initial conditions with $V(x(0)) 0$. - The non-negativity normalization $V(x) \\ge 0$ (i.e., $\\inf_x V(x) = 0$) and positive-definiteness",
+      "unqualified_claim": "The compiled statement of Theorem 2 in assumes that $V : \\mathbb{R}^n \\to \\mathbb{R}$ is Lipschitz continuous and Clarke regular with compact sublevel sets, $\\phi : \\mathbb{R} \\to \\mathbb{R}$ is continuous and monotonically increasing with $\\phi(0) = 0$ and $r \\phi(r) 0$ for $r \\ne 0$, and $\\max \\tilde{L}_f V(x) \\le -\\phi(V(x))$ for all $x \\notin M = \\{x \\mid 0 \\in \\tilde{L}_f V(x)\\}$, concluding finite-time convergence to the largest invariant subset $E \\subseteq M \\cap S$ for initial conditions with $V(x(0)) 0$. - The non-negativity normalization $V(x) \\ge 0$ (i.e., $\\inf_x V(x) = 0$) and positive-definiteness",
+      "surfaced_preconditions": "[POSITIVITY_OR_LOWER_BOUND, NONEMPTY_OR_CARDINALITY] in includes `∀ x, 0 ≤ V x` and `∀ x, V x = 0 ↔ 0 ∈ setValuedLieDeriv f V x` and proves both the finite-time bound $T_0 = \\int_0^{V(x_0)} \\frac{dr}{\\phi(r)}$ and the uniform fixed-time bound $T_M$.",
+      "counterexample_observation": "in constructs the smooth, globally Lipschitz 1D system $\\dot{x} = \\frac{x(1 - x^2)}{1 + x^2}$ on `EuclideanSpace ℝ (Fin 1)` with $V(x) = \\sqrt{x^2 + 1} - 2$, $\\phi(r) = \\mathrm{sgn}(r)\\sqrt{|r|}$, and $x_0 = 2$ ($V(x_0) = \\sqrt{5} - 2 0$), proving that all remaining hypotheses of Theorem 2 hold while $x(t) 1$ for all $t \\ge 0$ and $x(t)$ never enters $M = \\{-1, 0, 1\\}$.",
+      "formalization_repair": "in includes `∀ x, 0 ≤ V x` and `∀ x, V x = 0 ↔ 0 ∈ setValuedLieDeriv f V x` and proves both the finite-time bound $T_0 = \\int_0^{V(x_0)} \\frac{dr}{\\phi(r)}$ and the uniform fixed-time bound $T_M$.",
+      "precondition_guard_tags": [
+        "POSITIVITY_OR_LOWER_BOUND",
+        "NONEMPTY_OR_CARDINALITY",
+        "REGULARITY_CONTINUITY_LIPSCHITZ"
+      ],
+      "key_guard_terms": [
+        "non-negativity",
+        "normalization",
+        "label",
+        "lasalle",
+        "exists_invariant_and_fin",
+        "itetime_convergence_lasa",
+        "nonsmoothlasalle",
+        "includes",
+        "setvaluedliederiv",
+        "both"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2603_22802.counterexample_unnormalized_thm2",
+        "NonsmoothLaSalle.lean",
+        "Papers.arxiv_2603_22802.exists_invariant_and_finiteTime_convergence_lasalle",
+        "smoothLieDeriv_second_lineIntegralPotential_of_lt_one",
+        "smoothLieDeriv_second_lineIntegralPotential_of_one_lt",
+        "ModifiedSpectral.lean",
+        "ModifiedStability.lean"
+      ],
+      "split": "val"
+    },
+    {
+      "record_id": "fp7838-std-0633e9f449500b",
+      "paper_slug": "arxiv-2610.30524",
+      "arxiv_id": "2610.30524",
+      "year": 2026,
+      "title": "LLM2Cert: LLM Synthesis of Certificates with SMT/Lean Verification",
+      "primary_category": "eess.SY",
+      "domain_bucket": "3_optimization_control_robotics",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 115,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: eess.SY] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\n\\normalfont Assume that the origin is an equilibrium of the closed-loop system. Let $\\mathcal{N}\\subseteq\\mathbb{R}^n$ be a neighborhood of the origin, let $V:\\mathbb{R}^n\\to\\mathbb{R}$ be continuous and, in the continuous-time case, continuously differentiable, and let $c>0$. Define the sublevel set $\\Omega_c := \\{x\\in\\mathbb{R}^n : V(x)\\leq c\\}$. Suppose that: \\begin{enumerate} \\setlength{\\itemsep}{1pt} \\setlength{\\parskip}{0pt} \\setlength{\\parsep}{0pt} \\item $V(0)=0$. \\item $V(x)>0$ for all $x\\in\\Omega_c\\setminus\\{0\\}$. \\item $\\mathcal{D}_\\pi V(x)<0$ for all $x\\in\\Omega_c\\setminus\\{0\\}$. \\item $\\Omega_c$ is co",
+      "unqualified_claim": "\\normalfont Assume that the origin is an equilibrium of the closed-loop system. Let $\\mathcal{N}\\subseteq\\mathbb{R}^n$ be a neighborhood of the origin, let $V:\\mathbb{R}^n\\to\\mathbb{R}$ be continuous and, in the continuous-time case, continuously differentiable, and let $c>0$. Define the sublevel set $\\Omega_c := \\{x\\in\\mathbb{R}^n : V(x)\\leq c\\}$. Suppose that: \\begin{enumerate} \\setlength{\\itemsep}{1pt} \\setlength{\\parskip}{0pt} \\setlength{\\parsep}{0pt} \\item $V(0)=0$. \\item $V(x)>0$ for all $x\\in\\Omega_c\\setminus\\{0\\}$. \\item $\\mathcal{D}_\\pi V(x)<0$ for all $x\\in\\Omega_c\\setminus\\{0\\}$. \\item $\\Omega_c$ is co",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2610_30524.continuous_roa_of_sublevel",
+        "Papers.arxiv_2610_30524.continuous_roa_of_lyapunov_sublevel",
+        "Papers.arxiv_2610_30524.discrete_roa_of_sublevel",
+        "Papers.arxiv_2610_30524.discrete_roa_of_lyapunov_sublevel"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-0986d6ae80856d",
+      "paper_slug": "arxiv-2310.07906",
+      "arxiv_id": "2310.07906",
+      "year": 2023,
+      "title": "Power Tracking Control of Heterogeneous Populations of TCLs with Partially Measured States",
+      "primary_category": "eess.SY",
+      "domain_bucket": "3_optimization_control_robotics",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 106,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: eess.SY] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nSystem~\\eqref{eq: nonlinear system} is FTISS if it admits a finite-time ISS Lyapunov function.",
+      "unqualified_claim": "System~\\eqref{eq: nonlinear system} is FTISS if it admits a finite-time ISS Lyapunov function.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2310_07906.ftiss_of_ftissLyapunov"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-4f937bf6fe7fbd",
+      "paper_slug": "arxiv-2610.30524",
+      "arxiv_id": "2610.30524",
+      "year": 2026,
+      "title": "LLM2Cert: LLM Synthesis of Certificates with SMT/Lean Verification",
+      "primary_category": "eess.SY",
+      "domain_bucket": "3_optimization_control_robotics",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 115,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: eess.SY] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\n\\normalfont If $B$ satisfies the conditions of Theorem~\\ref{thm:barrier_safety} and $B(x)\\geq0$ for all $x\\in\\mathcal{X}_I$, then Problem~\\ref{prob:safety} is verified.",
+      "unqualified_claim": "\\normalfont If $B$ satisfies the conditions of Theorem~\\ref{thm:barrier_safety} and $B(x)\\geq0$ for all $x\\in\\mathcal{X}_I$, then Problem~\\ref{prob:safety} is verified.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2610_30524.continuous_barrier_safety",
+        "Papers.arxiv_2610_30524.discrete_barrier_safety",
+        "Papers.arxiv_2610_30524.extendS011_safe"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-06ed33343293c0",
+      "paper_slug": "arxiv-2303.13093",
+      "arxiv_id": "2303.13093",
+      "year": 2023,
+      "title": "Type-II Saddles and Probabilistic Stability of Stochastic Gradient Descent",
+      "primary_category": "cs.LG",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 8,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: cs.LG] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nLet $\\theta_t$ follow Eq.~\\eqref{eq: sgd dynamics linearized} around a critical point $\\theta^*$ of an arbitrary loss function. Then, for any fixed $\\lambda$, \\begin{enumerate}[noitemsep,topsep=1pt, parsep=1pt,partopsep=1pt] \\item there exists a data distribution such that $\\theta_t$ is probabilistically stable but {not} $L_p$-stable; \\item if $\\theta^*$ is a saddle point and $p \\geq 1$, the set of $\\theta_0$ that is $L_p$-stable has Lebesgue measure zero. \\end{enumerate}",
+      "unqualified_claim": "Let $\\theta_t$ follow Eq.~\\eqref{eq: sgd dynamics linearized} around a critical point $\\theta^*$ of an arbitrary loss function. Then, for any fixed $\\lambda$, \\begin{enumerate}[noitemsep,topsep=1pt, parsep=1pt,partopsep=1pt] \\item there exists a data distribution such that $\\theta_t$ is probabilistically stable but {not} $L_p$-stable; \\item if $\\theta^*$ is a saddle point and $p \\geq 1$, the set of $\\theta_0$ that is $L_p$-stable has Lebesgue measure zero. \\end{enumerate}",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, POSITIVITY_OR_LOWER_BOUND] `rankOne_probabilisticStability_iff` assumes $1 - \\lambda h_0 \\neq 0$ almost surely, $\\log|1 - \\lambda h_0| \\in L^1(\\mathbb{P})$, $\\langle n, \\theta_0 - \\theta^* \\rangle \\neq 0$, and the nonzero Lyapunov-exponent guard $\\mathbb{E}[\\log|1 - \\lambda h_0|] \\neq 0$ . - `rankOne_probabilisticStability_iff_extended` unifies the re",
+      "counterexample_observation": "Section 4.2 and Appendix B.1 . - **Notes & **: - `rankOne_probabilisticStability_iff` assumes $1 - \\lambda h_0 \\neq 0$ almost surely, $\\log|1 - \\lambda h_0| \\in L^1(\\mathbb{P})$, $\\langle n, \\theta_0 - \\theta^* \\rangle \\neq 0$, and the nonzero Lyapunov-exponent guard $\\mathbb{E}[\\log|1 - \\lambda h_0|] \\neq 0$ . - `rankOne_probabilisticStability_iff_extended` unifies the real-integrable case with both zero-step absorp",
+      "formalization_repair": "`rankOne_probabilisticStability_iff` assumes $1 - \\lambda h_0 \\neq 0$ almost surely, $\\log|1 - \\lambda h_0| \\in L^1(\\mathbb{P})$, $\\langle n, \\theta_0 - \\theta^* \\rangle \\neq 0$, and the nonzero Lyapunov-exponent guard $\\mathbb{E}[\\log|1 - \\lambda h_0|] \\neq 0$ . - `rankOne_probabilisticStability_iff_extended` unifies the real-integrable case with both zero-step absorption ($\\mathbb{P}(1 - \\lambda h_0 = 0) 0$) and di",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "POSITIVITY_OR_LOWER_BOUND",
+        "BOUNDARY_OR_DOMAIN_RESTRICTION",
+        "REGULARITY_CONTINUITY_LIPSCHITZ"
+      ],
+      "key_guard_terms": [
+        "rank-1",
+        "stability",
+        "edge",
+        "cases",
+        "boundary",
+        "typo",
+        "version5_arxiv",
+        "rankone_probabilisticsta",
+        "bility_iff",
+        "rankonestability"
+      ],
+      "lean_refs": [
+        "rankOne_probabilisticStability_iff",
+        "RankOneStability.lean",
+        "rankOne_probabilisticStability_iff_extended",
+        "errata_rankOne_zero_proj_counterexample",
+        "errata_rankOne_m_between_zero_and_one_counterexample",
+        "not_rankOne_probabilisticStability_of_symm_mean_zero"
+      ],
+      "split": "test"
+    },
+    {
+      "record_id": "fp7838-err-5a35b512fec285",
+      "paper_slug": "arxiv-2310.05671",
+      "arxiv_id": "2310.05671",
+      "year": 2023,
+      "title": "Convexity and monotonicity of the probability mass function of the Poisson distribution of order $k$",
+      "primary_category": "math.PR",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 19,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.PR] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nFor fixed $k\\ge2$ and $\\lambda>0$, the $m^{th}$ finite difference $\\Delta_m(n)$ (see eq.~\\eqref{eq:Delta_m_def}) is given as follows and is strictly positive for all $m\\in[1,k-1]$ and all $n\\in[m+1,k]$. \\begin{equation} \\Delta_m(n) = \\sum_{j=m+1}^n \\binom{n-m-1}{j-m-1}\\,\\frac{\\lambda^j}{j!} \\;\\; >\\;\\; 0\\,. \\end{equation}",
+      "unqualified_claim": "For fixed $k\\ge2$ and $\\lambda>0$, the $m^{th}$ finite difference $\\Delta_m(n)$ (see eq.~\\eqref{eq:Delta_m_def}) is given as follows and is strictly positive for all $m\\in[1,k-1]$ and all $n\\in[m+1,k]$. \\begin{equation} \\Delta_m(n) = \\sum_{j=m+1}^n \\binom{n-m-1}{j-m-1}\\,\\frac{\\lambda^j}{j!} \\;\\; >\\;\\; 0\\,. \\end{equation}",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, POSITIVITY_OR_LOWER_BOUND] shows the literal `(-1)^{j-1}` formula equals `-poissonOrderBackwardDiff k r m n`, and evaluates it at $k = 2, \\lambda = 1, m = 1, n = 2$ to $-1/2 < 0$ (and `rawAlternatingBackwardDiff_two_one_two_ne_diff` shows $-1/2 \\ne h_2(2; 1) - h_2(1; 1) = 1/2$). - Amended definition uses `(-1)^j` (equivalently the iterated forward dif",
+      "counterexample_observation": "Eq. (3.2) defines $\\Delta_m(n) = \\sum_{j=0}^m \\binom{m}{j} (-1)^{j-1} p_{n-j}$ (exponent `j - 1`), and repeats `(-1)^{j-1}`. Because $(-1)^{0-1} = -1$, this sign convention negates the intended backward finite difference, disagreeing with eqs. (3.3a)–(3.3b) ($\\Delta_1(n) = p_n - p_{n-1}$, $\\Delta_2(n) = p_n - 2p_{n-1} + p_{n-2}$) and making Proposition 3.1 ($\\Delta_m(n) 0$) false for every $k \\ge 2$, $\\lambda 0$, $1 ",
+      "formalization_repair": "shows the literal `(-1)^{j-1}` formula equals `-poissonOrderBackwardDiff k r m n`, and evaluates it at $k = 2, \\lambda = 1, m = 1, n = 2$ to $-1/2 < 0$ (and `rawAlternatingBackwardDiff_two_one_two_ne_diff` shows $-1/2 \\ne h_2(2; 1) - h_2(1; 1) = 1/2$). - Amended definition uses `(-1)^j` (equivalently the iterated forward difference `(fwdDiff 1)^[m] (poissonOrderScaledPMF k r) (n - m)`), with amended Proposition 3.1 p",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "POSITIVITY_OR_LOWER_BOUND",
+        "NONEMPTY_OR_CARDINALITY",
+        "SIGN_OR_PREFACTOR_GUARD"
+      ],
+      "key_guard_terms": [
+        "alternating",
+        "sign",
+        "exponent",
+        "backward",
+        "finite-difference",
+        "rawalternatingbackwarddi",
+        "ff_eq_neg_backwarddiff",
+        "literal",
+        "formula",
+        "equals"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2310_05671.rawAlternatingBackwardDiff_eq_neg_backwardDiff",
+        "Papers.arxiv_2310_05671.rawAlternatingBackwardDiff_two_one_two_lt_zero",
+        "rawAlternatingBackwardDiff_two_one_two_ne_diff",
+        "Papers.arxiv_2310_05671.poissonOrderBackwardDiff",
+        "poissonOrderBackwardDiff_pos_of_le",
+        "Papers.arxiv_2310_05671.poissonOrderBackwardDiff_firstBlock_pos",
+        "FirstBlock.lean"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-96086920d01006",
+      "paper_slug": "arxiv-2402.03295",
+      "arxiv_id": "2402.03295",
+      "year": 2024,
+      "title": "Ginger: An Efficient Curvature Approximation with Linear Complexity for General Neural Networks",
+      "primary_category": "cs.LG",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 17,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: cs.LG] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nAlgorithm 1 `upd(U, \\sigma, d)` reads: - : $h \\gets \\mathrm{drt}(U, \\alpha \\sigma, d)$ - : $K_{\\gamma/\\alpha} \\gets ((\\gamma/\\alpha)^2 I + (\\gamma/\\alpha)\\Sigma)^{-1} \\Sigma$ - : $U, K \\gets \\mathrm{r1u}(U, K_{\\gamma/a}, \\sqrt{\\beta} h)$ - : $\\sigma \\gets \\gamma^2 K (1 - \\gamma K)^\\dagger$",
+      "unqualified_claim": "Algorithm 1 `upd(U, \\sigma, d)` reads: - : $h \\gets \\mathrm{drt}(U, \\alpha \\sigma, d)$ - : $K_{\\gamma/\\alpha} \\gets ((\\gamma/\\alpha)^2 I + (\\gamma/\\alpha)\\Sigma)^{-1} \\Sigma$ - : $U, K \\gets \\mathrm{r1u}(U, K_{\\gamma/a}, \\sqrt{\\beta} h)$ - : $\\sigma \\gets \\gamma^2 K (1 - \\gamma K)^\\dagger$",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, INDEX_OR_SUMMATION_BOUND] `gingerUpd` (querying `gingerDrT (γ / α) U σ g` and passing `fun i ↦ α⁻¹ * gingerDiagK (γ / α) σ i` to `gingerRank1Update`) and `IsGingerUpdateStep` in , proved in `gingerUpd_satisfies_isGingerUpdateStep`, `isGingerUpdateStep_optimal_l2`, `isGingerUpdateStep_optimal_frobenius`, and `isGingerUpdateStep_preserves_bound`, and bu",
+      "counterexample_observation": "1. evaluates $\\mathrm{drt}$ at damping $\\gamma$ and scaled eigenvalues $\\alpha \\sigma$, computing $(\\gamma I + \\alpha U \\mathrm{diag}(\\sigma) U^\\top)^{-1} d = \\alpha^{-1} G_{t-1,\\gamma/\\alpha}^{-1} d$ instead of $h = G_{t-1,\\gamma/\\alpha}^{-1} d = \\mathrm{drt}_{\\gamma/\\alpha}(U, \\sigma, d)$. 2. passes unscaled $K_{\\gamma/\\alpha}$ to $\\mathrm{r1u}$ instead of $\\alpha^{-1} K_{\\gamma/\\alpha}$ as required in `eq:trueinv`",
+      "formalization_repair": "`gingerUpd` (querying `gingerDrT (γ / α) U σ g` and passing `fun i ↦ α⁻¹ * gingerDiagK (γ / α) σ i` to `gingerRank1Update`) and `IsGingerUpdateStep` in , proved in `gingerUpd_satisfies_isGingerUpdateStep`, `isGingerUpdateStep_optimal_l2`, `isGingerUpdateStep_optimal_frobenius`, and `isGingerUpdateStep_preserves_bound`, and bundled in `errata_alg1_repaired` .",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "INDEX_OR_SUMMATION_BOUND",
+        "CONVERGENCE_STABILITY_STEP_SIZE",
+        "DIMENSION_UNIT_SCALING_GUARD"
+      ],
+      "key_guard_terms": [
+        "algorithm",
+        "subroutine",
+        "sections",
+        "approach",
+        "lines",
+        "gingerupd",
+        "querying",
+        "gingerdrt",
+        "passing",
+        "gingerdiagk"
+      ],
+      "lean_refs": [
+        "errata_alg1_literal_ne_ema_at_zero",
+        "errata_alg1_literal_ne_ema_of_nonzero_sigma",
+        "gingerUpd_satisfies_isGingerUpdateStep",
+        "isGingerUpdateStep_optimal_l2",
+        "isGingerUpdateStep_optimal_frobenius",
+        "isGingerUpdateStep_preserves_bound",
+        "errata_alg1_repaired"
+      ],
+      "split": "test"
+    },
+    {
+      "record_id": "fp7838-err-c6d518deb3ee0a",
+      "paper_slug": "arxiv-2303.13093",
+      "arxiv_id": "2303.13093",
+      "year": 2023,
+      "title": "Type-II Saddles and Probabilistic Stability of Stochastic Gradient Descent",
+      "primary_category": "cs.LG",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 8,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: cs.LG] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nLet $\\theta_t$ follow Eq.~\\eqref{eq: sgd dynamics linearized} around a critical point $\\theta^*$ of an arbitrary loss function. Then, for any fixed $\\lambda$, \\begin{enumerate}[noitemsep,topsep=1pt, parsep=1pt,partopsep=1pt] \\item there exists a data distribution such that $\\theta_t$ is probabilistically stable but {not} $L_p$-stable; \\item if $\\theta^*$ is a saddle point and $p \\geq 1$, the set of $\\theta_0$ that is $L_p$-stable has Lebesgue measure zero. \\end{enumerate}",
+      "unqualified_claim": "Let $\\theta_t$ follow Eq.~\\eqref{eq: sgd dynamics linearized} around a critical point $\\theta^*$ of an arbitrary loss function. Then, for any fixed $\\lambda$, \\begin{enumerate}[noitemsep,topsep=1pt, parsep=1pt,partopsep=1pt] \\item there exists a data distribution such that $\\theta_t$ is probabilistically stable but {not} $L_p$-stable; \\item if $\\theta^*$ is a saddle point and $p \\geq 1$, the set of $\\theta_0$ that is $L_p$-stable has Lebesgue measure zero. \\end{enumerate}",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, POSITIVITY_OR_LOWER_BOUND] Theorem 4 states that $(W^{(l)}, b^{(l)}) = 0$ is a Type-II saddle for any neural network of depth $D \\ge 1$ whenever it is not a local minimum of the expected loss.",
+      "counterexample_observation": "Theorem 4 states that $(W^{(l)}, b^{(l)}) = 0$ is a Type-II saddle for any neural network of depth $D \\ge 1$ whenever it is not a local minimum of the expected loss. At $D = 1$, $f(x) = W^{(1)} x$ has no hidden layers and its sample gradient with respect to $W^{(1)}$ at zero is $-2 y x^\\top \\neq 0$ (`errata_deepMLP_depth_one_sample_grad_ne_zero`). For the smooth negative-definite loss $-(W^{(1)} x - y)^2$ on the symm",
+      "formalization_repair": "Theorem 4 states that $(W^{(l)}, b^{(l)}) = 0$ is a Type-II saddle for any neural network of depth $D \\ge 1$ whenever it is not a local minimum of the expected loss.",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "POSITIVITY_OR_LOWER_BOUND",
+        "REGULARITY_CONTINUITY_LIPSCHITZ",
+        "ALGEBRAIC_ORDER_COMMUTATIVITY"
+      ],
+      "key_guard_terms": [
+        "implicit",
+        "depth",
+        "hypothesis",
+        "single-neuron",
+        "relu",
+        "hessian",
+        "version5_arxiv",
+        "type-ii",
+        "saddle",
+        "neural"
+      ],
+      "lean_refs": [
+        "errata_deepMLP_depth_one_sample_grad_ne_zero",
+        "errata_deepMLP_depth_one_counterexample",
+        "twoLayerNet_zero_isTypeIISaddle",
+        "deepMLP_zero_isTypeIISaddle",
+        "singleNeuronReLU_zero_not_isTypeIISaddle_dirac",
+        "singleNeuronReLU_zero_gradient_eq_zero",
+        "exists_singleNeuronReLU_zero_isTypeIISaddle"
+      ],
+      "split": "test"
+    },
+    {
+      "record_id": "fp7838-err-ef999a9a5e280e",
+      "paper_slug": "arxiv-2303.13093",
+      "arxiv_id": "2303.13093",
+      "year": 2023,
+      "title": "Type-II Saddles and Probabilistic Stability of Stochastic Gradient Descent",
+      "primary_category": "cs.LG",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 8,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: cs.LG] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nFor any $w_0, u_0 \\in \\mathbb{R}/\\{0\\}$. $w_t - u_t \\to_p 0$ if and only if $\\E_{B}[\\log|1-\\lambda \\sum_{(x, y)\\in B}xy {/S}|] <0$. $w_t + u_t$ converges to $0$ in probability if and only if $\\E_{B}[\\log|1+\\lambda {\\sum_{(x, y)\\in B}} xy {/S}|] <0$.",
+      "unqualified_claim": "For any $w_0, u_0 \\in \\mathbb{R}/\\{0\\}$. $w_t - u_t \\to_p 0$ if and only if $\\E_{B}[\\log|1-\\lambda \\sum_{(x, y)\\in B}xy {/S}|] <0$. $w_t + u_t$ converges to $0$ in probability if and only if $\\E_{B}[\\log|1+\\lambda {\\sum_{(x, y)\\in B}} xy {/S}|] <0$.",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, SIGN_OR_PREFACTOR_GUARD] verifies both diagonal ($w_0 = u_0 = 1$ with $\\chi = -1$, and $w_0 = 1, u_0 = -1$ with $\\chi = 1$). Under the sharp off-diagonal guards $w_0 \\neq u_0$ and $w_0 \\neq -u_0$: - the real-integrable formulations (`bilinear_phaseDiagram_iff`, `bilinear_minibatch_phaseDiagram_iff`) formalize the exact equivalences under $1 \\mp \\lambd",
+      "counterexample_observation": "Proposition 1 states that for any $w_0, u_0 \\in \\mathbb{R} \\setminus \\{0\\}$, $w_t - u_t \\to_p 0 \\iff \\mathbb{E}_B[\\log|1 - \\lambda \\chi|] < 0$ and $w_t + u_t \\to_p 0 \\iff \\mathbb{E}_B[\\log|1 + \\lambda \\chi|] < 0$. When $w_0 = u_0 \\neq 0$ (respectively $w_0 = -u_0 \\neq 0$), the decoupled mode $w_t - u_t \\equiv 0$ (respectively $w_t + u_t \\equiv 0$) vanishes identically at every step and converges to $0$ in probability",
+      "formalization_repair": "verifies both diagonal ($w_0 = u_0 = 1$ with $\\chi = -1$, and $w_0 = 1, u_0 = -1$ with $\\chi = 1$). Under the sharp off-diagonal guards $w_0 \\neq u_0$ and $w_0 \\neq -u_0$: - the real-integrable formulations (`bilinear_phaseDiagram_iff`, `bilinear_minibatch_phaseDiagram_iff`) formalize the exact equivalences under $1 \\mp \\lambda \\chi_0 \\neq 0$ a.s., $\\log|1 \\mp \\lambda \\chi_0| \\in L^1(\\mathbb{P})$, and nonzero Lyapuno",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "SIGN_OR_PREFACTOR_GUARD",
+        "REGULARITY_CONTINUITY_LIPSCHITZ",
+        "DIMENSION_UNIT_SCALING_GUARD"
+      ],
+      "key_guard_terms": [
+        "off-diagonal",
+        "initialization",
+        "condition",
+        "regularity",
+        "hypotheses",
+        "version5_arxiv",
+        "onal_init_counterexample",
+        "bilinearphases",
+        "verifies",
+        "both"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2303_13093.errata_phaseDiagram_diagonal_init_counterexample",
+        "BilinearPhases.lean",
+        "bilinear_phaseDiagram_iff",
+        "bilinear_minibatch_phaseDiagram_iff",
+        "bilinear_phaseDiagram_iff_extended",
+        "bilinear_minibatch_phaseDiagram_iff_extended"
+      ],
+      "split": "test"
+    },
+    {
+      "record_id": "fp7838-std-09877591f31a54",
+      "paper_slug": "arxiv-2103.12093",
+      "arxiv_id": "2103.12093",
+      "year": 2021,
+      "title": "Contraction criteria for Brownian filtrations samplings",
+      "primary_category": "math.PR",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 119,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: math.PR] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nThe triplet $(H_{\\mathbb{T}}, C_{\\mathbb{T}}, \\mu_{\\mathbb{T}})$ is an abstract Wiener space.",
+      "unqualified_claim": "The triplet $(H_{\\mathbb{T}}, C_{\\mathbb{T}}, \\mu_{\\mathbb{T}})$ is an abstract Wiener space.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2103_12093.isAbstractWienerSpace_sampledWienerMeasure",
+        "Papers.arxiv_2103_12093.charFunDual_sampledWienerMeasure"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-0e7180de664291",
+      "paper_slug": "arxiv-2508.16149",
+      "arxiv_id": "2508.16149",
+      "year": 2025,
+      "title": "General M-estimators of location on Riemannian manifolds: existence and uniqueness",
+      "primary_category": "math.ST",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 74,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: math.ST] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nSuppose Condition (C1) holds and that either of the following holds: \\begin{enumerate} \\item[(a)] $\\rho$ satisfies (C2), and the sample points $\\{x_{1}, x_{2}, ..., x_{n}\\}$ do not lie in the same geodesic, and reside in an open ball of radius $r_0 = \\frac{1}{2}\\min\\{\\frac{\\pi}{2\\sqrt{\\Delta}}, r_{\\mbox{\\tiny inj}}(M) \\}$. \\item[(b)] $\\rho$ satisfies (C3), and the sample points $\\{x_{1}, x_{2}, ..., x_{n}\\}$ lie in an open ball of radius $r_0 = \\frac{1}{2}\\min\\{\\frac{\\pi}{\\sqrt{\\Delta}}, r_{\\mbox{\\tiny inj}}(M) \\}$. \\end{enumerate} Then, the sample M-estimator is unique.",
+      "unqualified_claim": "Suppose Condition (C1) holds and that either of the following holds: \\begin{enumerate} \\item[(a)] $\\rho$ satisfies (C2), and the sample points $\\{x_{1}, x_{2}, ..., x_{n}\\}$ do not lie in the same geodesic, and reside in an open ball of radius $r_0 = \\frac{1}{2}\\min\\{\\frac{\\pi}{2\\sqrt{\\Delta}}, r_{\\mbox{\\tiny inj}}(M) \\}$. \\item[(b)] $\\rho$ satisfies (C3), and the sample points $\\{x_{1}, x_{2}, ..., x_{n}\\}$ lie in an open ball of radius $r_0 = \\frac{1}{2}\\min\\{\\frac{\\pi}{\\sqrt{\\Delta}}, r_{\\mbox{\\tiny inj}}(M) \\}$. \\end{enumerate} Then, the sample M-estimator is unique.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2508_16149.unique_sampleMEstimator_of_isLossC2",
+        "Papers.arxiv_2508_16149.unique_sampleMEstimator_of_isLossC3",
+        "Papers.arxiv_2508_16149.unique_sampleMEstimator"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-0edf4d83f2f291",
+      "paper_slug": "arxiv-2103.12093",
+      "arxiv_id": "2103.12093",
+      "year": 2021,
+      "title": "Contraction criteria for Brownian filtrations samplings",
+      "primary_category": "math.PR",
+      "domain_bucket": "4_ml_conformal_stats_prob",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 119,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: math.PR] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nThe space $L^2_a(\\mu_{\\mathbb{T}}, H_{\\mathbb{T}})$ is a closed linear subspace of the Hilbert space $L^2(\\mu_{\\mathbb{T}}, H_{\\mathbb{T}})$, for the strong topology.",
+      "unqualified_claim": "The space $L^2_a(\\mu_{\\mathbb{T}}, H_{\\mathbb{T}})$ is a closed linear subspace of the Hilbert space $L^2(\\mu_{\\mathbb{T}}, H_{\\mathbb{T}})$, for the strong topology.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2103_12093.isClosed_adaptedL2Submodule"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-5c06564c1f883b",
+      "paper_slug": "arxiv-2302.04640",
+      "arxiv_id": "2302.04640",
+      "year": 2023,
+      "title": "Prefixes of the Fibonacci word",
+      "primary_category": "cs.FL",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 17,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: cs.FL] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nAfter recalling the Binet formulas $F_n = (\\alpha^n - \\beta^n)/\\sqrt{5}$ and $L_n = \\alpha^n + \\beta^n$ (where $\\alpha = (1 + \\sqrt{5})/2$ and $\\beta = (1 - \\sqrt{5})/2$), write: $L_n = \\alpha^n + \\beta^n$, which also serve to define $F_n$ and $L_n$ for negative indices. Note that $F_{-n} = (-1)^{n+1} F_n$ and $L_{-n} = (-1)^{n+1} L_n$ for all integers $n$.",
+      "unqualified_claim": "After recalling the Binet formulas $F_n = (\\alpha^n - \\beta^n)/\\sqrt{5}$ and $L_n = \\alpha^n + \\beta^n$ (where $\\alpha = (1 + \\sqrt{5})/2$ and $\\beta = (1 - \\sqrt{5})/2$), write: $L_n = \\alpha^n + \\beta^n$, which also serve to define $F_n$ and $L_n$ for negative indices. Note that $F_{-n} = (-1)^{n+1} F_n$ and $L_{-n} = (-1)^{n+1} L_n$ for all integers $n$.",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, SIGN_OR_PREFACTOR_GUARD] to $(-1)^{n+1} L_n$: ($n = 0$) and (for all $n \\in \\mathbb{Z}$). - Amended statements: `Int.lucas_neg_natCast` ($L_{-n} = (-1)^n L_n$ for all $n \\in \\mathbb{N}$) and ($L_{-n} = (-1)^n L_n$ for all $n \\in \\mathbb{Z}$).",
+      "counterexample_observation": "Because $\\alpha \\beta = -1$, we have $\\alpha^{-n} = (-1)^n \\beta^n$ and $\\beta^{-n} = (-1)^n \\alpha^n$. Subtracting gives $F_{-n} = (-1)^{n+1} F_n$ , whereas adding gives $$L_{-n} = \\alpha^{-n} + \\beta^{-n} = (-1)^n (\\beta^n + \\alpha^n) = (-1)^n L_n,$$ with exponent $n$ rather than $n + 1$. Since $L_n \\ne 0$ for every $n \\in \\mathbb{Z}$, the expression $(-1)^{n+1} L_n$ has the opposite sign for every integer $n$ (for",
+      "formalization_repair": "to $(-1)^{n+1} L_n$: ($n = 0$) and (for all $n \\in \\mathbb{Z}$). - Amended statements: `Int.lucas_neg_natCast` ($L_{-n} = (-1)^n L_n$ for all $n \\in \\mathbb{N}$) and ($L_{-n} = (-1)^n L_n$ for all $n \\in \\mathbb{Z}$).",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "SIGN_OR_PREFACTOR_GUARD",
+        "INDEX_OR_SUMMATION_BOUND",
+        "DIMENSION_UNIT_SCALING_GUARD"
+      ],
+      "key_guard_terms": [
+        "negative-index",
+        "lucas",
+        "reflection",
+        "sign",
+        "line",
+        "mprop6",
+        "fibonacciestimates",
+        "intlucas_zero_ne_neg",
+        "coe_intlucas_neg_ne_neg_",
+        "one_zpow_add_one"
+      ],
+      "lean_refs": [
+        "Int.fib_neg_natCast",
+        "Papers.arxiv_2302_04640.coe_intFib_neg",
+        "Papers.arxiv_2302_04640.intLucas_zero_ne_neg",
+        "Papers.arxiv_2302_04640.coe_intLucas_neg_ne_neg_one_zpow_add_one",
+        "Int.lucas_neg_natCast",
+        "Papers.arxiv_2302_04640.coe_intLucas_neg"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-9911a5d19e36e6",
+      "paper_slug": "arxiv-2303.13171",
+      "arxiv_id": "2303.13171",
+      "year": 2023,
+      "title": "Adaptive step-size control for global approximation of SDEs driven by countably dimensional Wiener process",
+      "primary_category": "math.NA",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 23,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.NA] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\n**Source statement (` `, Section 3, Theorem 2, Equations (23)–(24))**: For every $\\bar{M} = (M_n)_{n=1}^\\infty \\in \\mathcal{G}_\\delta$, Theorem 2 gives the lower bounds as pointwise-in-$n$ infima over the entire classes $\\chi_{noneq}^{\\bar{M}}$ and $\\chi_{eq}^{\\bar{M}}$: $$M_n^{1/2}\\,\\mathcal{C}_{noneq} \\lessapprox \\inf_{\\overline{X} \\in \\chi_{noneq}^{\\bar{M}}} \\bigl(\\operatorname{cost}(\\overline{X}_{M_n, \\bar{k}_n})\\bigr)^{1/2} \\|X - \\overline{X}_{M_n, \\bar{k}_n}\\|_2,$$ $$M_n^{1/2}\\,\\mathcal{C}_{eq} \\lessapprox \\inf_{\\overline{X} \\in \\chi_{eq}^{\\bar{M}}} \\bigl(\\operatorname{cost}(\\overline{X}_{M_n, \\bar{k}_n})\\b",
+      "unqualified_claim": "**Source statement (` `, Section 3, Theorem 2, Equations (23)–(24))**: For every $\\bar{M} = (M_n)_{n=1}^\\infty \\in \\mathcal{G}_\\delta$, Theorem 2 gives the lower bounds as pointwise-in-$n$ infima over the entire classes $\\chi_{noneq}^{\\bar{M}}$ and $\\chi_{eq}^{\\bar{M}}$: $$M_n^{1/2}\\,\\mathcal{C}_{noneq} \\lessapprox \\inf_{\\overline{X} \\in \\chi_{noneq}^{\\bar{M}}} \\bigl(\\operatorname{cost}(\\overline{X}_{M_n, \\bar{k}_n})\\bigr)^{1/2} \\|X - \\overline{X}_{M_n, \\bar{k}_n}\\|_2,$$ $$M_n^{1/2}\\,\\mathcal{C}_{eq} \\lessapprox \\inf_{\\overline{X} \\in \\chi_{eq}^{\\bar{M}}} \\bigl(\\operatorname{cost}(\\overline{X}_{M_n, \\bar{k}_n})\\b",
+      "surfaced_preconditions": "[POSITIVITY_OR_LOWER_BOUND, INDEX_OR_SUMMATION_BOUND] Individual-method asymptotic lower bounds (Equations (20) and (22)): and . - Pointwise-in-$n$ infimum lower bounds over subclasses with uniform step-window parameters $(\\overline{C}_1, \\overline{C}_2, n_0)$ (and uniform equidistance threshold $n_1$): and .",
+      "counterexample_observation": "In Section 3 (Equation (13)), the step-count window $\\overline{C}_2 n^{1/2} \\le \\bar{k}_n \\le \\overline{C}_1 n$ is required only for $n \\ge n_0$ with an algorithm-dependent threshold $n_0 = n_0(\\overline{X})$ (and, in $\\chi_{eq}$, equidistance holds from an algorithm-dependent index $n_1(\\overline{X})$). Note that the paper's own proof (Equations (20) and (22)) actually fixes an individual method $\\overline{X}$ first",
+      "formalization_repair": "Individual-method asymptotic lower bounds (Equations (20) and (22)): and . - Pointwise-in-$n$ infimum lower bounds over subclasses with uniform step-window parameters $(\\overline{C}_1, \\overline{C}_2, n_0)$ (and uniform equidistance threshold $n_1$): and .",
+      "precondition_guard_tags": [
+        "POSITIVITY_OR_LOWER_BOUND",
+        "INDEX_OR_SUMMATION_BOUND",
+        "REGULARITY_CONTINUITY_LIPSCHITZ",
+        "CONVERGENCE_STABILITY_STEP_SIZE"
+      ],
+      "key_guard_terms": [
+        "equations",
+        "individual-method",
+        "asymptotic",
+        "lower",
+        "bounds",
+        "proof_lower_bound_noneq",
+        "proof_lower_bound_eq",
+        "lowerbounds",
+        "pointwise-in-",
+        "infimum"
+      ],
+      "lean_refs": [
+        "Papers.arxiv_2303_13171.not_asympLe_pointwise_inf_noneq",
+        "Papers.arxiv_2303_13171.not_asympLe_pointwise_inf_eq",
+        "Papers.arxiv_2303_13171.proof_lower_bound_noneq",
+        "Papers.arxiv_2303_13171.proof_lower_bound_eq",
+        "Papers.arxiv_2303_13171.th_AC_noneq_uniform_inf",
+        "Papers.arxiv_2303_13171.th_AC_eq_uniform_inf"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-err-863499d3157991",
+      "paper_slug": "arxiv-2506.03526",
+      "arxiv_id": "2506.03526",
+      "year": 2025,
+      "title": "A randomized progressive iterative regularization method for data fitting problems",
+      "primary_category": "math.NA",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 17,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.NA] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nThroughout Section 5 (where `q^e = A pBar + ε + e ∈ ℝ^m` and Remark 5.1 explicitly notes `m n`), the bias error sum is printed as `∑_{i=1}^n ε_i^2` (summing only to `n` instead of `m`), including inside Theorem 5.1 and Remark 5.1.",
+      "unqualified_claim": "Throughout Section 5 (where `q^e = A pBar + ε + e ∈ ℝ^m` and Remark 5.1 explicitly notes `m n`), the bias error sum is printed as `∑_{i=1}^n ε_i^2` (summing only to `n` instead of `m`), including inside Theorem 5.1 and Remark 5.1.",
+      "surfaced_preconditions": "[POSITIVITY_OR_LOWER_BOUND, INDEX_OR_SUMMATION_BOUND] `stochastic_error_estimate`, `stochastic_error_estimate_of_pos_alpha`, `remark_unnormalized_mse_bound`, `remark_normalized_mse_bound`, and `remark_optimalRegParam_mse_bound` in use the full data-space norm `euclidNormSq eps = ∑ i : Fin m, (eps i)^2`.",
+      "counterexample_observation": "For `m = 2 n = 1`, `A = [[1], [1]]`, `Γ = B = 1`, `pBar = (1)`, `α = 2`, `C = 2`, and unit-variance i.i.d. Rademacher noise (`σ² = 1`), for every `C' 0` and every `λ 0`, choosing `ε = (0, E)` with sufficiently large `E` satisfies `∑_{i=1}^1 ε_i^2 = 0 < σ²` while violating the truncated Remark 5.1 MSE inequality.",
+      "formalization_repair": "`stochastic_error_estimate`, `stochastic_error_estimate_of_pos_alpha`, `remark_unnormalized_mse_bound`, `remark_normalized_mse_bound`, and `remark_optimalRegParam_mse_bound` in use the full data-space norm `euclidNormSq eps = ∑ i : Fin m, (eps i)^2`.",
+      "precondition_guard_tags": [
+        "POSITIVITY_OR_LOWER_BOUND",
+        "INDEX_OR_SUMMATION_BOUND",
+        "DIMENSION_UNIT_SCALING_GUARD"
+      ],
+      "key_guard_terms": [
+        "truncated",
+        "bias",
+        "place",
+        "remark",
+        "lines",
+        "stochastic_error_estimat",
+        "e_of_pos_alpha",
+        "remark_unnormalized_mse_",
+        "bound",
+        "remark_normalized_mse_bo"
+      ],
+      "lean_refs": [
+        "erratum_sec5_remark_missing_tail_bias",
+        "stochastic_error_estimate",
+        "stochastic_error_estimate_of_pos_alpha",
+        "remark_unnormalized_mse_bound",
+        "remark_normalized_mse_bound",
+        "remark_optimalRegParam_mse_bound",
+        "StochasticEstimate.lean"
+      ],
+      "split": "val"
+    },
+    {
+      "record_id": "fp7838-err-d84758675c15b2",
+      "paper_slug": "arxiv-2506.03526",
+      "arxiv_id": "2506.03526",
+      "year": 2025,
+      "title": "A randomized progressive iterative regularization method for data fitting problems",
+      "primary_category": "math.NA",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 17,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.NA] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nAssumption 1 assumes `ρ_k ≤ C k^{-α}` (`k = 1, ..., n`) without specifying `α 0`. If `α < 0`, `λ^{-1/α}` vanishes as `λ → 0^+`, making the stated bound of Theorem 5.1 converge to `0` while the estimation variance remains bounded away from `0`.",
+      "unqualified_claim": "Assumption 1 assumes `ρ_k ≤ C k^{-α}` (`k = 1, ..., n`) without specifying `α 0`. If `α < 0`, `λ^{-1/α}` vanishes as `λ → 0^+`, making the stated bound of Theorem 5.1 converge to `0` while the estimation variance remains bounded away from `0`.",
+      "surfaced_preconditions": "[POSITIVITY_OR_LOWER_BOUND, QUANTIFIER_SCOPE_GUARD] `stochastic_error_estimate_of_pos_alpha` explicitly assumes `0 < α` (recovering the existential Theorem 5.1 bound across all `α 0`), and `stochastic_error_estimate` assumes `1 < α` for the explicit `n`-independent constant `C_tot`.",
+      "counterexample_observation": "With `Q = I_1`, `C = 1`, `α = -1` (satisfying `SpectralDecayAssumption Q 1 (-1)`), `pBar = (1)`, `ε = 0`, and unit-variance Rademacher noise `e` (`σ² = 1`), for every `λ₀ 0` and every `C' 0`, taking `0 < λ ≤ min(λ₀/2, 1/2, 1/(9 C'))` gives `C' λ ‖pBar‖^2 + C' (1 / λ^{-1}) = 2 C' λ ≤ 2/9`, whereas `𝔼[‖Q \\hat{p^*} - Q pBar‖^2] = (λ^2 + 1) / (1 + λ)^2 ≥ 4/9 2/9`.",
+      "formalization_repair": "`stochastic_error_estimate_of_pos_alpha` explicitly assumes `0 < α` (recovering the existential Theorem 5.1 bound across all `α 0`), and `stochastic_error_estimate` assumes `1 < α` for the explicit `n`-independent constant `C_tot`.",
+      "precondition_guard_tags": [
+        "POSITIVITY_OR_LOWER_BOUND",
+        "QUANTIFIER_SCOPE_GUARD",
+        "DIMENSION_UNIT_SCALING_GUARD"
+      ],
+      "key_guard_terms": [
+        "missing",
+        "lower",
+        "bound",
+        "decay",
+        "exponent",
+        "assumption",
+        "lines",
+        "stochastic_error_estimat",
+        "e_of_pos_alpha",
+        "explicitly"
+      ],
+      "lean_refs": [
+        "erratum_sec5_alpha_neg_counterexample",
+        "stochastic_error_estimate_of_pos_alpha",
+        "stochastic_error_estimate",
+        "C_tot"
+      ],
+      "split": "val"
+    },
+    {
+      "record_id": "fp7838-err-fa82e5a1c7fbf9",
+      "paper_slug": "arxiv-2506.03526",
+      "arxiv_id": "2506.03526",
+      "year": 2025,
+      "title": "A randomized progressive iterative regularization method for data fitting problems",
+      "primary_category": "math.NA",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "notes",
+      "megatheorem_count": 0,
+      "has_errata": 1,
+      "is_disproof": 1,
+      "erratum_kind": "disproof",
+      "fnv1a_bucket_4096": 17,
+      "verdict": "NEEDS_PRECONDITION",
+      "prompt_claim": "[Domain: math.NA] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nSection 5 states that `Γ` is positive definite, while Section 7 defines `Γ = C · tridiag(1, -2, 1)` (`C 0`), which is negative definite.",
+      "unqualified_claim": "Section 5 states that `Γ` is positive definite, while Section 7 defines `Γ = C · tridiag(1, -2, 1)` (`C 0`), which is negative definite.",
+      "surfaced_preconditions": "[NONDEGENERACY_OR_NONZERO, POSITIVITY_OR_LOWER_BOUND] Section 5 results require only `Γ * B = 1` with `IsUnit B` , accommodating both positive-definite and negative-definite nonsingular `Γ`.",
+      "counterexample_observation": "For all `n` and `C 0`, `¬ (dirichletDiff2 (n + 1) C).PosDef` (the first standard basis vector yields quadratic form `-2 C < 0`), while `(-dirichletDiff2 (n + 1) C).PosDef`, `IsUnit (dirichletDiff2 (n + 1) C)`, and `((dirichletDiff2 (n + 1) C)ᵀ * dirichletDiff2 (n + 1) C).PosDef` hold.",
+      "formalization_repair": "Section 5 results require only `Γ * B = 1` with `IsUnit B` , accommodating both positive-definite and negative-definite nonsingular `Γ`.",
+      "precondition_guard_tags": [
+        "NONDEGENERACY_OR_NONZERO",
+        "POSITIVITY_OR_LOWER_BOUND",
+        "SIGN_OR_PREFACTOR_GUARD"
+      ],
+      "key_guard_terms": [
+        "sign",
+        "convention",
+        "dirichlet",
+        "difference",
+        "matrix",
+        "lines",
+        "results",
+        "require",
+        "isunit",
+        "matching"
+      ],
+      "lean_refs": [
+        "erratum_sec5_dirichlet_negative_definite"
+      ],
+      "split": "val"
+    },
+    {
+      "record_id": "fp7838-std-2387d5bb37e500",
+      "paper_slug": "arxiv-2207.14043",
+      "arxiv_id": "2207.14043",
+      "year": 2022,
+      "title": "Trace Refinement in B and Event-B",
+      "primary_category": "cs.LO",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 25,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: cs.LO] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nBack–Wright `Cslib.LTS.IsSimulation` lifts every concrete trace to an abstract trace.",
+      "unqualified_claim": "Back–Wright `Cslib.LTS.IsSimulation` lifts every concrete trace to an abstract trace.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms with zero formalization discrepancies.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "verified_standard_decl"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-2dbe5a41c8c809",
+      "paper_slug": "arxiv-2609.30817",
+      "arxiv_id": "2609.30817",
+      "year": 2026,
+      "title": "Quadratic bounds for uncompletable words and matrix mortality",
+      "primary_category": "cs.FL",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 60,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: cs.FL] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nLet $\\mathcal M$ be a nonempty finite family of nonnegative integer matrices of dimension $n\\ge1$, with joint spectral radius at most one. Suppose every strongly connected component of its support graph has a cycle hub. If some product is zero, there is a zero product of length at most $4n^2-3n$. The quadratic order is optimal, even for two partial deterministic transition matrices. In particular, the theorem applies when the generated monoid is finite.",
+      "unqualified_claim": "Let $\\mathcal M$ be a nonempty finite family of nonnegative integer matrices of dimension $n\\ge1$, with joint spectral radius at most one. Suppose every strongly connected component of its support graph has a cycle hub. If some product is zero, there is a zero product of length at most $4n^2-3n$. The quadratic order is optimal, even for two partial deterministic transition matrices. In particular, the theorem applies when the generated monoid is finite.",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2609_30817.Hub.quadratic_of_ordered_hubs",
+        "Papers.arxiv_2609_30817.Hub.finite_monoid_quadratic",
+        "Papers.arxiv_2609_30817.Hub.graph_mortality_quadratic"
+      ],
+      "split": "train"
+    },
+    {
+      "record_id": "fp7838-std-49c40f33c47c52",
+      "paper_slug": "arxiv-2304.01283",
+      "arxiv_id": "2304.01283",
+      "year": 2023,
+      "title": "Belief, knowledge and evidence",
+      "primary_category": "cs.LO",
+      "domain_bucket": "5_formal_logic_verification_alg",
+      "license_name": "CC BY 4.0",
+      "spdx_license": "CC-BY-4.0",
+      "wrapper_license": "Apache-2.0",
+      "axiom_tier": "standard",
+      "megatheorem_count": 0,
+      "has_errata": 0,
+      "is_disproof": 0,
+      "erratum_kind": "none",
+      "fnv1a_bucket_4096": 59,
+      "verdict": "VALID_AS_STATED",
+      "prompt_claim": "[Domain: cs.LO] Evaluate whether the following scientific/mathematical claim holds unconditionally as stated or requires an omitted precondition / formula guard:\nThe Substitution Principle holds, i.e.\\ the following scheme is a theorem:\\footnote{$\\varphi[x:=\\psi]$ is the result of substituting $\\psi$ for every ocorrence of variable $x$ in $\\varphi$.} \\begin{equation*} (\\varphi\\equiv\\psi)\\rightarrow (\\chi[x:=\\varphi]\\equiv\\chi[x:=\\psi]). \\end{equation*}",
+      "unqualified_claim": "The Substitution Principle holds, i.e.\\ the following scheme is a theorem:\\footnote{$\\varphi[x:=\\psi]$ is the result of substituting $\\psi$ for every ocorrence of variable $x$ in $\\varphi$.} \\begin{equation*} (\\varphi\\equiv\\psi)\\rightarrow (\\chi[x:=\\varphi]\\equiv\\chi[x:=\\psi]). \\end{equation*}",
+      "surfaced_preconditions": "NONE",
+      "counterexample_observation": "NONE",
+      "formalization_repair": "Verified in Lean 4 v4.36.0 under standard axioms (propext, Classical.choice, Quot.sound) with zero omitted preconditions.",
+      "precondition_guard_tags": [],
+      "key_guard_terms": [],
+      "lean_refs": [
+        "Papers.arxiv_2304_01283.substitution_principle"
+      ],
+      "split": "val"
+    }
+  ]
+}
