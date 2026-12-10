@@ -91,9 +91,12 @@ class BatchAssayResult:
 # ---------- Fast strict dict schema check (returns True if clean, False -> fallback to Pydantic) ----------
 
 
+_MAX_FAST_INT = 2**1023  # larger ints may not fit a float; leave them to the Pydantic fallback
+
+
 def _is_num(v) -> bool:
     t = type(v)
-    return t is float or t is int
+    return t is float or (t is int and -_MAX_FAST_INT <= v <= _MAX_FAST_INT)
 
 
 def _is_opt_str(v) -> bool:
@@ -626,6 +629,7 @@ def _vectorized_quantity_screen(
     n_range_hits = 0
     if field_names is not None and (dimension_rules or range_bounds):
         fnames_arr = np.asarray(field_names, dtype=object)
+        dim_bad_mask = np.zeros(n_qty, dtype=bool)
         if dimension_rules:
             for target_field, expected_dim in dimension_rules.items():
                 f_mask = (fnames_arr == target_field) & (~unknown_unit_mask)
@@ -638,13 +642,18 @@ def _vectorized_quantity_screen(
                                 f"unit dimensionality mismatch: {target_field} has {actual_dim} ({unique_units[int(uid_arr[pos])]}), expected {expected_dim}"
                             )
                             n_dim_hits += 1
+                            dim_bad_mask[pos] = True
         if range_bounds:
             for target_field, (lo, hi, target_unit) in range_bounds.items():
-                f_mask = (fnames_arr == target_field) & has_arr & (~nonfinite_mask) & (~unknown_unit_mask)
+                # Values already rejected for the wrong dimension are not range-checked again.
+                f_mask = (
+                    (fnames_arr == target_field) & has_arr & (~nonfinite_mask) & (~unknown_unit_mask) & (~dim_bad_mask)
+                )
                 if not np.any(f_mask):
                     continue
                 positions = np.flatnonzero(f_mask)
                 sub_vals = vals_arr[positions].copy()
+                unconvertible = np.zeros(len(positions), dtype=bool)
                 if target_unit is not None:
                     sub_uids = uid_arr[positions]
                     for uid_val in np.unique(sub_uids).tolist():
@@ -654,8 +663,14 @@ def _vectorized_quantity_screen(
                             try:
                                 sub_vals[u_sub] = units.convert_array(sub_vals[u_sub], u_str, target_unit)
                             except units.UnitError:
-                                continue
-                oob_sub = (sub_vals < lo) | (sub_vals > hi)
+                                # Never compare raw values against bounds in another unit.
+                                unconvertible |= u_sub
+                                for pos in positions[u_sub].tolist():
+                                    problems.setdefault(int(rows_arr[pos]), []).append(
+                                        f"cannot convert unit: {target_field} in {u_str} to {target_unit}"
+                                    )
+                                    n_range_hits += 1
+                oob_sub = ((sub_vals < lo) | (sub_vals > hi)) & ~unconvertible
                 if np.any(oob_sub):
                     for pos, val_conv in zip(positions[oob_sub].tolist(), sub_vals[oob_sub].tolist()):
                         r_idx = int(rows_arr[pos])
@@ -873,7 +888,8 @@ def _dump_payload_dict(p: dict) -> dict:
             else {}
         )
         ent = p.get("entities")
-        out["entities"] = _clean_nones(ent) if ent else []
+        # Free-form dicts keep their null values: the record hash covers them.
+        out["entities"] = list(ent) if ent else []
         return out
     if k == "structure":
         coords = [[float(c[0]), float(c[1]), float(c[2])] for c in p["coords_angstrom"]]
@@ -905,7 +921,7 @@ def _dump_payload_dict(p: dict) -> dict:
             "y_unit": p["y_unit"],
             "x": [v if type(v) is float else float(v) for v in xs] if xs else [],
             "y": [v if type(v) is float else float(v) for v in ys] if ys else [],
-            "peaks": _clean_nones(pks) if pks else [],
+            "peaks": list(pks) if pks else [],
         }
     if k == "protocol":
         out = {"kind": "protocol", "title": p["title"]}
@@ -928,7 +944,7 @@ def _dump_payload_dict(p: dict) -> dict:
         if p.get("height") is not None:
             out["height"] = p["height"]
         ann = p.get("annotations")
-        out["annotations"] = _clean_nones(ann) if ann else []
+        out["annotations"] = list(ann) if ann else []
         return out
     if k == "trajectory":
         out = {"kind": "trajectory", "n_frames": p["n_frames"]}
