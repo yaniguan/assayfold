@@ -1,0 +1,230 @@
+{
+  "audit": "cross_source_water_solubility",
+  "property": "log_solubility (LogS, mol/L)",
+  "sources": {
+    "a": "aqsoldb",
+    "b": "bigsoldb2"
+  },
+  "join": {
+    "key": "standard InChIKey (RDKit) of the solute",
+    "bigsoldb_filter": {
+      "solvent_smiles": "O",
+      "temperature_k": [
+        293.0,
+        303.0
+      ]
+    },
+    "bigsoldb_reduction": "median LogS per InChIKey"
+  },
+  "gap_threshold_log_units": 0.5,
+  "aqsoldb_unique_keys": 9982,
+  "bigsoldb": {
+    "rows": 103944,
+    "water_rows": 6814,
+    "water_rows_in_t_range": 1481,
+    "with_logS": 1481,
+    "inchikey_failures": 0,
+    "unique_keys": 690
+  },
+  "shared_keys": 254,
+  "shared_skeleton_keys": 289,
+  "conflicts": 56,
+  "conflict_rate": 0.2205,
+  "median_abs_gap": 0.1224,
+  "mean_abs_gap": 0.51,
+  "max_abs_gap": 5.503,
+  "source_pairs": [
+    {
+      "pair": "aqsoldb|bigsoldb2",
+      "n": 254,
+      "conflicts": 56,
+      "conflict_rate": 0.2205,
+      "median_abs_gap": 0.1224,
+      "mean_abs_gap": 0.51,
+      "max_abs_gap": 5.503
+    }
+  ],
+  "bigsoldb_sources_by_conflicts": [
+    {
+      "bigsoldb_source": "10.1021/je0603978",
+      "n": 5,
+      "conflicts": 3,
+      "conflict_rate": 0.6,
+      "median_abs_gap": 0.8136,
+      "mean_abs_gap": 0.6979,
+      "max_abs_gap": 1.4567
+    },
+    {
+      "bigsoldb_source": "10.1016/j.molliq.2016.11.036",
+      "n": 3,
+      "conflicts": 3,
+      "conflict_rate": 1.0,
+      "median_abs_gap": 2.5349,
+      "mean_abs_gap": 2.3405,
+      "max_abs_gap": 3.383
+    },
+    {
+      "bigsoldb_source": "10.1021/je7007044",
+      "n": 6,
+      "conflicts": 2,
+      "conflict_rate": 0.3333,
+      "median_abs_gap": 0.2667,
+      "mean_abs_gap": 0.5643,
+      "max_abs_gap": 2.0404
+    },
+    {
+      "bigsoldb_source": "10.1016/0021-9614(90)90201-z",
+      "n": 4,
+      "conflicts": 2,
+      "conflict_rate": 0.5,
+      "median_abs_gap": 0.4714,
+      "mean_abs_gap": 0.4939,
+      "max_abs_gap": 0.9022
+    },
+    {
+      "bigsoldb_source": "10.1023/a:1012723731104",
+      "n": 8,
+      "conflicts": 1,
+      "conflict_rate": 0.125,
+      "median_abs_gap": 0.2008,
+      "mean_abs_gap": 0.3511,
+      "max_abs_gap": 1.4567
+    },
+    {
+      "bigsoldb_source": "10.1021/acs.jced.7b00065",
+      "n": 3,
+      "conflicts": 1,
+      "conflict_rate": 0.3333,
+      "median_abs_gap": 0.1052,
+      "mean_abs_gap": 0.5496,
+      "max_abs_gap": 1.4828
+    },
+    {
+      "bigsoldb_source": "10.1021/je800029c",
+      "n": 3,
+      "conflicts": 1,
+      "conflict_rate": 0.3333,
+      "median_abs_gap": 0.2556,
+      "mean_abs_gap": 0.2778,
+      "max_abs_gap": 0.5476
+    },
+    {
+      "bigsoldb_source": "10.1021/je9007475",
+      "n": 3,
+      "conflicts": 1,
+      "conflict_rate": 0.3333,
+      "median_abs_gap": 0.071,
+      "mean_abs_gap": 1.8668,
+      "max_abs_gap": 5.503
+    },
+    {
+      "bigsoldb_source": "10.1016/j.jct.2024.107410",
+      "n": 2,
+      "conflicts": 1,
+      "conflict_rate": 0.5,
+      "median_abs_gap": 0.745,
+      "mean_abs_gap": 0.745,
+      "max_abs_gap": 1.1573
+    },
+    {
+      "bigsoldb_source": "10.1021/je3009842",
+      "n": 2,
+      "conflicts": 1,
+      "conflict_rate": 0.5,
+      "median_abs_gap": 0.3428,
+      "mean_abs_gap": 0.3428,
+      "max_abs_gap": 0.5686
+    }
+  ],
+  "aqsoldb_internal_sd": {
+    "n_multi_occurrence": 2236,
+    "median_sd": 0.1319,
+    "share_sd_above_threshold": 0.1869,
+    "n_multi_occurrence_shared": 118,
+    "median_sd_shared": 0.1126
+  },
+  "kill_min_shared_keys": 50,
+  "kill_triggered": false,
+  "largest_gaps": [
+    {
+      "inchikey": "QLNJFJADRCOGBJ-UHFFFAOYSA-N",
+      "aqsoldb_id": "H-419",
+      "aqsoldb_logS": -4.23,
+      "bigsoldb_logS": 1.273,
+      "abs_gap": 5.503,
+      "bigsoldb_rows": 2
+    },
+    {
+      "inchikey": "OGHNVEJMJSYVRP-UHFFFAOYSA-N",
+      "aqsoldb_id": "I-17",
+      "aqsoldb_logS": -4.26,
+      "bigsoldb_logS": 0.3187,
+      "abs_gap": 4.5787,
+      "bigsoldb_rows": 2
+    },
+    {
+      "inchikey": "UZGLIIJVICEWHF-UHFFFAOYSA-N",
+      "aqsoldb_id": "A-2335",
+      "aqsoldb_logS": -4.8251,
+      "bigsoldb_logS": -0.4296,
+      "abs_gap": 4.3956,
+      "bigsoldb_rows": 2
+    },
+    {
+      "inchikey": "CJDWRQLODFKPEL-UHFFFAOYSA-N",
+      "aqsoldb_id": "B-3278",
+      "aqsoldb_logS": -7.3023,
+      "bigsoldb_logS": -3.2885,
+      "abs_gap": 4.0138,
+      "bigsoldb_rows": 2
+    },
+    {
+      "inchikey": "RVFUNJWWXKCWNS-UHFFFAOYSA-N",
+      "aqsoldb_id": "A-1391",
+      "aqsoldb_logS": -3.2256,
+      "bigsoldb_logS": 0.4788,
+      "abs_gap": 3.7045,
+      "bigsoldb_rows": 1
+    },
+    {
+      "inchikey": "RYLHNOVXKPXDIP-UHFFFAOYSA-N",
+      "aqsoldb_id": "C-1065",
+      "aqsoldb_logS": -8.09,
+      "bigsoldb_logS": -4.3889,
+      "abs_gap": 3.7011,
+      "bigsoldb_rows": 2
+    },
+    {
+      "inchikey": "WQLVFSAGQJTQCK-VKROHFNGSA-N",
+      "aqsoldb_id": "B-1045",
+      "aqsoldb_logS": -7.3166,
+      "bigsoldb_logS": -3.7173,
+      "abs_gap": 3.5993,
+      "bigsoldb_rows": 2
+    },
+    {
+      "inchikey": "RWCCWEUUXYIKHB-UHFFFAOYSA-N",
+      "aqsoldb_id": "A-1304",
+      "aqsoldb_logS": -3.8822,
+      "bigsoldb_logS": -0.2954,
+      "abs_gap": 3.5869,
+      "bigsoldb_rows": 2
+    },
+    {
+      "inchikey": "YXOLAZRVSSWPPT-UHFFFAOYSA-N",
+      "aqsoldb_id": "A-1247",
+      "aqsoldb_logS": -3.0824,
+      "bigsoldb_logS": -6.4654,
+      "abs_gap": 3.383,
+      "bigsoldb_rows": 1
+    },
+    {
+      "inchikey": "VOXZDWNPVJITMN-ZBRFXRBCSA-N",
+      "aqsoldb_id": "B-6",
+      "aqsoldb_logS": -4.8789,
+      "bigsoldb_logS": -1.5318,
+      "abs_gap": 3.3471,
+      "bigsoldb_rows": 2
+    }
+  ]
+}

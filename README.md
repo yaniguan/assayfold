@@ -41,6 +41,11 @@ assayfold check data/unified/freesolv.jsonl
 assayfold export data/unified/*.jsonl --format parquet --purpose train_commercial --dedup global --out out/train.parquet
 assayfold export data/unified/*.jsonl --format rag --out out/rag.jsonl
 assayfold scan-contamination out/rag.jsonl --eval data/unified/chembench.jsonl
+# similarity-aware splits (needs extra "splits"): writes out/train.{train,val,test}.jsonl + .leakage.json
+assayfold export data/unified/*.jsonl --split scaffold --out out/train.jsonl
+# cross-source solubility consistency audit (needs extra "chem"); exits 1 if drift exceeds margin
+assayfold audit-consistency --aqsoldb data/raw/aqsoldb/curated-solubility-dataset.csv \
+    --bigsoldb data/raw/bigsoldb2/BigSolDBv2.0.csv --out benchmarks/consistency_solubility.json --baseline 0.2205
 ```
 
 Each export writes a dataset card (`<file>.card.json`) with record counts per source and

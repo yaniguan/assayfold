@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import catalog, connectors, licenses, notice, quality
+from . import catalog, connectors, consistency, licenses, notice, quality, splits
 from .export import export_jsonl, export_parquet, export_rag_chunks, scan_contamination
 from .io import read_jsonl, write_jsonl
 from .schema import Dataset, export_json_schema, utc_now
@@ -102,7 +102,40 @@ def cmd_export(a):
     else:
         fn = {"jsonl": export_jsonl, "parquet": export_parquet}[a.format]
         card = fn(recs, a.out, purpose, **kw)
+    if getattr(a, "split", "none") != "none":
+        assign, leak = splits.split_records(recs, a.split, seed=a.seed)
+        out = Path(a.out)
+        base = out.with_suffix("") if out.suffix else out
+        counts = {s: 0 for s in splits.SPLIT_NAMES}
+        handles = {s: open(f"{base}.{s}.jsonl", "w", encoding="utf-8") for s in splits.SPLIT_NAMES}
+        try:
+            for r in recs:
+                rid = r.get("record_id") if isinstance(r, dict) else getattr(r, "record_id", None)
+                s = assign.get(rid, "train")
+                line = json.dumps(r, default=str) if isinstance(r, dict) else r.model_dump_json()
+                handles[s].write(line + "\n")
+                counts[s] += 1
+        finally:
+            for h in handles.values():
+                h.close()
+        leak_path = f"{base}.leakage.json"
+        with open(leak_path, "w", encoding="utf-8") as f:
+            json.dump({"written_counts": counts, "leakage": leak}, f, indent=2)
+        card["split"] = {"method": a.split, "written_counts": counts, "leakage_summary": leak_path}
     print(json.dumps(card, indent=2))
+
+
+def cmd_audit_consistency(a):
+    receipt = consistency.audit_water_solubility(a.aqsoldb, a.bigsoldb)
+    if a.out:
+        with open(a.out, "w", encoding="utf-8") as f:
+            json.dump(receipt, f, indent=2)
+    if a.baseline is not None:
+        drift = consistency.conflict_rate_drift(receipt, a.baseline, a.margin)
+        receipt["drift_check"] = drift
+    print(json.dumps(receipt, indent=2))
+    if a.baseline is not None and not receipt["drift_check"]["ok"]:
+        sys.exit(1)
 
 
 def cmd_scan_contamination(a):
@@ -163,8 +196,18 @@ def main(argv=None):
     p.add_argument("--dedup", default="source", choices=quality.DEDUP_SCOPES)
     p.add_argument("--allow-eval-in-rag", action="store_true")
     p.add_argument("--allow-unsealed", action="store_true")
+    p.add_argument("--split", choices=["none", "random", "group", "scaffold", "datasail"], default="none",
+                   help="partition molecule-keyed records; writes <out>.{train,val,test}.jsonl + leakage")
+    p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", required=True)
     p.set_defaults(fn=cmd_export)
+    p = sub.add_parser("audit-consistency")
+    p.add_argument("--aqsoldb", required=True)
+    p.add_argument("--bigsoldb", required=True)
+    p.add_argument("--out")
+    p.add_argument("--baseline", type=float, help="pinned conflict_rate; exit 1 if drift exceeds margin")
+    p.add_argument("--margin", type=float, default=consistency.DRIFT_MARGIN)
+    p.set_defaults(fn=cmd_audit_consistency)
     p = sub.add_parser("scan-contamination")
     p.add_argument("export")
     p.add_argument("--eval", action="append", required=True, help="eval JSONL file(s) to scan for")
