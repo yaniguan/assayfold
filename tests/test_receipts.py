@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from assayfold.consistency import KILL_MIN_SHARED_KEYS, conflict_rate_drift
+from assayfold.consistency import BASELINE_CONFLICT_RATE, KILL_MIN_SHARED_KEYS, conflict_rate_drift
 
 BENCH = Path(__file__).resolve().parents[1] / "benchmarks"
 
@@ -14,9 +14,9 @@ def test_consistency_receipt_shape_and_drift():
     assert receipt["conflict_rate"] is not None
     assert receipt["median_abs_gap"] is not None
     assert receipt["source_pairs"]
-    assert conflict_rate_drift(receipt, receipt["conflict_rate"])["ok"]
+    assert conflict_rate_drift(receipt, BASELINE_CONFLICT_RATE)["ok"]
     # A move beyond the 5-point margin fails the regression guard.
-    assert not conflict_rate_drift(receipt, receipt["conflict_rate"] + 0.06)["ok"]
+    assert not conflict_rate_drift({"conflict_rate": BASELINE_CONFLICT_RATE + 0.06}, BASELINE_CONFLICT_RATE)["ok"]
 
 
 def test_split_leakage_receipt_shape():

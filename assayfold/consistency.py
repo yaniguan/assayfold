@@ -33,6 +33,8 @@ DEFAULT_T_RANGE_K = (293.0, 303.0)
 DEFAULT_GAP_LOG_UNITS = 0.5
 KILL_MIN_SHARED_KEYS = 50
 DRIFT_MARGIN = 0.05
+# Committed conflict_rate of benchmarks/consistency_solubility.json (AqSolDB vs BigSolDB 2.0 water join).
+BASELINE_CONFLICT_RATE = 0.2205
 
 
 def inchikey_from_smiles(smiles: str) -> str | None:
