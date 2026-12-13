@@ -6,8 +6,6 @@ from assayfold import quality
 from assayfold.consistency import audit_property_conflicts, conflict_rate_drift, inchikey_from_smiles
 from assayfold.schema import Molecule, new_record
 
-rdkit = pytest.importorskip("rdkit")
-
 
 def _mol(src, smi, props, rid="1"):
     return new_record(src, "t", rid, Molecule(smiles=smi), license="CC0-1.0", origin="real", properties=props)
@@ -28,6 +26,7 @@ def test_dedup_keeps_different_properties_on_same_smiles():
 
 
 def test_inchikey_from_smiles():
+    pytest.importorskip("rdkit")
     assert inchikey_from_smiles("CCO") == "LFQSCWFLJHTTHZ-UHFFFAOYSA-N"
     assert inchikey_from_smiles("not a smiles(((") is None
 
