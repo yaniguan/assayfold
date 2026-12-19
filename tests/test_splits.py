@@ -74,3 +74,101 @@ def test_split_records_passthrough_and_eval_only():
     assert set(assign.values()) <= {"train", "val", "test"}
     assert summary["method"] == "group"
     assert len(assign) == len(recs)
+
+
+def test_split_records_partitions_bigsoldb_observations_and_keeps_eval_only_out_of_train():
+    """Issues #23 and #24: observation records with solute_smiles tags are partitioned, and eval_only passthrough never lands in train."""
+    from assayfold.splits import split_records
+
+    obs_recs = [
+        {
+            "record_id": f"obs_{i}",
+            "source_id": "bigsoldb2",
+            "kind": "observation",
+            "payload": {"property": "log_solubility"},
+            "tags": [f"solute_smiles:{'C' * (i + 1)}O"],
+        }
+        for i in range(20)
+    ]
+    eval_qa = {
+        "record_id": "qa_eval_1",
+        "source_id": "bioprobench",
+        "kind": "qa_item",
+        "payload": {"question": "q", "answer": "a"},
+        "tags": ["eval_only"],
+    }
+    assign, summary = split_records(obs_recs + [eval_qa], method="group", seed=0)
+    obs_splits = {assign[f"obs_{i}"] for i in range(20)}
+    assert "val" in obs_splits or "test" in obs_splits
+    assert summary["n_passthrough_to_train"] == 0
+    assert assign["qa_eval_1"] == "test"
+    assert summary["n_passthrough_eval_only_to_test"] == 1
+
+
+def test_export_split_uses_gated_records_only(tmp_path):
+    """Issue #23: export --split writes only gated records (no blocked license, eval_only, or duplicates)."""
+    import argparse
+    import json
+    from assayfold.cli import cmd_export
+    from assayfold.schema import Molecule, QAItem, new_record
+
+    recs = []
+    for i in range(10):
+        smi = "C" * (i + 1) + "O"
+        recs.append(new_record(
+            source_id="aqsoldb",
+            dataset_id="aqsoldb",
+            native_id=f"mol_{i}",
+            text=f"mol {i}",
+            payload=Molecule(smiles=smi),
+            license="CC0-1.0",
+            origin="real",
+        ))
+    recs.append(new_record(
+        source_id="aqsoldb",
+        dataset_id="aqsoldb",
+        native_id="mol_dup",
+        text="mol dup",
+        payload=Molecule(smiles="CCO"),
+        license="CC0-1.0",
+        origin="real",
+    ))
+    recs.append(new_record(
+        source_id="bioprobench",
+        dataset_id="bioprobench",
+        native_id="qa_1",
+        text="eval question",
+        payload=QAItem(task="qa", question="q?", answer="a"),
+        license="CC-BY-NC-4.0",
+        origin="real",
+        tags=["eval_only"],
+    ))
+
+    in_path = tmp_path / "in.jsonl"
+    in_path.write_text("\n".join(r.model_dump_json() for r in recs) + "\n", encoding="utf-8")
+    out_path = tmp_path / "out.jsonl"
+    args = argparse.Namespace(
+        files=[str(in_path)],
+        out=str(out_path),
+        format="jsonl",
+        purpose="train_commercial",
+        dedup="source",
+        allow_eval_in_rag=False,
+        allow_unsealed=True,
+        split="group",
+        seed=0,
+    )
+    cmd_export(args)
+
+    gated_ids = [json.loads(line)["record_id"] for line in out_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    split_ids = []
+    for s in ("train", "val", "test"):
+        sp = tmp_path / f"out.{s}.jsonl"
+        for line in sp.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                obj = json.loads(line)
+                split_ids.append(obj["record_id"])
+                if s == "train":
+                    assert "eval_only" not in (obj.get("tags") or [])
+    assert sorted(split_ids) == sorted(gated_ids)
+    assert len(gated_ids) == 10

@@ -103,13 +103,21 @@ def cmd_export(a):
         fn = {"jsonl": export_jsonl, "parquet": export_parquet}[a.format]
         card = fn(recs, a.out, purpose, **kw)
     if getattr(a, "split", "none") != "none":
-        assign, leak = splits.split_records(recs, a.split, seed=a.seed)
+        from .canonical import file_sha256
+        from .export import check_records
+
+        if a.format == "jsonl" and Path(a.out).is_file():
+            gated_recs = list(read_jsonl(a.out, as_dict=True))
+        else:
+            gated_recs, _, _ = check_records(recs, purpose, **kw)
+        assign, leak = splits.split_records(gated_recs, a.split, seed=a.seed)
         out = Path(a.out)
         base = out.with_suffix("") if out.suffix else out
         counts = {s: 0 for s in splits.SPLIT_NAMES}
-        handles = {s: open(f"{base}.{s}.jsonl", "w", encoding="utf-8") for s in splits.SPLIT_NAMES}
+        split_paths = {s: Path(f"{base}.{s}.jsonl") for s in splits.SPLIT_NAMES}
+        handles = {s: open(split_paths[s], "w", encoding="utf-8") for s in splits.SPLIT_NAMES}
         try:
-            for r in recs:
+            for r in gated_recs:
                 rid = r.get("record_id") if isinstance(r, dict) else getattr(r, "record_id", None)
                 s = assign.get(rid, "train")
                 line = json.dumps(r, default=str) if isinstance(r, dict) else r.model_dump_json()
@@ -118,10 +126,19 @@ def cmd_export(a):
         finally:
             for h in handles.values():
                 h.close()
+        split_sha256 = {s: file_sha256(split_paths[s]) for s in splits.SPLIT_NAMES}
         leak_path = f"{base}.leakage.json"
         with open(leak_path, "w", encoding="utf-8") as f:
-            json.dump({"written_counts": counts, "leakage": leak}, f, indent=2)
-        card["split"] = {"method": a.split, "written_counts": counts, "leakage_summary": leak_path}
+            json.dump({"written_counts": counts, "sha256": split_sha256, "leakage": leak}, f, indent=2)
+        card["split"] = {
+            "method": a.split,
+            "written_counts": counts,
+            "sha256": split_sha256,
+            "leakage_summary": leak_path,
+        }
+        card_path = Path(str(a.out) + ".card.json")
+        if card_path.is_file():
+            card_path.write_text(json.dumps(card, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(card, indent=2))
 
 

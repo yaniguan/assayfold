@@ -201,10 +201,15 @@ def split_leakage(
     threshold: float = NEIGHBOR_THRESHOLD,
 ) -> dict[str, Any]:
     """Leakage of a split: test solute overlap and ECFP4 Tanimoto from test solutes to train solutes."""
-    _, DataStructs, _, _ = _rdkit()
+    try:
+        _, DataStructs, _, _ = _rdkit()
+        has_rdkit = True
+    except ImportError:
+        DataStructs = None
+        has_rdkit = False
     train_keys = sorted({r.key for r in parts["train"]})
     test_keys = sorted({r.key for r in parts["test"]})
-    fps = ecfp4_fingerprints({k: smiles[k] for k in set(train_keys) | set(test_keys) if k in smiles}, n_bits)
+    fps = ecfp4_fingerprints({k: smiles[k] for k in set(train_keys) | set(test_keys) if k in smiles}, n_bits) if has_rdkit else {}
     train_fps = [fps[k] for k in train_keys if k in fps]
     n_rows = {s: len(v) for s, v in parts.items()}
     total = sum(n_rows.values()) or 1
@@ -301,6 +306,30 @@ __all__ = [
 ]
 
 
+def _extract_smiles_from_record(rec: Any) -> str | None:
+    """Extract a canonical solute/molecule SMILES from payload or tags (e.g. BigSolDB solute_smiles:)."""
+    payload = getattr(rec, "payload", None)
+    if isinstance(rec, dict):
+        payload = rec.get("payload")
+    smi = (
+        getattr(payload, "smiles", None)
+        if payload is not None and not isinstance(payload, dict)
+        else (payload.get("smiles") if isinstance(payload, dict) else None)
+    )
+    if smi:
+        return str(smi)
+    tags = getattr(rec, "tags", None)
+    if tags is None and isinstance(rec, dict):
+        tags = rec.get("tags")
+    if tags:
+        for tag in tags:
+            if isinstance(tag, str) and tag.startswith("solute_smiles:"):
+                val = tag.split(":", 1)[1].strip()
+                if val:
+                    return val
+    return None
+
+
 def split_records(
     records: Iterable[Any],
     method: str = "scaffold",
@@ -309,38 +338,31 @@ def split_records(
     ratios=DEFAULT_RATIOS,
     datasail_max_sec: int = 600,
 ) -> tuple[dict[str, str], dict[str, Any]]:
-    """Partition molecule-keyed records and return (record_id -> split, leakage summary).
+    """Partition molecule- and solute-keyed records and return (record_id -> split, leakage summary).
 
-    Non-molecule records and molecules without a usable SMILES are passed through to the
-    train split. eval_only records never land in train regardless of method.
+    Supports both molecule (via payload.smiles) and observation records carrying a
+    solute_smiles:<smi> tag (such as BigSolDB 2.0). Records without a usable SMILES are
+    passed through to train, except eval_only records which ALWAYS land in test.
     """
     from .consistency import inchikey_from_smiles
     from .licenses import EVAL_ONLY_TAG
 
     rows: list[SplitRow] = []
-    rid_to_rowidx: dict[str, int] = {}
     smiles: dict[str, str] = {}
-    passthrough: list[str] = []
+    passthrough: list[tuple[str, bool]] = []
     for rec in records:
         rid = getattr(rec, "record_id", None) or (rec.get("record_id") if isinstance(rec, dict) else None)
-        kind = getattr(rec, "kind", None) or (rec.get("kind") if isinstance(rec, dict) else None)
         tags = getattr(rec, "tags", None)
         if tags is None and isinstance(rec, dict):
             tags = rec.get("tags")
         eval_only = bool(tags) and EVAL_ONLY_TAG in tags
-        payload = getattr(rec, "payload", None)
-        if isinstance(rec, dict):
-            payload = rec.get("payload")
-        smi = getattr(payload, "smiles", None) if payload is not None and not isinstance(payload, dict) else (
-            payload.get("smiles") if isinstance(payload, dict) else None
-        )
+        smi = _extract_smiles_from_record(rec)
         src = getattr(rec, "source_id", None) or (rec.get("source_id") if isinstance(rec, dict) else "unknown")
-        if kind != "molecule" or not smi:
-            passthrough.append(rid)
+        if not smi:
+            passthrough.append((rid, eval_only))
             continue
         key = inchikey_from_smiles(smi) or smi
         smiles.setdefault(key, smi)
-        rid_to_rowidx[rid] = len(rows)
         rows.append(SplitRow(rid, src, key, eval_only=eval_only))
 
     if method in ("random", "random_rows"):
@@ -363,8 +385,21 @@ def split_records(
     for split_name, split_rows in parts.items():
         for r in split_rows:
             out[r.row_id] = split_name
-    for rid in passthrough:
-        out[rid] = "train"
-    summary = {"method": method, "seed": seed, "ratios": list(ratios),
-               "n_passthrough_to_train": len(passthrough), **split_leakage(parts, smiles)}
+    n_pass_train = 0
+    n_pass_test_eval = 0
+    for rid, is_eval in passthrough:
+        if is_eval:
+            out[rid] = "test"
+            n_pass_test_eval += 1
+        else:
+            out[rid] = "train"
+            n_pass_train += 1
+    summary = {
+        "method": method,
+        "seed": seed,
+        "ratios": list(ratios),
+        "n_passthrough_to_train": n_pass_train,
+        "n_passthrough_eval_only_to_test": n_pass_test_eval,
+        **split_leakage(parts, smiles),
+    }
     return out, summary
