@@ -215,6 +215,28 @@ def _extract_spectral_state(
     return state[:D_STATE], float(target_obs)
 
 
+# Cargo shear fragility ceilings (s^-1) aligned with auto-lab catalog/fuzzy_lexicon_v1.json.
+CARGO_MAX_SHEAR_S_INV: dict[str, int] = {
+    "robustBuffer": 3000,
+    "viscousGlycerol": 900,
+    "proteinComplex": 600,
+    "fragileGenomicOrCell": 350,
+}
+
+_RT_TEMP_RE = re.compile(
+    r"\b(?:(?i:room\s+temp(?:erature)?|ambient)|"
+    r"(?<![-\w])RT(?![-\w])(?!\s*(?:[-/]\s*(?i:PCR|qPCR|LAMP)|"
+    r"(?i:reaction|buffer|enzyme|mix|primer|step|kit|product|polymerase|transcriptase)\b)))\b"
+)
+
+
+def parse_rt_shorthand_temp_c(text: str, *, default_c: float = 22.0) -> float | None:
+    """Return ambient Celsius temperature for RT phrases while excluding RT-PCR/enzyme tokens."""
+    if _RT_TEMP_RE.search(text):
+        return default_c
+    return None
+
+
 def _make_action_vec(
     atype: int,
     *,
@@ -275,7 +297,9 @@ def _parse_wlp_step_action(step_payload: dict[str, Any]) -> tuple[int, list[floa
             vol_ul = val
 
     temp_c = 22.0
-    if "ice" in low or "4°c" in low or "4 c" in low:
+    if "dry ice" in low or "dry-ice" in low:
+        temp_c = -78.5
+    elif "ice" in low or "4°c" in low or "4 c" in low:
         temp_c = 4.0
     elif "-20" in low:
         temp_c = -20.0
@@ -287,6 +311,8 @@ def _parse_wlp_step_action(step_payload: dict[str, Any]) -> tuple[int, list[floa
             cand = float(m_temp.group(1))
             if -90.0 <= cand <= 200.0:
                 temp_c = cand
+        elif re.search(r"\b(?:warm|lukewarm|tepid)\b", low):
+            temp_c = 37.0
 
     dur_s = 25.0
     if "overnight" in low:

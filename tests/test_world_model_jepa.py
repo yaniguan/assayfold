@@ -236,3 +236,35 @@ def test_loao_evaluation_beats_dumb_baseline_and_dual_null_controls() -> None:
     _, _, plans = plan_assay_intent_to_action_cem(model, z0, zg, act_scaler, conformal_q90=1.5, seed=0)
     assert len(plans) == 2
     assert all(plan.safety_shield_satisfied for plan in plans)
+
+
+def test_fuzzy_lexicon_v1_dry_ice_warm_rt_and_cargo_shear_tiers() -> None:
+    from assayfold.world_model_jepa import (
+        CARGO_MAX_SHEAR_S_INV,
+        _parse_wlp_step_action,
+        parse_rt_shorthand_temp_c,
+    )
+
+    assert CARGO_MAX_SHEAR_S_INV == {
+        "robustBuffer": 3000,
+        "viscousGlycerol": 900,
+        "proteinComplex": 600,
+        "fragileGenomicOrCell": 350,
+    }
+
+    # Dry ice must not be collapsed to wet-ice 4.0 C
+    _, avec_dry_ice, _ = _parse_wlp_step_action({"text": "Cool tube on dry ice for 5 min"})
+    assert avec_dry_ice[2] == pytest.approx((-78.5 + 80.0) / 200.0, abs=1e-3)
+
+    # Warm must not be collapsed to room temperature 22.0 C
+    _, avec_warm, _ = _parse_wlp_step_action({"text": "Incubate warm solution for 5 min"})
+    assert avec_warm[2] == pytest.approx((37.0 + 80.0) / 200.0, abs=1e-3)
+
+    # RT shorthand disambiguates RT-PCR / RT enzyme
+    assert parse_rt_shorthand_temp_c("Incubate at RT for 10 min") == pytest.approx(22.0)
+    for non_temp in (
+        "Run RT-PCR for 30 cycles",
+        "Prepare RT-qPCR master mix",
+        "Add RT enzyme to well A1",
+    ):
+        assert parse_rt_shorthand_temp_c(non_temp) is None
