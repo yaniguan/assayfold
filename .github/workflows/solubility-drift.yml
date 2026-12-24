@@ -1,0 +1,71 @@
+name: solubility-drift
+# Recomputes the committed solubility receipts from freshly fetched raw files (#25). The offline
+# tests can only check receipt shape, so this is the job that actually catches a change to the
+# InChIKey derivation, the 293-303 K window, the median reduction or either connector.
+on:
+  schedule:
+    - cron: "17 4 * * 1"  # Mondays, 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      conflict_margin:
+        description: "allowed absolute drift of conflict_rate"
+        default: "0.05"
+      tanimoto_margin:
+        description: "allowed absolute drift of the scaffold mean max test-to-train Tanimoto"
+        default: "0.02"
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,splits]"
+      - name: Restore cached raw files
+        id: raw-cache
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: solubility-raw-${{ hashFiles('sources/aqsoldb.yaml', 'sources/bigsoldb2.yaml', 'assayfold/connectors/aqsoldb.py', 'assayfold/connectors/bigsoldb2.py') }}
+      - name: Fetch AqSolDB and BigSolDB 2.0
+        if: steps.raw-cache.outputs.cache-hit != 'true'
+        run: |
+          assayfold fetch aqsoldb
+          assayfold fetch bigsoldb2
+      - name: Record raw file digests
+        run: |
+          sha256sum data/raw/aqsoldb/*.csv data/raw/bigsoldb2/*.csv | tee data/raw/SHA256SUMS
+      - name: Consistency audit against the pinned conflict rate
+        run: |
+          assayfold audit-consistency \
+            --aqsoldb data/raw/aqsoldb/curated-solubility-dataset.csv \
+            --bigsoldb data/raw/bigsoldb2/BigSolDBv2.0.csv \
+            --baseline 0.2205 --margin "${{ inputs.conflict_margin || '0.05' }}" \
+            --out consistency_solubility.fresh.json
+      - name: Drift check on both receipts
+        # Recomputes the split benchmark too (the same work as
+        # benchmarks/run_solubility_splits.py --no-datasail) and diffs it against the committed
+        # receipt, leaving the committed files untouched.
+        run: |
+          python benchmarks/check_solubility_drift.py \
+            --aqsoldb data/raw/aqsoldb/curated-solubility-dataset.csv \
+            --bigsoldb data/raw/bigsoldb2/BigSolDBv2.0.csv \
+            --conflict-margin "${{ inputs.conflict_margin || '0.05' }}" \
+            --tanimoto-margin "${{ inputs.tanimoto_margin || '0.02' }}" \
+            --write-dir .
+      - name: Upload the freshly computed receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-solubility-receipts
+          path: |
+            consistency_solubility.fresh.json
+            split_leakage_solubility.fresh.json
+            data/raw/SHA256SUMS

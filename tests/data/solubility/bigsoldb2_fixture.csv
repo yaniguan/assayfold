@@ -1,0 +1,11 @@
+SMILES_Solute,SMILES_Solvent,Solubility(mol/L),Solubility(mole_fraction),LogS(mol/L),Temperature_K,Solvent,Compound_Name,CAS,PubChem_CID,FDA_Approved,Source
+CCO,O,0.660693,0.011900,-0.180000,298.15,water,ethanol,64-17-5,702,No,10.1000/fixture.a
+CCO,O,0.602560,0.010800,-0.220000,293.15,water,ethanol,64-17-5,702,No,10.1000/fixture.a
+c1ccccc1,O,0.100000,0.001800,-1.000000,298.15,water,benzene,71-43-2,241,No,10.1000/fixture.b
+c1ccccc1O,O,0.794328,0.014300,-0.100000,295.15,water,phenol,108-95-2,996,No,10.1000/fixture.a
+c1ccccc1O,O,1000.000000,0.990000,99.000000,310.15,water,phenol,108-95-2,996,No,10.1000/fixture.c
+c1ccc2ccccc2c1,CCO,0.200000,0.003600,-0.698970,298.15,ethanol,naphthalene,91-20-3,931,No,10.1000/fixture.a
+CC(=O)Oc1ccccc1C(=O)O,O,0.019953,0.000359,-1.700000,298.15,water,aspirin,50-78-2,2244,Yes,10.1000/fixture.a
+Cn1cnc2c1c(=O)n(C)c(=O)n2C,O,0.000000316,0.0000000057,-6.500000,298.15,water,caffeine,58-08-2,2519,Yes,10.1000/fixture.b
+CC(=O)Oc1ccccc1C(=O)O,CCO,0.500000,0.009000,-0.301030,303.15,ethanol,aspirin,50-78-2,2244,Yes,10.1000/fixture.a
+CCCCCCCCCCCCCCCCCC,O,0.000001,0.00000002,-6.000000,298.15,water,octadecane,593-45-3,11635,No,10.1000/fixture.c

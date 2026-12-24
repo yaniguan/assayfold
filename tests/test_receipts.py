@@ -1,4 +1,11 @@
-"""Offline checks on the committed solubility receipts (#17, #18); no RDKit needed."""
+"""Offline shape checks on the committed solubility receipts (#17, #18); no RDKit needed.
+
+These only reread what is committed: `BASELINE_CONFLICT_RATE` is a copy of the conflict rate
+inside `benchmarks/consistency_solubility.json`, so comparing the two cannot catch a change in
+how either number is computed. The guards that recompute from inputs live in
+`tests/test_solubility_drift.py` (committed fixtures, every PR) and in
+`benchmarks/check_solubility_drift.py` (raw files, scheduled workflow).
+"""
 
 import json
 from pathlib import Path
