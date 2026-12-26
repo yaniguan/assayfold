@@ -25,13 +25,14 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-datasail", action="store_true")
     ap.add_argument("--datasail-max-sec", type=int, default=600)
+    ap.add_argument("--out", default=str(OUT), help="receipt path (default: the committed receipt)")
     a = ap.parse_args()
     result = benchmark_solubility_splits(
         a.aqsoldb, a.bigsoldb, seed=a.seed,
         include_datasail=not a.no_datasail, datasail_max_sec=a.datasail_max_sec,
     )
-    OUT.write_text(json.dumps(result, indent=2) + "\n")
-    print(f"wrote {OUT}")
+    Path(a.out).write_text(json.dumps(result, indent=2) + "\n")
+    print(f"wrote {a.out}")
     print(json.dumps(result["summary"], indent=2))
 
 

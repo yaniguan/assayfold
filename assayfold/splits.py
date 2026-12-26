@@ -29,6 +29,9 @@ SPLIT_NAMES = ("train", "val", "test")
 DEFAULT_RATIOS = (0.8, 0.1, 0.1)
 NEIGHBOR_THRESHOLD = 0.7
 SPLIT_METHODS = ("random_rows", "group_solute", "scaffold", "datasail")
+# Tolerance for the scheduled drift job on benchmarks/split_leakage_solubility.json (#25).
+LEAKAGE_DRIFT_MARGIN = 0.02
+LEAKAGE_DRIFT_METRIC = "mean_max_tanimoto_test_to_train"
 
 
 @dataclass(frozen=True)
@@ -245,6 +248,33 @@ def split_leakage(
     }
 
 
+def leakage_drift(
+    current: dict[str, Any],
+    baseline: dict[str, Any],
+    *,
+    method: str = "scaffold",
+    metric: str = LEAKAGE_DRIFT_METRIC,
+    margin: float = LEAKAGE_DRIFT_MARGIN,
+) -> dict[str, Any]:
+    """Compare one leakage metric of a fresh split benchmark with a committed receipt.
+
+    `current` and `baseline` are both ``benchmark_solubility_splits`` results (or anything with
+    the same ``{"splits": {method: {metric: value}}}`` shape). ``ok`` is False when the metric
+    moved by more than `margin`, or when either side is missing it.
+    """
+    cur = (current.get("splits") or {}).get(method, {}).get(metric)
+    base = (baseline.get("splits") or {}).get(method, {}).get(metric)
+    out: dict[str, Any] = {"method": method, "metric": metric, "margin": margin,
+                           "value": cur, "baseline": base}
+    if cur is None or base is None:
+        out["ok"] = False
+        out["reason"] = f"missing splits.{method}.{metric} in " + ("current" if cur is None else "baseline")
+        return out
+    out["delta"] = round(float(cur) - float(base), 4)
+    out["ok"] = abs(out["delta"]) <= margin
+    return out
+
+
 def benchmark_solubility_splits(
     aqsoldb_csv: str | Path,
     bigsoldb_csv: str | Path,
@@ -290,11 +320,14 @@ def benchmark_solubility_splits(
 
 __all__ = [
     "DEFAULT_RATIOS",
+    "LEAKAGE_DRIFT_MARGIN",
+    "LEAKAGE_DRIFT_METRIC",
     "SPLIT_METHODS",
     "SPLIT_NAMES",
     "SplitRow",
     "benchmark_solubility_splits",
     "ecfp4_fingerprints",
+    "leakage_drift",
     "load_solubility_export",
     "murcko_scaffold",
     "rows_by_split",

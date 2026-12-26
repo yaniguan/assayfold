@@ -30,3 +30,24 @@ jobs:
         run: |
           big=$(git ls-files -z | xargs -0 du -k | awk '$1 > 1024 {print $2}')
           if [ -n "$big" ]; then echo "files over 1 MB: $big"; exit 1; fi
+
+  test-splits:
+    # The default job installs only .[dev], so every RDKit-gated test is skipped there and
+    # assayfold/splits.py never runs in CI (#25). This job installs the "splits" extra and
+    # refuses to pass if any test is still skipped.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,splits]"
+      - name: Tests with RDKit (no skips allowed)
+        shell: bash
+        run: |
+          set -o pipefail
+          pytest -q -rs | tee pytest.log
+          if grep -qE '[0-9]+ skipped' pytest.log; then
+            echo "RDKit is installed, so no test may be skipped in this job"
+            exit 1
+          fi

@@ -51,6 +51,50 @@ assayfold audit-consistency --aqsoldb data/raw/aqsoldb/curated-solubility-datase
 Each export writes a dataset card (`<file>.card.json`) with record counts per source and
 license, what the license gate blocked, and the sha256 of the output.
 
+## Solubility receipts and drift guards
+
+Two receipts are committed under [benchmarks/](benchmarks), both built from the raw AqSolDB and
+BigSolDB 2.0 files (gitignored, fetched with `assayfold fetch`):
+
+- [`consistency_solubility.json`](benchmarks/consistency_solubility.json): on the 254 InChIKeys
+  shared by AqSolDB and BigSolDB 2.0 (water, 293-303 K, median LogS per key), the median
+  absolute LogS gap is 0.1224 and 22.05 % of keys differ by more than 0.5 log units. AqSolDB's
+  own SD over 2,236 multi-occurrence compounds has a median of 0.1319.
+- [`split_leakage_solubility.json`](benchmarks/split_leakage_solubility.json): mean max
+  test-to-train ECFP4 Tanimoto of 0.9706 for `random_rows`, 0.6136 for `group_solute` and
+  0.3892 for `scaffold`.
+
+Neither receipt can be verified by rereading it, so the numbers are guarded from two sides:
+
+```bash
+# every PR, offline: recompute the audit from the committed fixtures in tests/data/solubility
+pytest -q tests/test_solubility_drift.py
+# scheduled (.github/workflows/solubility-drift.yml), needs the raw files
+python benchmarks/check_solubility_drift.py \
+    --aqsoldb data/raw/aqsoldb/curated-solubility-dataset.csv \
+    --bigsoldb data/raw/bigsoldb2/BigSolDBv2.0.csv
+```
+
+The fixtures are seven AqSolDB compounds and ten BigSolDB rows with hand-checked expected
+output, which pins the InChIKey derivation, the solvent filter, the temperature window and the
+per-key median reduction. The scheduled job recomputes both receipts from freshly fetched raw
+files and fails if the conflict rate moves by more than 0.05 or the scaffold mean max Tanimoto
+by more than 0.02. The `test-splits` CI job installs the `splits` extra so the RDKit-gated tests
+run on every pull request instead of being skipped.
+
+A third benchmark puts those two receipts next to each other by measuring what a model actually
+achieves against the cross-source label noise floor:
+
+```bash
+# ECFP4 + ridge per split over seeds 0-4, next to the AqSolDB/BigSolDB RMSE on the shared keys
+OMP_NUM_THREADS=2 python benchmarks/run_solubility_noise_floor.py \
+    --aqsoldb data/raw/aqsoldb/curated-solubility-dataset.csv \
+    --bigsoldb data/raw/bigsoldb2/BigSolDBv2.0.csv
+```
+
+Its receipt (`benchmarks/solubility_noise_floor.json`) is not committed yet: it has to come from
+a real run on the raw files, and nothing else may stand in for one.
+
 ## Catalog
 
 Generated from the 27 `sources/*.yaml` definitions by `assayfold catalog` (also in

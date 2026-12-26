@@ -123,6 +123,36 @@ def load_bigsoldb_water(
     return out, counts
 
 
+def shared_key_gaps(
+    aqsoldb_csv: str | Path,
+    bigsoldb_csv: str | Path,
+    *,
+    t_range_k: tuple[float, float] = DEFAULT_T_RANGE_K,
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, int]]:
+    """Per-InChIKey AqSolDB/BigSolDB LogS pairs for the water join, plus both loaded sides.
+
+    Returns ``(pairs, aqsoldb_by_key, bigsoldb_by_key, bigsoldb_counts)`` where each pair is
+    ``{inchikey, aqsoldb_logS, bigsoldb_logS, abs_gap, bigsoldb_rows, bigsoldb_sources}``,
+    sorted by InChIKey. This is the join `audit_water_solubility` reduces to a receipt; it is
+    exposed so that downstream analyses (such as the noise-floor benchmark) reuse exactly the
+    same keys, temperature window and median reduction.
+    """
+    aq = load_aqsoldb(aqsoldb_csv)
+    big, big_counts = load_bigsoldb_water(bigsoldb_csv, t_range_k=t_range_k)
+    pairs = [
+        {
+            "inchikey": k,
+            "aqsoldb_logS": aq[k]["logS"],
+            "bigsoldb_logS": big[k]["logS"],
+            "abs_gap": abs(aq[k]["logS"] - big[k]["logS"]),
+            "bigsoldb_rows": big[k]["n_rows"],
+            "bigsoldb_sources": big[k]["sources"],
+        }
+        for k in sorted(set(aq) & set(big))
+    ]
+    return pairs, aq, big, big_counts
+
+
 def audit_water_solubility(
     aqsoldb_csv: str | Path,
     bigsoldb_csv: str | Path,
@@ -132,10 +162,9 @@ def audit_water_solubility(
     top_k_sources: int = 10,
 ) -> dict[str, Any]:
     """Join AqSolDB with BigSolDB 2.0 water rows on InChIKey and report LogS conflicts."""
-    aq = load_aqsoldb(aqsoldb_csv)
-    big, big_counts = load_bigsoldb_water(bigsoldb_csv, t_range_k=t_range_k)
-    shared = sorted(set(aq) & set(big))
-    gaps = [abs(aq[k]["logS"] - big[k]["logS"]) for k in shared]
+    pairs, aq, big, big_counts = shared_key_gaps(aqsoldb_csv, bigsoldb_csv, t_range_k=t_range_k)
+    shared = [p["inchikey"] for p in pairs]
+    gaps = [p["abs_gap"] for p in pairs]
     stats = _gap_stats(gaps, gap_threshold)
 
     # Skeleton (first 14 chars) match as a looser, stereo/charge-agnostic check
@@ -269,4 +298,5 @@ __all__ = [
     "inchikey_from_smiles",
     "load_aqsoldb",
     "load_bigsoldb_water",
+    "shared_key_gaps",
 ]

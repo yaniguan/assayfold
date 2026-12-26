@@ -1,4 +1,8 @@
-"""Similarity-aware splits and leakage metrics (#17)."""
+"""Similarity-aware splits and leakage metrics (#17).
+
+Only the tests that genuinely need a chemistry toolkit (scaffolds, fingerprints, Tanimoto) ask
+for RDKit; the row bookkeeping is pure Python and runs in the default CI job too (#25).
+"""
 
 import pytest
 
@@ -11,8 +15,6 @@ from assayfold.splits import (
     split_random_rows,
     split_scaffold,
 )
-
-pytest.importorskip("rdkit")
 
 _SMILES = {
     "k_ethanol": "CCO",
@@ -37,6 +39,13 @@ def test_group_solute_has_no_solute_overlap():
     parts = rows_by_split(rows, split_group_solute(rows, seed=0), by="key")
     lk = split_leakage(parts, _SMILES)
     assert lk["test_solute_in_train_rate"] == 0.0
+
+
+def test_group_solute_tanimoto_is_a_similarity():
+    pytest.importorskip("rdkit")
+    rows = _rows()
+    parts = rows_by_split(rows, split_group_solute(rows, seed=0), by="key")
+    lk = split_leakage(parts, _SMILES)
     assert 0.0 <= lk["mean_max_tanimoto_test_to_train"] <= 1.0
 
 
@@ -47,7 +56,32 @@ def test_random_rows_leaks_solutes():
     assert lk["test_solute_in_train_rate"] > 0.0
 
 
+def test_split_leakage_without_rdkit_reports_overlap_but_no_tanimoto(monkeypatch):
+    """Without a toolkit the similarity columns are None, and row bookkeeping still holds."""
+    import assayfold.splits as sp
+
+    def _no_rdkit():
+        raise ImportError("rdkit is not installed")
+
+    monkeypatch.setattr(sp, "_rdkit", _no_rdkit)
+    rows = _rows()
+    parts = rows_by_split(rows, split_group_solute(rows, seed=0), by="key")
+    lk = sp.split_leakage(parts, _SMILES)
+    assert lk["test_solute_in_train_rate"] == 0.0
+    assert lk["mean_max_tanimoto_test_to_train"] is None
+    assert lk["n_test_rows_scored"] == 0
+    assert sum(lk["n_rows"].values()) == len(rows)
+
+
+def test_rows_by_split_sends_eval_only_rows_to_test():
+    rows = [SplitRow("r0", "aqsoldb", "k_ethanol"), SplitRow("e0", "lab_bench", "k_ethanol", eval_only=True)]
+    parts = rows_by_split(rows, {"k_ethanol": "train"}, by="key")
+    assert [r.row_id for r in parts["train"]] == ["r0"]
+    assert [r.row_id for r in parts["test"]] == ["e0"]
+
+
 def test_scaffold_split_ratios_and_eval_only():
+    pytest.importorskip("rdkit")
     rows = _rows() + [SplitRow("eval:0", "lab_bench", "k_ethanol", eval_only=True)]
     assign = split_scaffold(rows, _SMILES)
     parts = rows_by_split(rows, assign, by="key")
@@ -58,6 +92,7 @@ def test_scaffold_split_ratios_and_eval_only():
 
 
 def test_murcko_scaffold_of_invalid_smiles():
+    pytest.importorskip("rdkit")
     assert murcko_scaffold("xxx(((").startswith("invalid:")
 
 
